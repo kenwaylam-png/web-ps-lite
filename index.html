@@ -97,24 +97,39 @@ body.chatHome #stage{touch-action:auto;background-color:#f6f8fc;background-image
 .chatExamples button{background:#ffffffdb;border:1px solid #dce2ed;color:#495672;border-radius:20px;padding:6px 13px;font-size:13px}
 .chatExamples button:hover:not(:disabled){background:var(--wash);color:var(--solid);border-color:#bfcffa}
 .chatInfo{font-size:12px;color:#697489;text-align:center;line-height:1.65;margin-top:17px;text-wrap:balance}
-#chatDock{display:flex;align-items:center;justify-content:center;flex:none;position:relative;z-index:3;border-top:1px solid var(--border);padding:5px 12px;background:#f9faff}
-#chatToggle{font-size:12px;height:31px;width:100%;padding:0 6px;gap:7px;min-width:0;color:var(--solid)}
-#chatToggle i svg{width:16px;height:16px}
-#chatToggle i:last-child{transform:rotate(180deg);transition:transform .15s}
-#chatToggle[aria-expanded=true] i:last-child{transform:none}
-#chatSummary{flex:1;text-align:left;color:#56647e;text-overflow:ellipsis;overflow:hidden;min-width:0}
-#chatDock #chatPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 6px);width:min(580px,100% - 16px);border-radius:17px;padding:14px;background:#fff;box-shadow:0 8px 44px #182b572b,0 1px 6px #17295710;border:1px solid #d7dfef;max-height:calc(100vh - var(--head) - 158px);max-height:calc(100dvh - var(--head) - 158px);overflow:auto;overscroll-behavior:contain}
-#chatDock .chatBox{padding:11px 12px;box-shadow:none;border-radius:12px}
-#chatDock .chatAttachment{margin-bottom:8px;padding:4px}
-#chatDock .chatAttachment img{height:35px;width:42px}
-#chatDock .chatActions{margin-top:5px}
-#chatDock .chatInfo,#chatDock #chatPlan{margin-top:9px;font-size:11px}
-#chatDock #chatPlan{margin-bottom:8px}
-#chatHistory{overflow:auto;max-height:min(160px,22vh);overflow-wrap:anywhere;overscroll-behavior:contain;white-space:pre-wrap;user-select:text;-webkit-user-select:text;scrollbar-width:thin;margin-bottom:10px;display:flex;flex-direction:column;gap:7px}
-#chatHistory>div{padding:7px 10px;border-radius:10px;max-width:90%}
+
+#empty .chatEditExample{display:none}
+/* Only the full transcript floats above the image. The answer and prompt keep
+   a constant height when text changes to avoid resetting the image zoom. */
+#chatDock{display:flex;align-items:center;flex-direction:column;flex:none;position:relative;z-index:3;border-top:1px solid #dae0ef;padding:6px 14px 4px;background:#f8faff}
+#chatTop,#chatDock #chatPanel{width:min(100%,840px);min-width:0}
+#chatTop{display:flex;align-items:flex-start;gap:9px;height:42px;font-size:13px;padding:0 2px}
+#chatTop strong{font-size:12px;color:var(--solid);display:inline-flex;align-items:center;gap:4px;line-height:19px}
+#chatTop i svg{width:15px;height:15px}
+#chatToggle{font-size:12px;line-height:19px;padding:3px 5px;background:#edf2fc;color:var(--solid);gap:4px;align-self:center;margin-bottom:5px}
+#chatToggle i{transform:rotate(180deg);transition:transform .15s}
+#chatToggle[aria-expanded=true] i{transform:none}
+#chatSummary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;flex:1;min-width:0;max-height:38px;line-height:19px;color:#35476a;text-align:left;overflow:hidden;overscroll-behavior:contain;scrollbar-width:thin;overflow-wrap:anywhere;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
+#chatDock .chatBox{display:flex;align-items:center;gap:9px;height:46px;padding:5px;box-shadow:0 1px 3px #15397a0a;border-radius:13px}
+#chatDock .chatBox:focus-within{box-shadow:0 0 0 2px #5076df15}
+#chatDock .chatActions{display:contents}
+#chatDock .chatActions .grow,#chatDock #chatAttach span{display:none}
+#chatDock #chatAttach{order:-1;background:#eff3fd;border:0;width:33px;height:33px;flex:none;padding:0;border-radius:9px}
+#chatDock #chatAttach:hover{background:#e3ebff}
+#chatDock #chatPrompt{flex:1;min-width:0;height:34px;line-height:24px;padding:5px 0;font-size:14px;white-space:pre;overflow:auto;scrollbar-width:none}
+#chatDock #chatPrompt::-webkit-scrollbar{display:none}
+#chatDock #chatRun{height:34px;border-radius:9px;padding:0 12px;gap:5px}
+#chatDock #chatPlan{margin:3px 0 0;text-align:left;font-size:12px;height:19px;white-space:nowrap;overflow:auto;scrollbar-width:thin;padding:0 3px}
+#chatDock .chatAttachment,#chatDock #chatDrawer{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 6px);width:min(620px,100% - 16px);border-radius:16px;padding:14px;background:#fff;box-shadow:0 8px 44px #182b572b,0 1px 6px #17295710;border:1px solid #d7dfef;max-height:calc(100vh - var(--head) - 220px);max-height:calc(100dvh - var(--head) - 220px);overflow:auto;overscroll-behavior:contain}
+#chatDock .chatAttachment{width:min(360px,100% - 16px);padding:8px;margin:0}
+#chatDock .chatAttachment img{height:40px;width:48px}
+#chatDock .chatInfo{margin-top:8px;font-size:11px}
+#chatDock .chatExamples button{font-size:12px;padding:6px 10px}
+#chatHistory{overflow:auto;max-height:min(320px,calc(100dvh - var(--head) - 360px));min-height:65px;overflow-wrap:anywhere;overscroll-behavior:contain;white-space:pre-wrap;user-select:text;-webkit-user-select:text;scrollbar-width:thin;margin-bottom:10px;display:flex;flex-direction:column;gap:7px}
+#chatHistory>div{padding:7px 10px;border-radius:10px;max-width:90%;flex-shrink:0}
 .chatQuestion{background:var(--wash);color:#3253b8;align-self:flex-end}
 .chatAnswer{background:#f3f5f8;color:#46536b;align-self:flex-start}
-body.focus #chatDock{display:none}
+body:has(#chatDock:not([hidden])) #snack{bottom:180px}
 @media(max-width:620px){
  #empty{padding:20px 13px}
  .chatHero p{font-size:13px}
@@ -125,9 +140,16 @@ body.focus #chatDock{display:none}
  .chatActions{margin-top:10px}
  #chatPanel .btn{height:40px}
  .chatInfo{font-size:11px}
- #chatDock{padding:4px 7px}
- #chatDock #chatPanel{padding:10px}
- #chatHistory{max-height:18vh}
+ #chatDock{padding:5px 8px 3px}
+ #chatTop{font-size:12px;gap:6px}
+ #chatDock #chatDrawer{padding:10px}
+ #chatDock #chatPrompt{font-size:16px}
+ #chatDock #chatRun{padding:0 11px}
+ #chatDock #chatRun i{display:none}
+ #chatDock .chatBox{gap:6px}
+ #chatDock #chatPlan{font-size:11px}
+ #chatTop strong{gap:2px}
+ #chatHistory{max-height:max(80px,31dvh)}
 }
 @container(max-width:420px){
  .chatExamples{gap:4px}
@@ -145,11 +167,21 @@ body.focus #chatDock{display:none}
  .chatHero p{margin-top:3px}
  #chatPlan,.chatInfo,.chatExtra{margin-top:8px}
 }
-.homeModel{display:inline-flex;gap:6px;align-items:center;font-size:12px;line-height:24px;color:var(--sub);border-right:1px solid #d8deee;margin-right:6px;padding-right:16px;position:relative}
-.homeModel select{font-weight:500;color:#354564;z-index:1;padding-right:16px}
-.homeModel i{position:absolute;right:15px;pointer-events:none}
-#empty .homeModel i svg{width:13px;height:13px;color:var(--sub)}
-@media(max-width:360px){.homeModel>span{display:none}}
+.chatFidelity{display:flex;align-items:center;gap:6px;font-size:12px;color:#4e6483;border-right:1px solid #d8deee;padding-right:15px}
+#empty .chatFidelity i svg{width:15px;height:15px;color:#4267c9}
+@media(max-width:375px){.chatExtra{justify-content:center;flex-wrap:wrap;gap:5px}}
+@media(max-height:510px){
+ #chatDock{padding:3px 7px}
+ #chatTop{height:25px;align-items:center}
+ #chatToggle{margin:0;padding:1px 4px}
+ #chatSummary{display:block;white-space:nowrap;max-height:23px;text-overflow:ellipsis;scrollbar-width:none}
+ #chatDock #chatPlan{height:17px;font-size:11px;margin-top:1px}
+ #chatDock .chatBox{height:39px;padding:3px}
+ #chatDock #chatDrawer{max-height:calc(100dvh - var(--head) - 147px);padding:9px}
+ #chatHistory{max-height:80px}
+ #chatDock .chatInfo{display:none}
+ body:has(#chatDock:not([hidden])) #snack{bottom:146px}
+}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" id="icons" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
@@ -204,9 +236,9 @@ body.focus #chatDock{display:none}
   <div id="inspector">
    <section id="global">
     <div class="stack first">
-     <div class="selectRow"><b>通用抠图</b><div class="selectBox"><select id="aiQuality" aria-label="模型精度"><option value="hq">精细 · 56 MB</option><option value="lite">轻量 · 16 MB</option></select><i data-i="down"></i></div></div>
+     <div class="selectRow"><b>通用抠图</b><span class="engine">原图逐像素修边</span></div>
      <div class="aiActions"><button id="aiCut" class="btn blue"><i data-i="spark"></i>AI 抠图</button><button class="btn outline" id="boxCut"><i data-i="box"></i>框选主体</button></div>
-     <div class="aiNote">首次下载模型，照片和指令仅在本机处理</div>
+     <div class="aiNote">首次最多约 659 MB，照片和指令留在本机</div>
     </div>
     <div class="stack">
      <div class="selectRow"><span>床垫视角</span><div class="selectBox"><select id="kind" aria-label="拍摄角度"><option value="auto">自动识别</option><option value="front">正面</option><option value="angle">斜侧面</option><option value="corner">边角特写</option><option value="logo">刺绣特写</option><option value="fabric">面料细节</option></select><i data-i="down"></i></div></div>
@@ -1502,7 +1534,9 @@ function agreeWithPiping(im,semantic,studio){
  // A cropped product can also touch both sides while the network keeps
  // the entire studio wall above the measured top seam.
  const overhang=both>union*.72&&missing<both*.025&&light>both*.95&&above>extra*.94&&first>im.w*im.h*.015/7;
- return overhang||both>union*.91&&light>both*.88&&extra<both*.07&&(extra<both*.013||dark>extra*.75)
+ const guided=['angle','front'].includes(im.fit?.kind)&&im.fit.confidence>.69&&im.fit.geom?.guides?.[0]?.length>=3;
+ const equipment=guided&&both>union*.61&&missing<both*.035&&light>both*.95&&dark>extra*.78;
+ return equipment||overhang||both>union*.91&&light>both*.88&&extra<both*.07&&(extra<both*.013||dark>extra*.75)
 }
 // Piping is a continuous seam. Smooth only its normal displacement along the
 // fitted tangent, so tiny gaps between stitches do not turn into notches.
@@ -1544,12 +1578,128 @@ function anchorPiping(semantic,guide){
  return guide
 }
 
+// A cropped seam has no observations past the frame. Near that endpoint a
+// smoothed contour can include a small wedge of the plinth. Re-anchor only
+// on a stable, high-contrast rise from dark background to pale upholstery.
+function alignClippedPiping(im,mask){
+ const {w,h,data}=im,{a,unit}=mask;
+ const span=clamp(Math.round(Math.max(w,h)/400),6,24),band=span*4;
+ if(Math.min(w,h)<=band*2)return;
+ const luma=i=>(data[i*4]+2*data[i*4+1]+data[i*4+2])*.25;
+ const moves=[];
+ function scan(start,stepAcross,stride,length){
+  let j0=1;
+  while(j0<length&&(a[start+j0*stride]>zero)===(a[start]>zero))j0++;
+  if(j0===length)return;
+  for(let k=0;k<band;k++){
+   const edge=start+k*stepAcross;
+   for(let j=span*2;j<length-span*2;j++){
+    const i=edge+j*stride;
+    if(a[i]<=zero||a[i-stride]>zero&&a[i+stride]>zero)continue;
+    const s=a[i-stride]<=zero?stride:-stride,scale=(a[i+s]-a[i-s])*.5/unit;
+    if(scale<.55||scale>1.2)continue;
+    const back=luma(i-span*s),near=luma(i-(span>>1)*s),bg=(back+near)*.5,fg=luma(i+span*s),target=mix(bg,fg,.55);
+    const confidence=step(110,80,bg)*step(135,175,fg)*step(80,120,fg-bg)*step(58,30,Math.abs(back-near));
+    if(!confidence)continue;
+    let low=luma(i-s),t=-1;
+    if(low>=target)continue;
+    for(let z=0;z<=span-2;z++){
+     const high=luma(i+z*s);
+     if(high<low-10)break;
+     if(high>=target){
+      if(luma(i+(z+2)*s)>target+.1*(fg-bg))t=z-1+(target-low)/(high-low);
+      break
+     }
+     low=high
+    }
+    if(t>-1)moves.push({i,s,t,scale,weight:confidence*step(band,band*.45,k)})
+   }
+  }
+ }
+ scan(0,1,w,h);scan(w-1,-1,w,h);
+ scan(0,w,1,w);scan((h-1)*w,-w,1,w);
+ for(const {i,s,t,scale,weight} of moves){
+  for(let d=-2*span;d<=2*span;d++){
+   const j=i+d*s,next=zero+unit*scale*(d-t);
+   if(next<a[j])a[j]=Math.max(0,Math.round(mix(a[j],next,weight*step(span*2,span,Math.abs(d)))))
+  }
+ }
+}
+
+// Estimate subpixel opacity from the actual photograph. Check two foreground
+// and two background samples along each normal. On a textured surface, a
+// weak edge or a color not explained by the samples, keep the geometric prior.
+function solveBoundary(im,mask,studio){
+ if(studio&&!im.fit?.white)alignClippedPiping(im,mask);
+ const {w,h,data}=im,{a,unit}=mask;
+ const limit=studio?2.3:3.75,span=Math.min(9,Math.max(4,Math.round(Math.max(w,h)/1024)));
+ const at=(x,y)=>clamp(Math.round(x),0,w-1)+w*clamp(Math.round(y),0,h-1);
+ let inspected=0,resolved=0,changed=0;
+ // Defer updates until the normal can no longer sample these rows.
+ const rows=2*span+9,ring=new Uint16Array(w*rows);
+ const flush=y=>{if(y<0||y>=h)return;const k=(y%rows)*w;a.set(ring.subarray(k,k+w),y*w)};
+ for(let y=0;y<h;y++){
+  flush(y-rows);
+  const start=y*w,slot=(y%rows)*w;
+  ring.set(a.subarray(start,start+w),slot);
+  for(let x=0,i=start;x<w;x++,i++){
+   if(Math.abs(a[i]-zero)>limit*unit)continue;
+   inspected++;
+   const d=(a[i]-zero)/unit;
+   const gx=a[at(x+2,y)]-a[at(x-2,y)],gy=a[at(x,y+2)]-a[at(x,y-2)],norm=Math.hypot(gx,gy);
+   if(norm<unit*.45)continue;
+   const u=gx/norm,v=gy/norm,ox=x-u*d,oy=y-v*d;
+   const f=at(ox+u*span,oy+v*span),b=at(ox-u*span,oy-v*span),
+    f2=at(ox+u*(span+2),oy+v*(span+2)),b2=at(ox-u*(span+2),oy-v*(span+2));
+   if(a[f]<zero+unit||a[b]>zero-unit||a[f2]<zero||a[b2]>zero)continue;
+   let strength=0,dot=0,power=0,noise=0;
+   for(let c=0;c<3;c++){
+    const fg=data[f*4+c],bg=data[b*4+c],vf=data[f2*4+c]-fg,vb=data[b2*4+c]-bg;
+    const front=fg+vf*.35,back=bg+vb*.35,delta=front-back,p=data[i*4+c]-back;
+    strength+=delta*delta;dot+=p*delta;power+=p*p;noise+=vf*vf+vb*vb
+   }
+   if(strength<100)continue;
+   const fgAlpha=clamp(dot/strength,0,1),residual=Math.max(0,power-2*dot*fgAlpha+strength*fgAlpha*fgAlpha);
+   const stability=strength/(strength+noise*4+residual*9+240);
+   const weight=(studio?.46:.94)*stability*(1-step(.8,limit,Math.abs(d)));
+   if(weight<.035)continue;
+   resolved++;
+   // Inverse of smoothstep at the nominal 0.6 px feather. Mixing in
+   // distance space keeps subsequent feather edits continuous.
+   const target=1.5*Math.sin(Math.asin(2*fgAlpha-1)/3);
+   let jump=target-d;
+   if(fgAlpha===1&&jump<0||fgAlpha===0&&jump>0)continue;
+   const next=Math.round(a[i]+unit*weight*clamp(jump,-1.7,1.7));
+   if((a[i]>zero)!==(next>zero))changed++;
+   ring[slot+x]=next
+  }
+ }
+ for(let y=Math.max(0,h-rows);y<h;y++)flush(y);
+ mask.edgeStats={inspected,resolved,changed};
+ return mask
+}
+// The preview samples the actual solved full size distances. Keep the
+// original preview prior separate so it never feeds back into inference.
+function previewBoundary(photo,prior){
+ const {w,h,unit}=prior,rx=photo.w/w,ry=photo.h/h,scale=unit/(photo.unit*Math.sqrt(rx*ry));
+ const a=new Uint16Array(w*h);
+ for(let y=0,i=0;y<h;y++){
+  const v=(y+.5)*ry-.5,j=Math.max(0,Math.min(photo.h-2,Math.floor(v))),fy=v-j;
+  for(let x=0;x<w;x++,i++){
+   const u=(x+.5)*rx-.5,k=Math.max(0,Math.min(photo.w-2,Math.floor(u))),fx=u-k,t=j*photo.w+k,s=photo.a;
+   const d=mix(mix(s[t],s[t+1],fx),mix(s[t+photo.w],s[t+photo.w+1],fx),fy);
+   a[i]=clamp(Math.round(zero+(d-zero)*scale),0,65535)
+  }
+ }
+ return {...prior,a,studio:photo.studio,edgeStats:photo.edgeStats}
+}
+
 ;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v, mix=(a,b,t)=>a+(b-a)*t;
+const step=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 // A single, offline analysis path for all imports, including previews.
 (()=>{
 let segment=null,pre=null,screenImage=null,full=null;
-const clamp=(v,a,b)=>v<a?a:v>b?b:v, mix=(a,b,t)=>a+(b-a)*t;
-const step=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 function measure(im,seed,native){
  const {kind,white,key}=seed,{data,w,h}=im;
  const {path,support}=traceContour(data,w,h,seed.path,kind,white,key,native);
@@ -1704,6 +1854,7 @@ function makeMatte(im,p,ops,toSource){
  const R=Math.max(3,Math.min(24,Math.round(Math.max(w,h)/(im===pre&&ai?92:490))));
  if(p.smart){const refine=studio||(!ai&&!path&&fit.key>172&&fit.confidence>.64);const revised=snapEdges(im,base,refine?Math.max(2,Math.round(R*.31)):R);base=refine?smoothPiping(im,base,revised):revised;}
  if(pens.length)base=snapEdges(im,base,Math.min(44,R*2+2),scaleOps(pens,w,h));
+ if(ai&&p.smart&&(im===full||Math.max(w,h)===p.sourceLong))solveBoundary(im,base,studio);
  base.studio=studio;im.matte={key,result:base};return base
 }
 function render(im,p,ops,rect,fast,check,drawing,reference=false){
@@ -1722,7 +1873,8 @@ function render(im,p,ops,rect,fast,check,drawing,reference=false){
   if(warps.length){const [a,b]=brush(u*w,v*h,warps);u=a/w;v=b/h}
   return geom&&!path?project(u,v):[u,v]
  };
- const mask=!reference&&p.cut&&!drawing?makeMatte(im,p,ops,toSource):null;
+ let mask=!reference&&p.cut&&!drawing?makeMatte(im,p,ops,toSource):null;
+ if(mask&&im===pre&&im.matte?.projected)mask=im.matte.projected;
  const transparent=p.transparent&&!reference&&p.cut&&!drawing&&!check&&!!mask;
  const isClose=fit.kind==='corner'||fit.kind==='logo';
  const scale=Math.max(w,h)/(p.sourceLong||6960);
@@ -1830,10 +1982,21 @@ self.onmessage=({data:m})=>{
   }else if(cmd==='mode'){reply.meta=analyse(m.mode)}
   else if(cmd==='screen'){screenImage=mk()}
   else if(cmd==='full'){screenImage=null;full=mk()}
+  else if(cmd==='polish'){
+   const im=m.native?full:pre;
+   if(!im)throw Error('请重新打开原片');
+   if(!im.fit)measure(im,pre.fit,true);
+   const mask=makeMatte(im,m.p,m.ops);
+   if(!mask?.edgeStats)throw Error('原图修边未完成');
+   if(im!==pre&&pre.matte&&!m.ops.some(o=>o.t==='smart')){
+    pre.matte.projected=previewBoundary(mask,pre.matte.result);pre.cache=null
+   }
+   reply.stats={...mask.edgeStats,w:im.w,h:im.h,studio:mask.studio};
+  }
   else if(cmd==='render'){
    let im=m.native?full:m.screen?screenImage:pre;if(!im)throw Error('请重新打开原片');
    m.p.sourceLong=m.p.sourceLong||6960;reply.buffer=render(im,m.p,m.ops,m.rect,im===pre,m.check,m.drawingPath);
-   reply.dustCount=im.cache.dustCount;reply.studio=!!im.matte?.result?.studio;
+   reply.dustCount=im.cache.dustCount;reply.hasMask=!!im.cache.mask;reply.studio=!!im.cache.mask?.studio;
    // A separate comparison surface allows the divider to move without
    // ever resampling a rendered frame or reverting to a smaller preview.
    if(m.reference==='registered'){
@@ -2448,9 +2611,9 @@ function update(){
  }
  $('#undo').disabled=!cur.undo.length;$('#redo').disabled=!cur.redo.length;$('#sync').disabled=items.length<2;
  $$('[data-toggle]').forEach(b=>b.setAttribute('aria-checked',!!p[b.dataset.toggle]));
- if(cur.awaitingAI&&!manual){$('#hint').textContent='未应用选区，保留原片。可重新框选主体或切换模型重试。'}
+ if(cur.awaitingAI&&!manual){$('#hint').textContent='未应用选区，保留原片。请尝试框选完整商品。'}
  if(p.ai&&!manual){
-  $('#hint').classList.add('muted');$('#hint').textContent=p.cut?(JSON.parse(p.ai)[0]?'精细':'轻量')+' AI 已选取主体。'+(p.smart?'已启用原图修边。':'')+'用「查边」复核细节，目标有误时可重新框选。':'已保留原背景。'
+  $('#hint').classList.add('muted');$('#hint').textContent=p.cut&&checkWarning(cur)?'待复核 · '+checkWarning(cur):p.cut?'AI 已选取主体。'+(p.smart?'已启用原图修边。':'')+'用「查边」复核细节，目标有误时可重新框选。':'已保留原背景。'
  }
  const hasMask=!!p.ai||m.exists||cur.ops.some(o=>o.t==='path');
  for(const k of ['smart','transparent'])$('[data-toggle="'+k+'"]').disabled=!hasMask||!p.cut;
@@ -2527,11 +2690,17 @@ on('sync',()=>confirmDo('同步全局参数','将当前图片的抠图、校形�
  toast('已同步到 '+(items.length-1)+' 张图片')
 }));
 let cancelJob=false;
+function checkWarning(item){
+ if(item.needsReview||item.awaitingAI)return 'AI 未完成，可能仍是原背景或上一次结果。';
+ if(!item.p.ai||!item.p.cut)return '';
+ const part=item.segments?.get(item.p.ai);
+ return !part?'导出时将识别主体，请核对结果。':part.warning||''
+}
 function pickExport(){
  if(linePts.length){toast('请先应用或取消画面上的标记');return}
  if(locked||pending||!cur)return;
  let scope='one',proof=false,format='png';
- modal('导出图片','<div id="choices"></div><div class="notice" id="expInfo"></div>','<button id="expNo" class="btn outline">取消</button><button id="expYes" class="btn blue">'+icon('download')+'开始导出</button>');
+ modal('导出图片','<div id="choices"></div><div class="notice" id="expInfo"></div><div class="notice" role="alert" id="exportWarning" style="background:#fff4da;color:#804500" hidden></div>','<button id="expNo" class="btn outline">取消</button><button id="expYes" class="btn blue">'+icon('download')+'开始导出</button>');
  const block=(title,entries,selected,choose)=>{
   let node=document.createElement('div');node.className='selectRow';node.innerHTML='<span>'+title+'</span><span class="options"></span>';
   let list=node.lastChild;entries.forEach(([key,label])=>{
@@ -2543,6 +2712,9 @@ function pickExport(){
  block('对照图',[[false,'不附带'],[true,'附带对照图']],proof,k=>proof=k);
  function updateExport(){
   let list=scope==='one'?[cur]:items,n=list.filter(it=>it.ref).length;
+  const review=list.filter(checkWarning),notice=$('#exportWarning');
+  notice.hidden=!review.length;
+  notice.textContent=review.length?'待复核 · '+review.length+' 张。'+review.slice(0,3).map(x=>x.name+' '+checkWarning(x)).join(' '):'';
   $('#expInfo').textContent=(scope==='one'?'保持 '+cur.w+' × '+cur.h+' 原始尺寸。':'按每张原图尺寸导出 ZIP。')+(proof?'成品在根目录，对照图单独存放。'+(n?'其中 '+n+' 张会包含人工样片。':'未关联样片，将对比原图和精修图。'):'仅包含精修成品。')+(format==='jpg'?' JPG 会重新压缩并合成白底。保留透明度和内部纹理请选择 PNG。':'')
  }
  updateExport();on('expNo',()=>dialog.close());on('expYes',()=>startExport(scope,proof,format))
@@ -2559,6 +2731,9 @@ async function exportOne(it,proof,format,status){
  disposeEngine();status('读取原尺寸图像');await nativeData();if(cancelJob)throw Error('cancel');
  status('应用精修参数');const r=await request('render',{p:{...it.p,transparent:format==='png'&&it.p.transparent},ops:it.ops,native:true});
  if(cancelJob)throw Error('cancel');
+ if(it.p.cut&&it.p.ai&&!r.hasMask)throw Error(it.name+' 未形成有效选区，请重新抠图。');
+ const part=it.p.ai&&it.segments?.get(it.p.ai);
+ if(part&&!it.ops.some(o=>o.t==='path'))part.warning=selectionWarning(part,JSON.parse(it.p.ai)[1],r.studio);
  let cv=canvas(1,1);place(cv,r.buffer,it.w,it.h);r.buffer=null;
  let source,ref;
  try{
@@ -2597,11 +2772,18 @@ async function startExport(scope,proof,format){
  finally{
    files.length=0;dialog.oncancel=null;dialog.close();locked=false;
    if(cur!==origin||frame.hidden){await openItem(origin);zoom=oldZoom;ox=oldX;oy=oldY;ratio=oldRatio;layout()}
-   if(cur&&!frame.hidden)highRes();if(err)failure(err);else toast(ok,4500)
+   if(cur&&!frame.hidden)highRes();
+   const review=tasks.filter(checkWarning);
+   if(err)failure(err);
+   else if(scope==='all'&&!cancelJob&&review.length){
+    modal('导出完成 · '+review.length+' 张待复核','<p id="batchResult"></p><div id="reviewList" style="max-height:45vh;overflow:auto"></div>');
+    $('#batchResult').textContent=ok;
+    for(const it of review){const row=document.createElement('p');row.textContent=it.name+'　'+checkWarning(it);$('#reviewList').append(row)}
+   }else toast(ok,4500)
  }
 }
 on('send',pickExport);
-on('guide',()=>modal('使用精修台','<p><b>对话修图</b>　添加一张原片，点「执行」直接由 AI 抠图，默认白底。可选填「透明底」或「床垫修圆角、边带拉直」。文字控制处理步骤，多件商品请拖框选择。通用 AI 在本机运行，首次下载模型和运行库。<a href="./ISNET.txt" target="_blank" rel="noopener">精细模型说明</a> · <a href="./THIRD-PARTY.txt" target="_blank" rel="noopener">轻量模型及运行库</a></p><p><b>批量导入与对比</b>　默认「保真抠图」只换背景，面料特写保留整图。需要校形可点「一键精修」，自动调色、去尘和构图调整可单独开启。校形后左侧标注「已对齐」时，原片按相同位置取样。点左上角标签可查看实际位置，顶部「原图」始终显示未调整的照片。拖动中线比较前后，点「查边」用深色背景复核白色包边。</p><p><b>局部精修</b>　沿边缘涂抹「智能修边」重算局部轮廓，用恢复和擦除修边，推形微调圆角。拉直时先点两端，再点偏离的缝线。轮廓误差较大时，选描边，沿边缘打点后点起点闭合。按 Esc 取消标记。</p><p><b>保存与交付</b>　「调整记录」保存参数和笔触。下次先导入相同原片再载入记录。关联同名人工样片后导出对照图，可同时查看原片、人工样片和精修图。</p><p>滚轮缩放，按住空格拖动。0 适合窗口，1 原尺寸，左右键切图。⌘ / Ctrl + Z 撤销。按住反斜杠查看原图。</p><div class="notice">原片保持不变。请在关闭或刷新之前导出图片或保存调整记录。</div>'));
+on('guide',()=>modal('使用精修台','<p><b>对话修图</b>　添加一张原片，点「执行」直接由 AI 抠图，默认白底。可选填「透明底」或「床垫修圆角、边带拉直」。文字控制处理步骤，多件商品请拖框选择。通用 AI 在本机运行，首次下载模型和运行库。<a href="./ISNET.txt" target="_blank" rel="noopener">IS-Net</a> · <a href="./BIREFNET.txt" target="_blank" rel="noopener">BiRefNet 复核</a> · <a href="./GENERAL.txt" target="_blank" rel="noopener">BiRefNet 标准版</a> · <a href="./THIRD-PARTY.txt" target="_blank" rel="noopener">运行库许可</a> · <a href="./PHOTO-CREDITS.txt" target="_blank" rel="noopener">实拍训练与评估来源</a></p><p><b>批量导入与对比</b>　默认「保真抠图」只换背景，面料特写保留整图。需要校形可点「一键精修」，自动调色、去尘和构图调整可单独开启。校形后左侧标注「已对齐」时，原片按相同位置取样。点左上角标签可查看实际位置，顶部「原图」始终显示未调整的照片。拖动中线比较前后，点「查边」用深色背景复核白色包边。</p><p><b>局部精修</b>　沿边缘涂抹「智能修边」重算局部轮廓，用恢复和擦除修边，推形微调圆角。拉直时先点两端，再点偏离的缝线。轮廓误差较大时，选描边，沿边缘打点后点起点闭合。按 Esc 取消标记。</p><p><b>保存与交付</b>　「调整记录」保存参数和笔触。下次先导入相同原片再载入记录。关联同名人工样片后导出对照图，可同时查看原片、人工样片和精修图。</p><p>滚轮缩放，按住空格拖动。0 适合窗口，1 原尺寸，左右键切图。⌘ / Ctrl + Z 撤销。按住反斜杠查看原图。</p><div class="notice">原片保持不变。请在关闭或刷新之前导出图片或保存调整记录。</div>'));
 function closeRails(){$('#files').classList.remove('open');$('#panel').classList.remove('open')}
 on('showfiles',()=>{$('#panel').classList.remove('open');$('#files').classList.toggle('open')});
 on('showpanel',()=>{$('#files').classList.remove('open');$('#panel').classList.toggle('open')});
@@ -2654,10 +2836,99 @@ on('inspect',()=>{
 switchTab('global');frame.hidden=true;setbusy(false);window.addEventListener('DOMContentLoaded',loadDemo);
 
 ;
+// Combine probabilities in source coordinates, keeping both predictions
+// independent. The two models use different normalizations and resolutions.
+function usableMask(r,min=.04){
+ return !!(r&&r.hi>.36&&r.hi-r.lo>.13&&r.coverage>=min&&r.coverage<.966)
+}
+function samplePrediction(r,x,y){
+ const {n,prob:p}=r,u=Math.max(0,Math.min(n-1.00001,x*n-.5)),v=Math.max(0,Math.min(n-1.00001,y*n-.5));
+ const j=(v|0)*n+(u|0),a=u-(u|0),b=v-(v|0);
+ return (1-b)*(p[j]+(p[j+1]-p[j])*a)+b*(p[j+n]+(p[j+n+1]-p[j+n])*a)
+}
+function combineMasks(first,second,min){
+ if(!usableMask(second,min))return {...first,review:{basis:'IS-Net',checked:true}};
+ if(!usableMask(first,min))return {...second,review:{basis:'BiRefNet',checked:true}};
+ const {n,prob:b}=second,a=new Uint8ClampedArray(b.length);
+ let inter=0,union=0;
+ for(let y=0,k=0;y<n;y++)for(let x=0;x<n;x++,k++){
+  a[k]=samplePrediction(first,(x+.5)/n,(y+.5)/n);
+  if(a[k]<128&&b[k]<128)continue;
+  union++;
+  if(a[k]>=128&&b[k]>=128)inter++
+ }
+ const agreement=inter/(union||1);
+ const prob=new Uint8ClampedArray(b.length);
+ let count=0;
+ for(let i=0;i<b.length;i++){
+  prob[i]=a[i]*.17+b[i]*.83;if(prob[i]>=128)count++
+ }
+ return {...second,prob,coverage:count/prob.length,evaluated:first.evaluated,review:{basis:'IS-Net + BiRefNet',agreement,checked:true}}
+}
+function finalDecision(first,general,extra,min){
+ const g=usableMask(general,min),h=usableMask(extra,min),f=usableMask(first,min);
+ const r=combineMasks(first,g?general:extra,min);
+ r.review.general=g;r.review.extra=h;
+ if(!g||!f)r.review.ambiguous=true;
+ if(g&&h){
+  let both=0,either=0,count=0;
+  for(let i=0;i<r.prob.length;i++){
+   const a=general.prob[i],b=extra.prob[i];
+   if(a>=128||b>=128)either++;
+   if(a>=128&&b>=128)both++;
+   // A confident standard-model pixel stays in place. A second network
+   // may resolve a weak prediction, without averaging the object's colors.
+   r.prob[i]=r.prob[i]*.78+b*.22;
+   if(r.prob[i]>=128)count++
+  }
+  r.coverage=count/r.prob.length;
+  r.review.confirmation=both/(either||1)
+ }
+ return r
+}
+
+;
 // Dedicated local inference worker. Only fetch pinned public assets, never files or prompt text.
 async function inferenceTask(){
+ // Inference counterpart of tooling/train/fit.py. The original probability
+// plane is immutable throughout this pass, so processing order is irrelevant.
+function calibrateFurniture(image,prob,n,weights){
+ const [W,b,V,bias]=weights.params,src=prob.slice(),feat=new Float32Array(13);
+ const radii=[Math.round(n/120),Math.round(n/36)],dx=[0,1,1,-1,-1,0,-1,1],dy=[1,0,1,1,0,-1,-1,-1];
+ let evaluated=0;
+ for(let i=0;i<src.length;i++){
+  if(src[i]<20||src[i]>235)continue;
+  const x=i%n,y=i/n|0,k=i*4,q=src[i]/127.5-1;
+  feat[0]=q;feat[1]=q*q;feat[2]=1;
+  let index=3;
+  for(const d of radii){
+   let mean=0,weighted=0,similar=0,front=0,back=0,conf=0;
+   for(let j=0;j<8;j++){
+    const m=Math.max(0,Math.min(n-1,y+d*dy[j]))*n+Math.max(0,Math.min(n-1,x+d*dx[j]));
+    const dr=image[4*m]-image[k],dg=image[4*m+1]-image[k+1],db=image[4*m+2]-image[k+2];
+    const a=src[m]/127.5-1,sim=1/(1+(dr*dr+dg*dg+db*db)/1200);
+    mean+=a;weighted+=sim*a;similar+=sim;conf+=Math.abs(a);
+    front=Math.max(front,sim*a);back=Math.max(back,-sim*a)
+   }
+   feat[index++]=mean/8;feat[index++]=weighted/(.05+similar);feat[index++]=similar/8;
+   feat[index++]=front-back;feat[index++]=conf/8
+  }
+  let z=bias[0];
+  for(let j=0;j<14;j++){
+   let h=b[j];
+   for(let a=0;a<13;a++)h+=feat[a]*W[a*14+j];
+   z+=Math.tanh(h)*V[j]
+  }
+  const p=src[i]/255,delta=1/(1+Math.exp(-z))-p;
+  prob[i]=Math.max(0,Math.min(255,Math.round(255*(p+weights.blend*Math.max(-.28,Math.min(.28,delta))))));
+  evaluated++
+ }
+ return evaluated
+}
+
+ const trained={"blend":1.0,"params":[[-0.5656028,-0.2182216,-0.1436991,-0.0110182,-0.1316708,0.5611991,0.39132,-0.5733641,-0.9484761,0.0174314,0.0237244,-0.0515418,0.5159985,-0.2905761,-0.0053147,-0.4645471,-0.1611538,0.0169875,0.1707316,-0.4345713,-0.84494,-1.3197868,-0.2293659,-0.0398779,-0.0002069,-0.7675857,0.0829606,0.895789,0.6383482,1.0509654,0.4905393,0.0049836,0.0993391,0.1902263,0.3006344,0.6214224,0.3236928,-0.015665,-0.0039903,-0.0305565,-0.8400301,-1.0010039,-0.5149357,-0.1734299,0.1818559,-0.0061936,1.0250051,1.1462423,-0.0861313,0.2102345,-0.1287253,0.0264628,-0.015682,0.4549651,-0.1003966,-1.6858356,-0.5013776,-0.2609041,0.0805745,-0.0041166,0.5741982,0.5016176,0.1085685,0.6221569,-0.1642559,0.0080259,-0.0114421,0.5648477,-0.5311869,0.2658934,-0.2104062,0.288957,1.0935875,0.0196138,1.325767,0.6882174,0.4250908,-0.7891663,-0.7363218,-0.0352077,-0.0133674,0.8103943,-0.3395908,0.4699136,0.6577552,0.3168375,0.164507,-0.0080177,0.3627302,0.2018925,-0.013416,0.5302359,-0.0695249,-0.0049187,-0.0070183,-0.0740652,0.2213094,-0.1539007,-1.3680511,0.704794,-0.8905919,-0.0037161,-0.1550825,-0.8898001,-0.9831051,0.1776621,0.5762812,0.0132428,0.0150847,-0.3683018,1.6766331,-0.2060325,1.0725054,-1.5986016,-1.4032664,0.0247738,-0.21537,-0.7393292,-0.6401441,0.2180313,-0.5311208,0.0098544,0.0109764,-0.8698837,-0.464325,-0.2822687,-0.9221309,-0.8049142,-0.5712059,0.0196063,-0.2562474,0.7796313,0.1089114,-0.3402751,0.4951021,-0.0548853,-0.0058249,-0.0106728,-0.4667615,-0.710806,0.6467685,-0.2582809,0.3698379,0.0124268,0.9876255,0.8835575,0.4584725,0.6312486,-0.133477,-0.0302942,0.0013282,1.434678,0.1541386,0.4540014,0.7153775,-0.3892228,0.0030634,0.0190686,-0.0415807,-0.4392,0.0898546,-0.1708118,-0.6632754,-0.066106,0.0040395,-0.4421972,0.3099357,0.1326452,-2.0575068,0.2069298,-0.5687336,-0.0023823,0.4818555,-0.9103944,-0.5822631,0.1905835,0.4432746,-0.0009657,0.0078374,0.6706942,0.5406852,0.547421],[0.5798666,1.0434936,0.4611164,0.0049836,0.0923307,0.1895619,0.340345,0.5344326,0.2813281,-0.0156653,-0.0039903,-0.0522429,-0.6872026,-0.9199578],[1.8395621,-1.1133417,-0.8609489,-0.0024254,1.2891117,0.8605598,-0.823849,-1.051919,1.0160079,0.0178098,-0.0016624,1.2577791,1.3702092,-1.1233238],[0.2372195]]};
  let model;
- self.onmessage=async({data:{image,resources,hq}})=>{
+ self.onmessage=async({data:{image,resources,biref}})=>{
   try{
    if(!model){
     const js=bin=>URL.createObjectURL(new Blob([bin],{type:'text/javascript'}));
@@ -2668,40 +2939,137 @@ async function inferenceTask(){
      ort.env.wasm.numThreads=1;
      ort.env.wasm.proxy=false;
      ort.env.wasm.wasmPaths={mjs:esm,wasm:binary};
-     model=await ort.InferenceSession.create(new Uint8Array(weights),{executionProviders:['wasm'],graphOptimizationLevel:'all'});
+     model=await ort.InferenceSession.create(new Uint8Array(weights),{executionProviders:['wasm'],graphOptimizationLevel:'all',...(biref?{enableCpuMemArena:false,enableMemPattern:false}:{})});
     }finally{URL.revokeObjectURL(entry);URL.revokeObjectURL(esm);URL.revokeObjectURL(binary)}
    }
-   const N=hq?768:320,S=N*N,t=new Float32Array(S*3),scores=new Float32Array(S);
-   let peak=1;
-   for(let i=0;i<S*4;i+=4)peak=Math.max(peak,image[i],image[i+1],image[i+2]);
-   // Mirrored inference reduces sensitivity to an object's orientation.
-   for(let flip=0;flip<=(hq?0:1);flip++){
-    for(let i=0;i<S;i++){
-      const j=(flip?i+319-2*(i%N):i)*4;
-      if(hq){for(let c=0;c<3;c++)t[i+c*S]=(image[j+c]-128)/256;continue}
-      t[i]=(image[j]/peak-.485)/.229;
-      t[i+S]=(image[j+1]/peak-.456)/.224;
-      t[i+2*S]=(image[j+2]/peak-.406)/.225;
-    }
-    const name=hq?"output":model.outputNames[0],tensor=new ort.Tensor('float32',t,[1,3,N,N]);
-    const result=await model.run({[model.inputNames[0]]:tensor},[name]),d=result[name].data;
-    for(let i=0;i<S;i++)scores[i]+=d[flip?i+319-2*(i%N):i]*(hq?1:.5);
-    result[name].dispose();
-   }
+   const N=biref?1024:768,S=N*N,t=new Float32Array(S*3);
+   const means=[.485,.456,.406],std=[.229,.224,.225];
+   for(let i=0;i<S;i++)for(let c=0;c<3;c++)
+    t[i+c*S]=biref?(image[4*i+c]/255-means[c])/std[c]:(image[4*i+c]-128)/256;
+   const tensor=new ort.Tensor('float32',t,[1,3,N,N]);
+   const name=biref?'output_image':'output';
+   const result=await model.run({[model.inputNames[0]]:tensor},[name]),scores=result[name].data;
+   if(biref)for(let i=0;i<S;i++)scores[i]=1/(1+Math.exp(-scores[i]));
    let lo=1,hi=0;
    for(const a of scores){lo=Math.min(lo,a);hi=Math.max(hi,a)}
    const prob=new Uint8ClampedArray(S);
+   for(let i=0;i<S;i++)prob[i]=biref?scores[i]*255:(scores[i]-lo)*255/Math.max(.01,hi-lo);
+   result[name].dispose();tensor.dispose();
+   const evaluated=biref?0:calibrateFurniture(image,prob,N,trained);
    let sum=0;
-   for(let i=0;i<S;i++){prob[i]=(scores[i]-lo)*255/Math.max(.01,hi-lo);if(prob[i]>=128)sum++}
-   postMessage({n:N,prob,coverage:sum/S,hi,lo},[prob.buffer])
+   for(const p of prob)if(p>=128)sum++;
+   postMessage({n:N,prob,coverage:sum/S,hi,lo,evaluated},[prob.buffer])
   }catch(e){postMessage({error:e.message||String(e)})}
  }
 }
+const generalParts=[
+ [
+  "general-v1-01.bin",
+  "2e38352ec7dbac4ff837c821044d1bf8a2424b745f18dbab2cf672324568bee6"
+ ],
+ [
+  "general-v1-02.bin",
+  "f81be758154fd6a03b853f6fa0fb29ce4774a0900fcb908b9c7017c4224c2aed"
+ ],
+ [
+  "general-v1-03.bin",
+  "3ce21a3b8e4413de1844157c7e133f18ef1585d771c7bc71f70384f9ebbd0546"
+ ],
+ [
+  "general-v1-04.bin",
+  "8ab026142e0fb82fedb751816fd042b91791a338a99baff75a92011429a10240"
+ ],
+ [
+  "general-v1-05.bin",
+  "aac84e851e648dcbe2c0aeab314ac8d2063cada5350b084e3fad39efe319c29d"
+ ],
+ [
+  "general-v1-06.bin",
+  "c5afc942d6cb6f80de8f75eeff9095c0358c1228f3ed2f77c11aab8b81154eaa"
+ ],
+ [
+  "general-v1-07.bin",
+  "fecd9280f133057e0a5fc2a033a9457c328df9df304ecf205e406dca9edc2d61"
+ ],
+ [
+  "general-v1-08.bin",
+  "a91d221a929d8ffbe88e9c54a34ca2d3c654223c892da95c889efe4e434a9982"
+ ],
+ [
+  "general-v1-09.bin",
+  "0072e534d60a300bb735f5a2ba6f7505a2138746516e7fc6972603538870598f"
+ ],
+ [
+  "general-v1-10.bin",
+  "03fcd55cfb9088380d4e433c660a23de965c51f70cb1d239e2e0a93e5d6953aa"
+ ],
+ [
+  "general-v1-11.bin",
+  "74d1b99eb0373d7bee8dd7cf2b1e74f59b3c07d75cbfe137ba5aed5c314b609f"
+ ],
+ [
+  "general-v1-12.bin",
+  "e58a583468dd13f0b20a882ca3d3d8bff3b9c1ecbb83f81e866dbf578403d222"
+ ],
+ [
+  "general-v1-13.bin",
+  "a5b78b9c9a84779396ff6bac6c600a923fa5bbc712e784fe0320e312a9482f09"
+ ],
+ [
+  "general-v1-14.bin",
+  "4c58aeadb58995e813d399d00503fc5c910c5df4609df54c70638c709f40153f"
+ ],
+ [
+  "general-v1-15.bin",
+  "2184eaeef4be29c8f1e99b6fa818053976fa35b7009ab5e1b3e5c4105421af43"
+ ],
+ [
+  "general-v1-16.bin",
+  "8ba80d1d6836ddd6dd445df84252bed55d7367f864780ecb6ce7469c9592ff93"
+ ],
+ [
+  "general-v1-17.bin",
+  "39966e76f6a17241c6703e493cfa6542631b94752f1b5ff474073c3563b6e7a1"
+ ],
+ [
+  "general-v1-18.bin",
+  "4d8529f44dd098b4c91e59f5142d6b0e66a5e94abdb2768ac6ae38f81a58d43c"
+ ],
+ [
+  "general-v1-19.bin",
+  "7b6d46300c3fabf35a5c501be4afb1e700783e0494dc35a2c26b42f4e1a61f0e"
+ ],
+ [
+  "general-v1-20.bin",
+  "2e803568ea477d9b8b8b818a959916084754ad7889ac7b6b1ccdf6df69e84c75"
+ ]
+];
+const biParts=[
+ [
+  "biref-1024-v1-1.bin",
+  "2182ae1a74eee6baf1cc9f7c845a1819ace7461ec481d6ee7e41127e9598148f"
+ ],
+ [
+  "biref-1024-v1-2.bin",
+  "6db75b01f35a03fa4c387990f308ae5eb14357e3cdb5278fb71aaad3c63935d0"
+ ],
+ [
+  "biref-1024-v1-3.bin",
+  "3cd97a469ed5c34a5b7c9db9107fabc4b0a18da502cc833993fb0e621632d7b2"
+ ],
+ [
+  "biref-1024-v1-4.bin",
+  "d3df0d123062f87433cba6634b964838ef2db1330eb236f76274cec26cb27063"
+ ],
+ [
+  "biref-1024-v1-5.bin",
+  "77babecdd1f22f8aecde939d7588e90b236926de30326715e0e28f4cb0702c0b"
+ ]
+];
 const aiResources=[
  ['ort.wasm.min.js','e66568724f8848e57cc2a56e4bea3a5b86ce3ff81b2da11eac8ed7ab02b27bd4'],
  ['ort-wasm-simd-threaded.mjs','745eb7c0ce6f18a6aa521971b2877babc7ffb27eecb58ab3bc6e5ef4692672e8'],
  ['ort-wasm-simd-threaded.wasm','207d02be4591c156b0a98f024f3d58005b5b04c92274d759fb390338c63559ea'],
- ['u2netp.onnx','309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8']
 ];
 const isnetParts=[
  ['isnet-1.bin','9df4ed6ac1099b5ca03b74a9adc9d87b378d3c0a4b3c20e77ccc4b4780586b7f'],
@@ -2718,12 +3086,14 @@ async function aiAsset([file,digest]){
    return hash===digest
  }
  try{const old=await cache?.match(path);if(old){const b=await old.arrayBuffer();if(await verify(b))return b}}catch{}
- const mirror=file==='u2netp.onnx'?'@rmbg/model-u2netp@0.0.1/'+file:'onnxruntime-web@1.20.1/dist/'+file;
- for(const url of (location.protocol==='file:'?(file.endsWith('.bin')?[]:['https://cdn.jsdelivr.net/npm/'+mirror]):[path])){
-  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),45000);
+ const mirror='onnxruntime-web@1.20.1/dist/'+file;
+ const url=location.protocol==='file:'?(file.endsWith('.bin')?null:'https://cdn.jsdelivr.net/npm/'+mirror):path;
+ for(let attempt=0;url&&attempt<2;attempt++){
+  if(attempt)busy('重新下载并校验 · '+file);
+  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),180000);
   try{
-   const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal});
-   if(!r.ok)continue;
+   const r=await fetch(url,{cache:attempt?'reload':'default',credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal});
+   if(!r.ok){if(r.status===404)break;continue}
    const buf=await r.arrayBuffer();if(!await verify(buf))continue;
    try{await cache?.put(path,new Response(buf))}catch{}
    return buf
@@ -2731,10 +3101,10 @@ async function aiAsset([file,digest]){
  }
  throw Error('无法加载或校验本机 AI 文件 '+file+'，请联网重试。原图未上传。')
 }
-let aiHQ=false,aiWorker=null,aiTimer;
+let aiWorker=null,aiTimer;
 function disposeEngine(){clearTimeout(aiTimer);aiWorker?.terminate();aiWorker=null}
-async function inferROI(source,roi,hq=false,pad=0){
- if(aiHQ!==hq)disposeEngine();aiHQ=hq;const n=hq?768:320;
+async function predictMask(source,roi,pad=0,biref=false,label){
+ const n=biref?1024:768;
  const [x,y,r,b]=roi||[0,0,1,1],w=source.width,h=source.height;
  const cv=canvas(n,n),ctx=cv.getContext('2d');
  ctx.imageSmoothingQuality='high';ctx.fillStyle='#444';ctx.fillRect(0,0,n,n);ctx.drawImage(source,x*w,y*h,(r-x)*w,(b-y)*h,pad,pad,n-2*pad,n-2*pad);
@@ -2742,19 +3112,28 @@ async function inferROI(source,roi,hq=false,pad=0){
  clearTimeout(aiTimer);
  let resources=[];
  if(!aiWorker){
-  busy(hq?'加载精细模型 · 首次约 56 MB':'加载轻量模型 · 首次约 16 MB');
-  resources=await Promise.all((hq?[...aiResources.slice(0,3),...isnetParts]:aiResources).map(aiAsset));
-  if(hq){const parts=resources.splice(3);resources.push(await new Blob(parts).arrayBuffer())}
+  busy(biref==='general'?'加载 BiRefNet 标准版 · 首次约 489 MB':biref?'加载 BiRefNet · 首次约 114 MB':'加载 IS-Net · 首次约 56 MB');
+  resources=await Promise.all(aiResources.map(aiAsset));
+  const files=biref==='general'?generalParts:biref?biParts:isnetParts;
+  const bytes=new Uint8Array(biref==='general'?488774570:biref?114055755:44229662);
+  let offset=0;
+  for(let i=0;i<files.length;i+=2){
+   busy((biref==='general'?'标准版 BiRefNet':biref?'BiRefNet 复核':'IS-Net')+' · 正在校验 '+(i+1)+' / '+files.length);
+   const batch=await Promise.all(files.slice(i,i+2).map(aiAsset));
+   for(const part of batch){bytes.set(new Uint8Array(part),offset);offset+=part.byteLength}
+  }
+  if(offset!==bytes.length)throw Error('模型文件长度不一致');
+  resources.push(bytes.buffer);
   const url=URL.createObjectURL(new Blob(['('+inferenceTask.toString()+')()'],{type:'text/javascript'}));
   aiWorker=new Worker(url);URL.revokeObjectURL(url)
  }
- busy('AI 正在本机识别主体…');
+ busy(label);
  try{
   const result=await new Promise((resolve,reject)=>{
-   let timer=setTimeout(()=>reject(Error('本机 AI 运行超时，请关闭其他占用内存的网页后重试')),60000);
+   let timer=setTimeout(()=>reject(Error('本机 AI 运行超时，请关闭其他占用内存的网页后重试')),600000);
    aiWorker.onmessage=({data})=>{clearTimeout(timer);data.error?reject(Error(data.error)):resolve(data)};
    aiWorker.onerror=e=>{clearTimeout(timer);reject(Error(e.message||'浏览器不支持本机 AI，请使用新版 Chrome'))};
-   aiWorker.postMessage({image,resources,hq},[image.buffer,...resources])
+   aiWorker.postMessage({image,resources,biref},[image.buffer,...resources])
   });
   aiTimer=setTimeout(disposeEngine,45000);
   if(pad){
@@ -2766,11 +3145,35 @@ async function inferROI(source,roi,hq=false,pad=0){
  }catch(e){disposeEngine();throw e}
 }
 
+async function inferROI(source,roi){
+ const min=roi?.012:.04,failures=[];
+ let first,second,review;
+ disposeEngine();
+ try{
+  first=await predictMask(source,roi,0,false,'1 / 3　IS-Net 定位主体…');
+  if(!usableMask(first,min))first=await predictMask(source,roi,76,false,'1 / 3　调整取景复查主体…');
+ }catch(e){failures.push('IS-Net')}finally{disposeEngine()}
+ try{
+  second=await predictMask(source,roi,0,'general','2 / 3　BiRefNet 标准版正在复核完整轮廓…');
+ }catch(e){failures.push('BiRefNet 标准版')}finally{disposeEngine()}
+ // A separate model arbitrates only uncertain subjects. A crop alone is not
+ // allowed to replace the global semantic decision.
+ let r=combineMasks(first,second,min);
+ if(!usableMask(first,min)||!usableMask(second,min)||r.review.agreement<.90){
+  try{
+   review=await predictMask(source,roi,0,true,'2 / 3　独立复核模型正在检查分歧…');
+  }catch(e){failures.push('BiRefNet 复核')}finally{disposeEngine()}
+  r=finalDecision(first,second,review,min)
+ }
+ r.review.failures=failures;
+ r.review.used=[first,second,review].filter(m=>usableMask(m,min)).length;
+ if(failures.length&&!usableMask(r,min))throw Error(failures.join('、')+' 未完成，保留原图。请检查网络或可用内存后重试。');
+ return r
+}
+
 ;
 // Operations share one deterministic recipe across chat, toolbar, undo, preview and export.
 // The per-image cache holds masks only. A recipe stores model choice and ROI, never pixels.
-const aiQuality=$('#aiQuality');
-aiQuality.value=location.protocol==='file:'||/Android|iPhone|iPad/i.test(navigator.userAgent)||navigator.maxTouchPoints>1||navigator.deviceMemory<=4?'lite':'hq';
 let activeSegment='',aiJob=false;
 function validKey(key){
  if(typeof key!=='string'||key.length>160)return false;
@@ -2779,23 +3182,29 @@ function validKey(key){
   return typeof hq==='boolean'&&(box===null||Array.isArray(box)&&box.length===4&&box.every(q=>Number.isFinite(q)&&q>=0&&q<=1)&&box[2]-box[0]>=.025&&box[3]-box[1]>=.025)
  }catch{return false}
 }
+function selectionWarning({risk,review},roi,studio=false){
+  let alert='';
+  if(review?.failures?.length)alert+=review.failures.join('、')+' 未完成。';
+  if(review?.ambiguous||review?.agreement<.82||review?.confirmation<.80)alert+='主体判断有分歧，请检查缺边和背景残留。';
+  else if(risk.unclear)alert+='部分区域不确定，请用「查边」检查。';
+  if(!studio&&!alert)alert=risk.touches?'主体接触画面边缘，请检查是否完整。':!roi?'若有多件商品，请检查有无误选，需要时框选整件商品。':'';
+  return alert
+}
 async function activateMask(it,key,force=false){
  if(!key||(!force&&activeSegment===key))return;
  if(!validKey(key))throw Error('无法识别 AI 选区参数');
- const [hq,roi]=JSON.parse(key),id=session;
+ const [,roi]=JSON.parse(key),id=session;
  it.segments??=new Map();
  let r=force?null:it.segments.get(key);
  if(!r){
-  r=await inferROI(original,roi,hq);
+  r=await inferROI(original,roi);
   if(id!==session)throw Error('cancel');
   const tiny=roi ? .012 : .04;
-  if(r.coverage<tiny||r.hi<.45)r=await inferROI(original,roi,hq,hq?76:32);
-  if(id!==session)throw Error('cancel');
   if(!(r.hi>.36&&r.hi-r.lo>.13&&r.coverage>=tiny&&r.coverage<.966)){
     throw Object.assign(Error('主体不明确，未应用 AI 选区。请框选完整商品，或用「描边」指定轮廓。'),{uncertain:true})
   }
   if(it.segments.size>=5)it.segments.delete(it.segments.keys().next().value);
-  it.segments.set(key,r)
+  r.risk=segmentationReport(r,roi);r.warning=selectionWarning(r,roi);it.segments.set(key,r)
  }
  busy('正在原图坐标上精细修边…');
  await request('segment',{buffer:r.prob.slice().buffer,n:r.n,roi,key});
@@ -2804,6 +3213,37 @@ async function activateMask(it,key,force=false){
 function freezeEdit(value){
  aiJob=value;setbusy(value);
  for(const el of [$('#files'),$('#add'),$('#modes'),$('#showfiles'),$('#showpanel')])el.inert=value
+}
+// Replies use actual model outputs and current recipe values. No photo or text is posted.
+function segmentationReport({prob,n},roi){
+ let soft=0,foreground=0,border=0;
+ for(let j=0;j<prob.length;j++){
+  const v=prob[j];
+  if(v>=128){
+   foreground++;
+   if(j<n||j>=prob.length-n||j%n===0||j%n===n-1)border++
+  }
+  if(v>85&&v<170)soft++
+ }
+ const scale=roi?(roi[2]-roi[0])*(roi[3]-roi[1]):1;
+ return {area:Math.max(.1,Math.round(foreground/(n*n)*scale*1000)/10),unclear:soft>foreground*.07,touches:border>n*.15}
+}
+function statusReply(it){
+ const p=it.p,r=it.segments?.get(p.ai)?.risk;
+ const lead=p.ai&&p.cut?'AI 初选约占画面 '+(r?r.area+'%':'一部分')+'。':p.cut?'已启用手动或床垫轮廓。':'保留原背景。';
+ const detail=(p.cut?(p.transparent?'透明底':'白底')+'，边缘扩展 '+p.edge+' px，羽化 '+p.feather+' px。':'')+
+ (p.shape?'圆角 '+p.round+'%，边带 '+p.band+'%。':'')+(p.tone?'亮度 '+p.brightness+'，对比度 '+p.contrast+'，纹理 '+p.texture+'。':'');
+ const advice=!p.cut?'可以框选需要保留的主体。':r?.unclear?'部分区域难以区分前后景，建议打开「查边」检查。':r?.touches?'选区接触画面边界，请确认商品没有被截断。':'已按原图计算边缘，可点「查边」检查。';
+ return lead+detail+advice
+}
+async function dialogHistory(it,undo){
+ const from=undo?it.undo:it.redo,to=undo?it.redo:it.undo;
+ if(!from.length)return undo?'已是第一步，没有可撤销的修改。':'没有可重做的修改。';
+ const before=snapshot(),after=from.at(-1);
+ await applyState(after);
+ if(cur!==it||it.p!==after.p)throw Error('未能切换调整记录');
+ from.pop();to.push(before);update();
+ return (undo?'已撤销上一步。':'已重做上一步。')+(it.p.cut?'当前边缘扩展 '+it.p.edge+' px，羽化 '+it.p.feather+' px。':'已保留原背景。')
 }
 async function runDialogEdit(file,options,roi=null){
  if(pending||locked||aiJob)throw Error('请等待当前处理完成');
@@ -2815,21 +3255,20 @@ async function runDialogEdit(file,options,roi=null){
  }
  if(!cur?.meta)throw Error('请先选择一张照片');
  const it=cur,id=session,prev=snapshot(),p={...it.p},notes=[];
+ if(options.history)return dialogHistory(it,options.history==='undo');
+ if(options.query&&!file)return statusReply(it);
+ const changes=options.adjustments||[];
+ const needSelection=options.transparent!=null||options.refine||options.round||options.band||changes.some(c=>['edge','feather','round','band'].includes(c.key));
+ const doAI=!!(file||options.ai||(!it.p.ai&&!it.ops.some(o=>o.t==='path')&&(needSelection||!it.segments?.size)));
  let ops=it.ops.slice(),alert='';
  freezeEdit(true);clearTimeout(renderTimer);invalidateTile();revision++;
  try{
-  // Every Execute runs the selected network, including retries on the same file.
-  // Cached masks are only for undo, switching between open images and export.
+  // New photos and explicit cutouts always run the network. Subsequent
+  // slider edits preserve the current selection and any hand repairs.
+  if(doAI){
   if(options.continueEdit&&p.ai)roi=JSON.parse(p.ai)[1];
-  let high=aiQuality.value==='hq',key=JSON.stringify([high,roi]);
-  try{await activateMask(it,key,true)}
-   catch(e){
-    if(e.message==='cancel')throw e;
-    if(high&&!e.uncertain){
-     high=false;key=JSON.stringify([false,roi]);alert='精细模型不可用，已切换轻量模型。';
-     await activateMask(it,key,true)
-    }else throw e
-   }
+  const key=JSON.stringify([true,roi]);
+  await activateMask(it,key,!!(file||options.ai||it.needsReview||!it.segments?.has(key)));
   if(id!==session)throw Error('cancel');
   if(it.awaitingAI){
    // Inspect piping only after a successful neural prediction.
@@ -2837,35 +3276,73 @@ async function runDialogEdit(file,options,roi=null){
    if(id!==session)throw Error('cancel');
    it.meta=meta;it.awaitingAI=false
   }
-  if(!options.continueEdit||!p.ai){
-   p.feather=.6;p.edge=0;p.shape=false;p.frame=false;
-   ops=ops.filter(o=>!['smart','restore','erase'].includes(o.t))
-  }
+  if(!p.ai&&!it.undo.length&&!ops.length){p.feather=.6;p.edge=0;p.frame=false}
+  if(ops.some(o=>o.t==='path'))notes.push('已用 AI 选区替换描边，可撤销');
   ops=ops.filter(o=>o.t!=='path');
-  p.ai=key;p.cut=true;notes.push(high?'精细 AI 抠图':'轻量 AI 抠图');
+  p.ai=key;p.cut=true;p.smart=true;
+  const {risk:report,review}=it.segments.get(key);
+  if(review?.checked)notes.push(review.used===3?'已用三个模型交叉检查':review.used===2?'已完成双模型复核':'仅一个模型给出有效选区');
+  notes.push('初选约占 '+report.area+'% 的画面');
+
+  }
+  if(options.keep&&changes.some(c=>['brightness','contrast','texture'].includes(c.key)))throw Error('保留原色和调色要求有冲突，请分开调整。');
   if(options.keep)Object.assign(p,{tone:true,brightness:0,contrast:0,texture:0,neutral:0,autoTone:false,dust:false});
   if(options.transparent!=null){
    p.transparent=options.transparent;p.cut=true;notes.push(p.transparent?'透明底 PNG':'白底')
   }
-  if(options.refine){p.smart=true;p.cut=true;notes.push('智能修边')}
-  if(options.round||options.band){
-   if(it.meta.exists&&it.meta.kind!=='fabric'&&it.meta.confidence>.32&&(!p.ai||it.meta.lines>=2)){
-    p.band=options.band?100:(p.shape?p.band:0);p.round=options.round?100:(p.shape?p.round:0);
+  if(options.refine){p.smart=true;p.cut=true;if(!p.ai)notes.push('已按当前轮廓修边')}
+  const geometry=it.meta.exists&&it.meta.kind!=='fabric'&&it.meta.confidence>.32&&(!p.ai||it.meta.lines>=2);
+  const wantRound=options.round||changes.some(q=>q.key==='round'),wantBand=options.band||changes.some(q=>q.key==='band');
+  if(wantRound||wantBand){
+   if(geometry){
+    if(!p.shape){p.round=wantRound?100:0;p.band=wantBand?100:0}
     p.shape=true;p.localWarp=true;p.frame=false;
-    if(options.round)notes.push('圆角修整');if(options.band)notes.push('边带拉直')
-   }else alert+='未找到可靠的床垫轮廓，已跳过校形。'
+    if(wantRound&&!changes.some(c=>c.key==='round')){p.round=100;notes.push('圆角已修整')}
+    if(wantBand&&!changes.some(c=>c.key==='band')){p.band=100;notes.push('边带已拉直')}
+   }else alert+='未确认床垫双边带，已跳过校形。'
   }
-  if(options.keep)notes.push('保留原色');
-
+  if(options.keep)notes.push('已保留原色');
+  for(const adjustment of changes){
+   const {key,op,value}=adjustment;
+   const entry=[...ranges.mask,...ranges.tone,...ranges.geometry].find(c=>c[0]===key);
+   if(!entry||!Number.isFinite(value))throw Error('没有识别到可用的参数。');
+   if(!geometry&&(key==='band'||key==='round'))continue;
+   const [,label,min,max,unit]=entry;
+   if(ranges.mask.includes(entry))p.cut=true;
+   if(ranges.tone.includes(entry))p.tone=true;
+   const previous=p[key],next=Math.round((op==='set'?value:previous+value)*10)/10;
+   p[key]=ctl(next,min,max);
+   notes.push(label+'从 '+previous+' 调到 '+p[key]+unit+(next!==p[key]?'（已到限值）':''))
+  }
+  if(!notes.length&&alert)throw Error(alert);
   if(id!==session)throw Error('cancel');
   switchTab('global');checking=false;$('#inspect').setAttribute('aria-pressed','false');
+  if((doAI||options.refine)&&p.smart&&p.ai&&!ops.some(o=>o.t==='path')){
+   const native=it.w!==it.sw||it.h!==it.sh;
+   busy('3 / 3　正在原图上逐像素检查边缘 · '+it.w+' × '+it.h);
+   disposeEngine();
+   if(native)await nativeData();
+   if(id!==session)throw Error('cancel');
+   const {stats}=await request('polish',{p,ops,native});
+   if(id!==session)throw Error('cancel');
+   it.edgeStats=stats;
+   notes.push(stats.inspected?'已按 '+stats.w+' × '+stats.h+' 原图修边':'没有可分辨的边界');
+  }
   const result=await request('render',{p,ops,reference:alignSplit&&(p.shape||ops.some(o=>['push','line'].includes(o.t)))?'registered':'raw'});
   if(id!==session)throw Error('cancel');
-  if(result.studio)notes.push("包边定位");remember(it,prev);it.p=p;it.ops=ops;showPreview(result);setView('split');
-  const message=(notes.length?'已应用 '+notes.join(' · ')+'。':'')+alert;
+  if((doAI||needSelection)&&!result.hasMask)throw Error('未形成有效选区，请重新抠图或框选整件商品。');
+  if(doAI){
+   const item=it.segments.get(p.ai);
+   item.warning=selectionWarning(item,roi,result.studio);
+   alert=item.warning+alert;
+   it.needsReview=false
+  }
+  if(doAI&&result.studio)notes.push("已定位包边");remember(it,prev);it.p=p;it.ops=ops;showPreview(result);setView(doAI?'split':mode==='before'?'after':mode);
+  const message=options.query?statusReply(it):notes.join('，')+'。'+alert+(doAI&&!alert?' 可继续输入调整要求。':'');
   if(alert)toast(alert,5400);
   return message
  }catch(e){
+  if(doAI&&id===session)it.needsReview=true;
   if(id===session&&prev.p.ai&&prev.p.ai!==activeSegment)await activateMask(it,prev.p.ai);
   throw e
  }finally{
@@ -2887,20 +3364,92 @@ function finishBox(pts){
 
 ;
 // Local commands only. File contents and prompt text never leave this page.
-function parseEditPrompt(raw,fresh){
+// A follow-up uses the last successful adjustment on this photo only.
+function parseEditPrompt(raw,fresh,last=null){
  const fail=error=>({error});
  let s=raw.normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+ const command=s.replace(/^(?:请|麻烦)?(?:帮我|告诉我|帮忙|帮我看一下|看一下)?/,'').replace(/(?:一下|呢|吗|吧)?[。!?！？，,]*$/,'');
+ const undo=/^(?:undo|撤销|撤回|后退|回退|返回|还原)(?:1次|一次|最近一次|上次|上一步|刚才的?)?(?:操作|修改|调整)?$|^上一步$/.test(command);
+ const redo=/^(?:redo|重做|恢复上一步|恢复刚才的?|恢复撤销的?|取消撤销)(?:1次|一次|上次|上一步|操作|调整|修改)?$/.test(command);
+ const query=/^(?:状态|(?:看看|检查|分析|评估|看一下)(?:这张|这个)?(?:照片|图|图片|结果)|(?:现在|当前|目前|这张图|图片|查看|检查|分析|显示|查询|看看|看下)*(?:的)?(?:状态|效果|参数|进度|调整|设置|图片|结果|分析|建议|边缘|有什么问题|还有什么问题|改了什么|做了什么)(?:怎么样|如何|是多少|是什么|有哪些|好不好|好吗|建议)?|(?:还|我|这张图|接下来|下一步|应该|可以|需要|能|要)*(?:怎么|如何)(?:继续|再)?(?:调|修|调整|优化|改进|精修|处理|修图)(?:这张图|图片|得更好)?|(?:还有|还|什么|哪些|哪儿|哪里|哪些地方|什么地方|图片|现在|有)*(?:需要|还需|还要|可以|建议)(?:修|调|改|调整|优化|改进|修改)(?:吗|的地方)?|(?:效果|抠图效果|修图效果|抠得|修得|这张图|现在)(?:怎么样|如何)|(?:给点|给我|有|有什么)?(?:修图|优化|修改|调整)?建议|status)$/.test(command);
+ if(undo||redo||query){
+   if(fresh&&!query)return fail('请先处理这张图片，再撤销或重做。');
+   const options={ai:!!fresh,refine:!!fresh,continueEdit:!fresh,round:false,band:false,transparent:null,keep:false,adjustments:[],history:undo?'undo':redo?'redo':null,query:query?'status':null};
+   return {options,plan:undo?'撤销上一步':redo?'重做上一步':(fresh?'AI 抠图 · 智能修边 · ':'')+'查看当前参数与建议'};
+ }
  // Empty prompt executes AI extraction on the uploaded or current image.
  const read=re=>{const prev=s;s=s.replace(re,' ');return s!==prev};
  const keep=read(/(?:保留|保持|保真|还原|保护|不改变?|别动|不要(?:改变?|动)|维持)(?:所有|全部|原来|原有|原图|原始|商品|的|和|与|及|、|布料|面料|产品)*(?:(?:原始?|原图)?(?:纹理|原色|本色|细节|颜色|色调|纹路|色彩|画质|分辨率|质感|清晰度|logo|刺绣|7k|精度|尺寸)(?:和|与|及|、|不变)?(?:所有|全部|原有)?)+|(?:原色|原纹理|原图色调|纹理|原始分辨率)不变|(?:不|不要|无需)调色|保真/gi);
- if(/不要|不想|不用|无需|别|取消|禁止|不需要|不做|不抠|不修|不拉|不换|不改|不加|不动/.test(s))
+ if(/不要|不想|不用|无需|别|取消|禁止|不需要|不做|不抠|不修|不拉|不换|不改|不加|不动/.test(s.replace(/识别/g,'')))
    return fail('请只写要执行的操作，如「换白底，保留原纹理」。');
+ const precision=read(/(?:增强|提高|提升|优化|改善)(?:边缘|边界|轮廓)(?:识别|抠图|检测|分割|选区)?(?:精度|准确度|细度|细致度|精细度)|(?:让)?(?:边缘|边界|轮廓)(?:识别|抠图|处理|检测|分割|选区)?(?:再|更|更加|要|稍微|调得|变得)*(?:精细|细致|精确|精准|细腻)(?:一点点?|些|一些|点)?|(?:原图)?逐像素(?:精细)?修边|精细抠图/g);
+ const names={edge:'边缘',feather:'羽化',brightness:'亮度',contrast:'对比度',texture:'纹理清晰度',round:'圆角',band:'边带拉直'};
+ const step={edge:.2,feather:.2,brightness:3,contrast:4,texture:5,round:10,band:10};
+ const units={edge:'px',feather:'px',round:'%',band:'%'};
+ const adjustments=[],labels=[];
+ let problem='';
+ function adjust(key,op,value,unit=''){
+   if(!Object.hasOwn(names,key)){problem='请先指定调整项，例如「羽化加 0.2px」。';return}
+   const px=units[key]==='px';
+   if(unit&&(px?unit==='%':unit!=='%')){problem=names[key]+'请用'+(px?'像素或 px':'整数')+'。';return}
+   if(!Number.isSafeInteger(value*(px?10:1))){problem=names[key]+'支持的最小步长为 '+(px?'0.1px':'1')+'。';return}
+   if(op==='set'&&['feather','texture','round','band'].includes(key)&&value<0){problem=names[key]+'不能设为负数。';return}
+   adjustments.push({key,op,value});
+   labels.push(names[key]+(op==='set'?'设为 ':value<0?' ':' +')+value+(units[key]||''))
+ }
+ const inc='增加|增强|提高|调高|调大|加大|加强|上调|加深|加|多|高|大|强|重|扩展|扩大|扩张|扩|外扩|向外扩|往外扩';
+ const dec='减少|减小|减弱|降低|调低|调小|缩小|下调|减轻|减|少|低|小|弱|轻|收缩|缩进|内缩|内收|收紧|收进去|收进|收|缩|往里收|往内收|向内收|向内缩';
+ const set='设为|设置为|设成|设置成|调为|调成|调到|调整为|调整至|调整到|改为|改成|改到|设到|降到|降至|提高到|增加到|减少到|到|为|至|=';
+ const less=new RegExp('^(?:'+dec+')$'),absolute=new RegExp('^(?:'+set+')$');
+ const op='(?:'+set+'|'+inc+'|'+dec+')',amount='(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)',little='(?:一点点|一点儿?|一些|点儿?|少许)';
+ const mod='(?:稍微|稍稍|略微|略|继续|再|比较|适当|更加|更)*';
+ const relative=new RegExp('^'+mod+'('+op+'|[+-])?([+-]?)('+amount+')?(px|像素|%)?('+little+')?$');
+ const repeat=/^(?:继续|再来一次|继续上一步|再来点|再来一点|同样再来一次)$/.test(command);
+ const again=command&&command.match(relative);
+ const valueOf=(key,verb,sign,n)=>({op:absolute.test(verb)||(!verb&&!sign&&n)?'set':'add',value:(less.test(verb)||sign==='-'||verb==='-'?-1:1)*(n?Number(n):step[key])});
+ if(repeat||again&&(again[1]||again[2]||again[5])){
+   if(fresh||!last?.key)return fail('请先指定调整项，例如「边缘内收 0.2px」。');
+   if(repeat&&last.op!=='add')return fail('请说明方向，例如「再多一点」或「再少一点」。');
+   const a=repeat?last:valueOf(last.key,again[1],again[2],again[3]);
+   adjust(last.key,a.op,a.value,again?.[4]);s=''
+ }
+ // Convert common photographic shorthand into the same slider operations.
+ s=s.replace(/个像素/g,'像素')
+    .replace(/(增加|降低|提高|加强|减少|减小|加大)(?:一点点?|一些)(?=羽化|亮度|对比|纹理|圆角|边带)/g,'$1')
+    .replace(/(?:圆角|转角|边角)(?:再|更|过渡|稍微)*(?:柔和|圆润|自然|顺滑|平滑|圆滑|圆)(?:一点点?|点|一些)?/g,'圆角加一点')
+    .replace(/(?:把|让|将)?(?:边缘|边界|边沿|轮廓|包边)?(?:再|更|变|稍微|稍|柔化)?(?:柔和|柔软|柔滑|柔化|柔顺|柔一点)(?:点|一点点?|一些)?/g,'羽化加一点')
+    .replace(/(?:边缘|边界|轮廓)(?:再|更)?(?:硬朗|更硬|硬|利落)(?:点|一点点?|一些)?/g,'羽化减一点')
+    .replace(/(?:提亮|增亮|调亮|亮(?!度))(?=一点|点|一些|[0-9]|$|[。,])/g,'亮度加')
+    .replace(/(?:压暗|调暗|变暗|暗)(?=一点|点|一些|[0-9]|$|[。,])/g,'亮度减')
+    .replace(/(?:纹理|纹路|面料|细节)?(?:再|更)?清晰(?!度)(?:一点点?|点|一些)?/g,'纹理加一点')
+    .replace(/(?:边带|包边)(?:再|更|稍微)*(?:直|平直)(?:一点点?|点|一些)?/g,'边带拉直加一点')
+    .replace(/(?:向外|往外)(?:扩展?|扩大|扩张|延伸|推|(?=一点|点|一些|[0-9]))|外扩/g,'扩展')
+    .replace(/(?:往里|向里|往内|向内)(?:缩进?|收紧|收缩?|(?=一点|点|一些|[0-9]))|缩边|收边/g,'内收')
+    .replace(/(?:边缘|边界)(?:的)?羽化/g,'羽化')
+    .replace(/(?:边缘|轮廓)扩展(?=设|调|为|改|至|到|[=+-])/g,'边缘')
+    .replace(/拉直(?:包边|边带|侧边)/g,'边带拉直')
+    .replace(/(?:精修|修整|修|校正)圆角/g,'圆角');
+ const fields='边缘|边沿|边界|轮廓|羽化|亮度|对比度?|纹理清晰度|纹理|纹路|清晰度|细节|圆角|边带拉直|包边拉直|边带|拉直';
+ const keyOf=t=>/^(边缘|边沿|边界|轮廓)$/.test(t)?'edge':t==='羽化'?'feather':t==='亮度'?'brightness':t.startsWith('对比')?'contrast':t==='圆角'?'round':/带|拉直/.test(t)?'band':'texture';
+ const tune=new RegExp(mod+'('+op+')?('+fields+')(?:的)?(?:强度|程度|半径|幅度|量|值)?'+mod+'('+op+')?([+-]?)('+amount+')?(px|像素|%)?('+little+')?','g');
+ s=s.replace(tune,(all,before,field,after,sign,n,unit,tiny)=>{
+   if(!before&&!after&&!sign&&!n&&!tiny)return all;
+   const verb=after||before,key=keyOf(field);
+   if(absolute.test(verb)&&!n){problem='请给出'+names[key]+'的目标数值。';return ' '}
+   const a=valueOf(key,verb,sign,n);
+   adjust(key,a.op,a.value,unit);return ' '
+ });
+ s=s.replace(/(内收|内缩|收缩|扩展|缩进|收紧)([0-9]+(?:\.[0-9]+)?|\.[0-9]+)?(px|像素|%)?(一点点?|点|一些)?/g,(_,verb,n,unit)=>{
+   adjust('edge','add',valueOf('edge',verb,'',n).value,unit);return ' '
+ });
+ if(problem)return fail(problem);
+ if(keep&&adjustments.some(c=>['brightness','contrast','texture'].includes(c.key)))return fail('保留原色与调色指令冲突，请分开执行。');
  const transparent=read(/(?:背景(?:改为|改成|变成|换成|换为|为|变)?)?透明(?:背景|底图?|图|png)?|去底色|transparent(?:background)?/g);
  const white=read(/(?:纯)?白(?:色)?(?:的)?(?:背景|底(?:图|色)?)|背景(?:改为|改成|变成|换成|为|变)?(?:纯)?白色?/g);
  if(transparent&&white)return fail('白底和透明底只能选一种。');
- const repair=read(/(?:智能|自动|精细|重新)?(?:修边|修整边缘|修复(?:缺失的?)?边缘|优化边缘|细化边缘|精修边缘|边缘(?:精修|优化|修复|处理|细化)|修饰边缘|修好包边|修复包边|边缘修整)/g);
- const round=read(/(?:精修|修整|校正|调整|优化|修复|修)?圆角(?:过渡|修整|优化|精修|平滑)?/g);
- const band=read(/(?:拉直|校正|修直)(?:边带|包边|侧边)?|(?:边带|包边|侧边)(?:拉直|校正|修直)/g);
+ const repair=read(/(?:智能|自动|精细|重新)?(?:修边|修整边缘|修复(?:缺失的?)?边缘|优化边缘|细化边缘|精修边缘|边缘(?:精修|优化|修复|处理|细化)|修饰边缘|修好包边|修复包边|边缘修整)/g)||precision;
+ const round=read(/(?:精修|修整|校正|调整|优化|修复|修)?圆角(?:过渡|修整|优化|精修|平滑)?/g)||adjustments.some(a=>a.key==='round');
+ const band=read(/(?:拉直|校正|修直)(?:边带|包边|侧边)?|(?:边带|包边|侧边)(?:拉直|校正|修直)/g)||adjustments.some(a=>a.key==='band');
  const shape=read(/(?:一键|自动|整体)?精修(?:床垫)?|校形/g);
  if((shape||round||band)&&/沙发|椅子|桌子|柜子/.test(s))return fail('圆角和边带校正只适用于床垫。其他商品可用「抠图，智能修边」。');
  // Accept free-form product names only when directly attached to a selection verb.
@@ -2909,14 +3458,14 @@ function parseEditPrompt(raw,fresh){
        /调|修|换|改|图|剪|背景|底|水印|logo|添加|移|去|删|增|减|润|提|磨|画|替|生成|放|延|拉|加|阴影|滤镜|模糊|锐|清晰|重|亮|擦|遮|裁|补|导出|左|右|第|和|并|再|色$/i.test(name)?all:verb);
  const cut=read(/(?:通用|智能|自动|ai)?(?:抠图|抠出来|抠出|抠下|抠|提取|分割|选中|选择|去背景|去掉背景|移除背景|删除背景|去除背景|换底|去背|去底)|cutout|removebackground/gi);
  // Reject unknown operations instead of silently executing a supported fragment.
- const extra=s.replace(/换成|换为|改成|改为|加上|做成|设置成|设置为|设置|调成|调为|变成|改|变|背景换|背景改|自动|通用|智能|请帮我|请|帮我|这个|这张|这款|照片|图片|原图|以后|的|先|再|和|然后|并且|并|将|把|用|换|给|为|要|只|做|处理|一下|出来|成|上|ai|7k|[\s,.，。!、+；;！]/gi,'');
+ const extra=s.replace(/换成|换为|改成|改为|加上|做成|设置成|设置为|设置|调成|调为|变成|改|变|背景换|背景改|自动|通用|智能|请帮我|请|帮我|整体|这个|这张|这款|照片|图片|原图|以后|的|先|再|和|然后|并且|并|将|把|让|用|换|给|为|要|只|做|处理|一下|出来|成|上|ai|7k|[\s,.，。!、+；;！]/gi,'');
  const other=extra.replace(/床垫|沙发|桌子|椅子|座椅|单椅|柜子|商品|物体|主体|前景|主图|家具|产品|抱枕|床|凳子|布艺|皮质|布料|[黑白灰红黄蓝绿深浅米棕]色(?=床垫|沙发|桌子|椅子|商品|产品|主体)/g,'');
  if(other)
-   return fail('暂不支持「'+other.slice(0,16)+'」。请参考下方示例修改指令。');
- if(!cut&&!repair&&!round&&!band&&!shape&&!white&&!transparent&&raw.trim()&&!keep)
-   return fail('请写明操作，如「抠图换白底」或「床垫修圆角」。');
- const ai=true,options={ai,refine:true,continueEdit:!fresh&&!cut&&!!raw.trim(),round:shape||round,band:shape||band,transparent:transparent?true:white?false:null,keep};
- const steps=[ai&&'AI 抠图',options.refine&&'智能修边',(transparent||white||fresh)&&(transparent?'透明底':'白底'),options.round&&'修圆角',options.band&&'拉直边带',keep&&'保留原色和纹理'];
+   return fail('未识别「'+other.slice(0,14)+'」。可试「边缘内收 0.2px」或「再亮一点」。');
+ if(!cut&&!repair&&!round&&!band&&!shape&&!white&&!transparent&&raw.trim()&&!keep&&!adjustments.length)
+   return fail('请写明操作，如「换白底」或「床垫修圆角」。');
+ const ai=!!fresh||cut||!raw.trim(),options={ai,refine:ai||repair,continueEdit:!ai,round:shape||round,band:shape||band,transparent:transparent?true:white?false:null,keep,adjustments,history:null,query:null};
+ const steps=[ai&&(fresh?'AI 抠图':'重新 AI 抠图'),options.refine&&'原图逐像素修边',(transparent||white||fresh)&&(transparent?'透明底':'白底'),options.round&&!adjustments.some(a=>a.key==='round')&&'修圆角',options.band&&!adjustments.some(a=>a.key==='band')&&'拉直边带',keep&&'保留原色和纹理',...labels];
  return {options,plan:steps.filter(Boolean).join(' · ')};
 }
 
@@ -2924,39 +3473,38 @@ function parseEditPrompt(raw,fresh){
  const empty=$('#empty'),demo=$('#tryDemo'),start=$('#start');
  const dock=document.createElement('div'),panel=document.createElement('div');
  dock.id='chatDock';dock.hidden=true;
- dock.innerHTML='<button id="chatToggle" aria-expanded="false" aria-controls="chatPanel">'+icon('spark')+'<strong>对话修图</strong><span id="chatSummary" role="status"></span>'+icon('down')+'</button>';
+ dock.innerHTML='<div id="chatTop"><strong>'+icon('spark')+'AI</strong><div id="chatSummary" role="status" aria-live="polite" tabindex="0"></div><button id="chatToggle" aria-expanded="false" aria-controls="chatDrawer">对话'+icon('down')+'</button></div>';
  $('.statusbar').before(dock);
  empty.replaceChildren();
- empty.innerHTML='<div class="chatHero"><div class="chatMark">'+icon('spark')+'</div><h1>今天想怎么修图？</h1><p>添加图片，点「执行」直接 AI 抠图</p></div>';
+ empty.innerHTML='<div class="chatHero"><div class="chatMark">'+icon('spark')+'</div><h1>今天想怎么修图？</h1><p>添加图片，点「执行」由 AI 自动抠图</p></div>';
  panel.id='chatPanel';
  panel.innerHTML=`
-   <div id="chatHistory" role="log" aria-label="本图对话" hidden></div>
    <div class="chatBox">
     <input type="file" id="chatFile" accept="image/jpeg,image/png,image/webp" multiple hidden>
     <div class="chatAttachment" hidden><img alt=""><div><strong></strong><small></small></div><button class="ico sm" id="chatRemove" title="移除附件" aria-label="移除附件">${icon('x')}</button></div>
     <textarea rows="2" id="chatPrompt" maxlength="300" aria-label="输入修图指令" placeholder="可不填，默认 AI 抠图换白底。也可以写「透明背景」"></textarea>
-    <div class="chatActions"><button id="chatAttach" class="btn outline">${icon('plus')}<span>添加图片</span></button><span class="grow"></span><button id="chatRun" class="btn blue">执行 <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></i></button></div>
+    <div class="chatActions"><button id="chatAttach" class="btn outline" aria-label="添加图片" title="添加图片">${icon('plus')}<span>添加图片</span></button><span class="grow"></span><button id="chatRun" class="btn blue">执行 <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></i></button></div>
    </div>
    <div id="chatPlan" role="status"></div>
-   <div class="chatExamples"></div>
-   <div class="chatInfo">每次执行都由本机 AI 选取主体。多件商品可用框选。</div>`;
+   <div id="chatDrawer">
+    <div id="chatHistory" role="log" aria-label="本图对话" hidden></div>
+    <div class="chatExamples"></div>
+    <div class="chatInfo">AI 自动选取主要前景。多件商品可用框选。</div>
+   </div>`;
  empty.append(panel);
  const extra=document.createElement('div');extra.className='chatExtra';start.className='textBtn';start.textContent='批量导入';extra.append(start,demo);empty.append(extra);
- const modelChoice=document.createElement('label');
- modelChoice.className='homeModel';
- modelChoice.innerHTML='<span>本机模型</span><select id="chatQuality" aria-label="本机模型"><option value="hq">精细 · 56 MB</option><option value="lite">轻量 · 16 MB</option></select>'+icon('down');
- extra.prepend(modelChoice);
- const sel=modelChoice.querySelector('select');sel.value=aiQuality.value;
- sel.onchange=()=>{aiQuality.value=sel.value};
- aiQuality.onchange=()=>{sel.value=aiQuality.value};
+ const fidelity=document.createElement('span');
+ fidelity.className='chatFidelity';fidelity.innerHTML=icon('target')+'原图逐像素修边';
+ extra.prepend(fidelity);
  const get=id=>panel.querySelector('#chat'+id),prompt=get('Prompt'),run=get('Run'),attach=get('Attach'),remove=get('Remove'),input=get('File'),plan=get('Plan'),history=get('History'),attachment=panel.querySelector('.chatAttachment');
- const toggle=$('#chatToggle'),summary=$('#chatSummary'),examples=panel.querySelector('.chatExamples');
+ const toggle=$('#chatToggle'),summary=$('#chatSummary'),examples=panel.querySelector('.chatExamples'),drawer=get('Drawer');
  let attached=null,url='',sending=false,open=false,item=null,home=true;
- const logs=new WeakMap();
- const choices=[['抠图换白底','抠出主体，换白底，保留原纹理'],['透明底','抠出主体，透明背景'],['智能修边','智能修边'],['床垫精修','床垫，修圆角、边带拉直']];
- for(const [label,text] of choices){
+ const logs=new WeakMap(),lastAdjustment=new WeakMap();
+ const choices=[['抠图换白底','抠出主体，换白底，保留原纹理'],['透明底','透明背景'],['智能修边','智能修边'],['床垫精修','床垫，修圆角、边带拉直'],['边缘内收','边缘内收 0.2px'],['柔和一点','柔和一点'],['提亮','亮度加 3'],['当前状态','当前状态'],['撤销','撤销']];
+ for(const [i,[label,text]] of choices.entries()){
    const button=document.createElement('button');button.textContent=label;button.title=text;
-   button.onclick=()=>{prompt.value=text;refresh();if(matchMedia('(pointer:fine)').matches)prompt.focus()};examples.append(button);
+   if(i>=4)button.className='chatEditExample';
+   button.onclick=()=>{prompt.value=text;fold(false);refresh();if(matchMedia('(pointer:fine)').matches)prompt.focus()};examples.append(button);
  }
  function release(){
    if(url)URL.revokeObjectURL(url);
@@ -2964,25 +3512,28 @@ function parseEditPrompt(raw,fresh){
  }
  function refresh(){
    const selected=attached||(!home&&cur?.file);
-   attachment.hidden=!selected;
-   if(selected){
-    if(attached&&!url)url=URL.createObjectURL(attached);
-    const img=attachment.querySelector('img'),src=attached?url:cur.url;
+   attachment.hidden=!attached||!home&&open;
+   if(attached){
+    if(!url)url=URL.createObjectURL(attached);
+    const img=attachment.querySelector('img'),src=url;
     if(img.getAttribute('src')!==src)img.src=src;
-    attachment.querySelector('strong').textContent=attached?attached.name:cur.name;
-    attachment.querySelector('small').textContent=attached?'已准备好 · 等待执行':'当前图片 · '+cur.w+' × '+cur.h+' px';
-    remove.hidden=!attached
+    attachment.querySelector('strong').textContent=attached.name;
+    attachment.querySelector('small').textContent='已准备好 · 等待执行';
+    remove.hidden=false
    }
    attach.querySelector('span').textContent=attached?'更换图片':home?'添加图片':'添加新图';
-   const parsed=parseEditPrompt(prompt.value,!!attached||home);
+   attach.title=attach.querySelector('span').textContent;attach.setAttribute('aria-label',attach.title);
+   prompt.placeholder=home||attached?'可不填，默认 AI 抠图换白底。也可以写「透明背景」':'继续调整，如边缘收 0.2px';
+   const parsed=parseEditPrompt(prompt.value,!!attached||home,lastAdjustment.get(item));
    plan.classList.toggle('issue',!!parsed.error&&!!prompt.value.trim());
-   plan.textContent=sending?'正在本机处理…':parsed.error||(parsed.plan?'将执行 '+parsed.plan:'');
-   sel.disabled=sending;run.disabled=sending||!selected||!!parsed.error;
+   plan.textContent=sending?'正在本机处理…':parsed.error||(!home&&!attached&&!prompt.value.trim()?'输入指令微调，留空将重新抠图':home&&!attached?'BiRefNet + IS-Net · 首次最多 659 MB · 本机处理': '将执行 '+parsed.plan);
+   plan.title=plan.textContent;
+   run.disabled=sending||!selected||!!parsed.error;
    for(const b of [prompt,attach,remove,...examples.children])b.disabled=sending;
    const log=logs.get(item)||[];
-   history.hidden=!log.length||home||!!attached;
-   summary.textContent=sending?'正在本机处理…':attached?'待执行 · '+attached.name:log.at(-1)?.answer||'输入指令，继续调整当前图片';
-   summary.title=summary.textContent
+   history.hidden=!log.length||home;
+   const response=sending?'正在本机处理…':attached?'待执行 · '+attached.name:log.at(-1)?.answer||'可以继续调整这张图，或输入「当前状态」查看建议。';
+   if(response!==summary.textContent){summary.textContent=response;summary.scrollTop=0;summary.title=response;requestAnimationFrame(historyLabel)}
  }
  function displayLog(){
    history.replaceChildren();
@@ -2994,8 +3545,16 @@ function parseEditPrompt(raw,fresh){
    }
    requestAnimationFrame(()=>{history.scrollTop=history.scrollHeight})
  }
+ function historyLabel(){
+   const clipped=summary.scrollHeight>summary.clientHeight||summary.scrollWidth>summary.clientWidth;
+   toggle.firstChild.textContent=open?'收起':clipped?'全文':'对话';
+   toggle.title=open?'收起对话':'展开完整对话';toggle.setAttribute('aria-label',toggle.title)
+ }
+ new ResizeObserver(historyLabel).observe(summary);
  function fold(expanded){
-   open=expanded;panel.hidden=!home&&!open;toggle.setAttribute('aria-expanded',String(open));
+   open=!home&&expanded;drawer.hidden=!home&&!open;toggle.setAttribute('aria-expanded',String(open));
+   historyLabel();
+   attachment.hidden=!attached||open;
    if(open){closeRails();displayLog()}
  }
  function sync(){
@@ -3006,13 +3565,13 @@ function parseEditPrompt(raw,fresh){
    if(home&&panel.parentNode!==empty)empty.insertBefore(panel,extra);
    if(!home&&panel.parentNode!==dock)dock.append(panel);
    dock.hidden=home;
-   if(changed||home)fold(false);
+   if(changed||home||!open)fold(false);
    refresh()
  }
  new MutationObserver(sync).observe(empty,{attributes:true,attributeFilter:['hidden']});
  new MutationObserver(sync).observe($('#currentName'),{childList:true});
  new MutationObserver(refresh).observe($('#dims'),{childList:true});
- toggle.onclick=()=>{fold(!open);if(open&&!sending&&matchMedia("(pointer:fine)").matches)prompt.focus({preventScroll:true})};
+ toggle.onclick=()=>fold(!open);
  document.addEventListener('pointerdown',e=>{if(open&&!dock.contains(e.target))fold(false)},true);
  function choose(files){
    if(sending||locked||pending||dialog.open)return;
@@ -3022,9 +3581,10 @@ function parseEditPrompt(raw,fresh){
      if(attached||prompt.value.trim()){toast('对话每次处理一张。批量导入请点下方「批量导入」。',4600);return}
      addFiles(valid);return;
    }
-   release();attached=valid[0];fold(!home);refresh();
+   release();attached=valid[0];fold(false);refresh();
    if(matchMedia('(pointer:fine)').matches)prompt.focus()
  }
+ $('#import').onchange=e=>{choose(e.target.files);e.target.value='';closeRails()};
  input.onchange=()=>{choose(input.files);input.value=''};
  attach.onclick=()=>input.click();
  remove.onclick=()=>{release();refresh();prompt.focus()};
@@ -3044,27 +3604,36 @@ function parseEditPrompt(raw,fresh){
    e.stopPropagation();
    if(event!=='keydown'||e.isComposing)return;
    if(e.key==='Escape'&&open){fold(false);toggle.focus()}
-   if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run.click()}
+   if(e.key==='Enter'&&(e.ctrlKey||e.metaKey||!home&&e.target===prompt&&!e.shiftKey&&prompt.value.trim())){e.preventDefault();run.click()}
  });
  run.onclick=async()=>{
    if(sending||locked||pending||dialog.open){toast('请等当前操作完成');return}
-   const file=attached,parsed=parseEditPrompt(prompt.value,!!file);
+   const file=attached,originalItem=item,parsed=parseEditPrompt(prompt.value,!!file,lastAdjustment.get(item));
    if(!file&&home||parsed.error){refresh();return}
    const question=prompt.value.trim()||parsed.plan;
    sending=true;fold(false);refresh();
    try{
     const answer=await runDialogEdit(file,parsed.options);
-    if(!cur||file&&cur.file!==file)return;
+    if(!cur||(file?cur.file!==file:cur!==originalItem))return;
     const log=logs.get(cur)||[];
-    log.push({question,answer:answer||'已执行 '+parsed.plan});logs.set(cur,log.slice(-8));
-    release();prompt.value='';displayLog()
+    log.push({question,answer:answer||'已执行 '+parsed.plan});logs.set(cur,log);
+    const opts=parsed.options,updated=opts.adjustments.at(-1);
+    if(opts.ai)lastAdjustment.delete(cur);
+    if(updated&&(!['round','band'].includes(updated.key)||cur.p.shape))lastAdjustment.set(cur,updated);
+    else if(cur.p.shape&&opts.band!==opts.round)lastAdjustment.set(cur,{key:opts.band?'band':'round',op:'set',value:100});
+    release();prompt.value=''
    }catch(e){
     if(e.message!=='cancel'){
      const answer=e.message||'本次未完成，请稍后重试';
-     if(cur){logs.set(cur,[...(logs.get(cur)||[]),{question,answer}].slice(-8));if(file&&cur.file===file)release();displayLog()}
+     if(cur&&(file?cur.file===file:cur===originalItem)){
+       logs.set(cur,[...(logs.get(cur)||[]),{question,answer}]);if(file)release()
+     }
      toast(answer,5000)
     }
-   }finally{sending=false;sync()}
+   }finally{
+    sending=false;sync();
+    if(!home&&matchMedia('(pointer:fine)').matches&&!dialog.open)prompt.focus({preventScroll:true})
+   }
  };
  sync()
 })();

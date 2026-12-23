@@ -1,0 +1,1693 @@
+照片和分割标注署名
+Photo and segmentation annotation credits
+
+Open Images V5  ·  186 张照片及对应的实例分割标注
+
+照片由下列 Flickr 作者提供，采用知识共享署名 2.0 通用许可协议（CC BY 2.0）。
+Google LLC 提供的实例分割标注采用知识共享署名 4.0 国际许可协议（CC BY 4.0）。
+照片与标注用于样本筛选、模型训练或效果评估。分割蒙版经最近邻缩放，与照片尺寸对齐，用于对比和训练。此处不发布原照片或蒙版。
+作者姓名和作品标题沿用 Open Images 收录的公开署名与标题。每条记录列出照片原网页、标注来源及压缩包内对应的蒙版名称。署名不代表作者认可或推荐相关模型。
+
+The photographs are credited to the Flickr creators listed below under CC BY 2.0.
+Instance segmentation annotations are credited to Google LLC under CC BY 4.0.
+The photographs and annotations were used for sample selection, training or evaluation.
+Masks were resized by nearest-neighbor sampling to match photograph dimensions for comparison and training.
+No original photographs or masks are distributed here. Credits do not imply endorsement.
+
+数据集与许可说明 / Dataset and license information
+https://storage.googleapis.com/openimages/web/factsfigures.html
+https://storage.googleapis.com/openimages/web/download_v7.html
+
+[001] Duke, I
+摄影 / Photo by  Newtown grafitti
+https://www.flickr.com/photos/newtown_grafitti/8890314112
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-2.zip
+2eeec709f51ecd0d_m02crq1_e1ecc6b7.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[002] Copenhagen
+摄影 / Photo by  Scott Allen
+https://www.flickr.com/photos/scottandjayne/6812100728
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-3.zip
+3f6e15958d41abf9_m026qbn5_dd55abfd.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[003] 020 Chair and a Half
+摄影 / Photo by  Rodney
+https://www.flickr.com/photos/rjhuttondfw/2849276810
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-5.zip
+571e87b93aecab33_m026qbn5_8464c34c.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[004] New Couch
+摄影 / Photo by  Dean Souglass
+https://www.flickr.com/photos/deansouglass/870799088
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-2.zip
+296e2701210a2cab_m03m3pdh_aab6a72d.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[005] DSCF2803
+摄影 / Photo by  eric molina
+https://www.flickr.com/photos/iamagenious/5216567299/
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-7.zip
+7d1dc0fae60ed7e8_m03m3pdh_2d8b8785.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[006] couches, apparently
+摄影 / Photo by  Blake Patterson
+https://www.flickr.com/photos/blakespot/4498030418
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-9.zip
+9a78a47aa2130c4d_m03m3pdh_7dab0176.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[007] IMG_1892
+摄影 / Photo by  Jim Holmes
+https://www.flickr.com/photos/jimholmes/3758014509
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-7.zip
+71f5556efb79e111_m03m3pdh_de304529.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[008] Gigaom office2
+摄影 / Photo by  Mathew Ingram
+https://www.flickr.com/photos/mathewingram/16064841431
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-7.zip
+7d709e8151fe48bf_m03m3pdh_4ab86f57.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[009] Sofa Nr. 3
+摄影 / Photo by  Erich Ferdinand
+https://www.flickr.com/photos/erix/2653797190
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-c.zip
+cb1abb0fc94b341a_m03m3pdh_61b98cac.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[010] 100_0615
+摄影 / Photo by  redgenner
+https://www.flickr.com/photos/41371849@N05/5350014907
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-f.zip
+fe1fe5e1e00b0107_m03m3pdh_4e7ad90c.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[011] Sofa brown with cushion
+摄影 / Photo by  jacquelinekothbauer
+https://www.flickr.com/photos/71128088@N00/399018082
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-8.zip
+83aae7915aabcbd8_m026qbn5_c87aaa1a.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[012] For sale: Chesterfield four seater sofa
+摄影 / Photo by  Sebastiaan ter Burg
+https://www.flickr.com/photos/ter-burg/14893463378
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-c.zip
+cb03eca4f09ca633_m03m3pdh_656a6533.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[013] IMG_8342
+摄影 / Photo by  Hank Hession
+https://www.flickr.com/photos/hankhession/9102547880/
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Loveseat
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-5.zip
+5c24a157dc99ac6b_m0703r8_84f5e7f1.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[014] Great Room-7
+摄影 / Photo by  Lenny Santamaria
+https://www.flickr.com/photos/lvsportfoliopix/9926075306
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Loveseat
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-1.zip
+1b8500e0e4938e77_m0703r8_0081b40c.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[015] IMG_2664.JPG
+摄影 / Photo by  sylvar
+https://www.flickr.com/photos/sylvar/5961454599
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-c.zip
+c6bbe756d89aaacf_m02crq1_aad5a78d.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[016] IKEA STHLM
+摄影 / Photo by  Joakim Jardenberg
+https://www.flickr.com/photos/jocke66/456776348
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Loveseat
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-9.zip
+9913bc3a5ffdd64b_m0703r8_28a073c5.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[017] living room
+摄影 / Photo by  The Wu's Photo Land
+https://www.flickr.com/photos/photowu/47953303
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-e.zip
+e6d27669b2efb650_m02crq1_2dfe1f62.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[018] Street Furniture
+摄影 / Photo by  Fraser Smith
+https://www.flickr.com/photos/frasshanghai/20679219800
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-0.zip
+0f29a2812d951d97_m03m3pdh_9dc21f0f.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[019] Easy chair
+摄影 / Photo by  Dan Phiffer
+https://www.flickr.com/photos/dphiffer/21982084
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-c.zip
+cfbec9a293d2ee73_m02crq1_2ca2a1d2.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[020] Living Area
+摄影 / Photo by  jdeeringdavis
+https://www.flickr.com/photos/hayesandjenn/4728474200
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-d.zip
+d6aeabaa3367dcaa_m02crq1_c31f81e5.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[021] IMG_7927
+摄影 / Photo by  M Nemoianu
+https://www.flickr.com/photos/86757740@N00/5845638985/
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-5.zip
+5ea13fbbd1a1474f_m026qbn5_6d89f4bf.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[022] Dinning area
+摄影 / Photo by  jgagnon
+https://www.flickr.com/photos/jgagnon/8701308063
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-0.zip
+0651ced5fb5f7a21_m03m3pdh_2e6941d3.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[023] basement living 4
+摄影 / Photo by  Amy West
+https://www.flickr.com/photos/amy_elizabeth_west/4586518760/
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-a.zip
+a04157ad11c879e2_m02crq1_86e7d507.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[024] @bjorn's
+摄影 / Photo by  ruben van eijk
+https://www.flickr.com/photos/073/3177600926
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-1.zip
+115ca6aa3522da5a_m02crq1_f6ea0215.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[025] Untitled
+摄影 / Photo by  Wufoo Team
+https://www.flickr.com/photos/wufoo/5603527713
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-e.zip
+e7574843621495bd_m02crq1_1c46fc20.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[026] IMG_0186
+摄影 / Photo by  Caz and Craig Makepeace
+https://www.flickr.com/photos/teammakepeace/5243275759
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-2.zip
+2e3ff32cd2fe4db9_m03m3pdh_6f1c9d54.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[027] La chambre d'esthétique De Stijl (Villa Cavrois, Croix)
+摄影 / Photo by  Jean-Pierre Dalbéra
+https://www.flickr.com/photos/dalbera/20059027984
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-1.zip
+15f0965b63397a40_m02crq1_5224496f.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[028] sofa
+摄影 / Photo by  kishisaka
+https://www.flickr.com/photos/70681780@N00/3685357058
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-a.zip
+a45ae0f7162c07eb_m026qbn5_ead260d2.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[029] 1B, Bay window, adult children's bedroom, Sherwood Forest Court
+摄影 / Photo by  Deb Nystrom
+https://www.flickr.com/photos/stella12/12932970774
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Loveseat
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-5.zip
+50e978e23c0308bf_m0703r8_25ed5dae.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[030] DSC01197
+摄影 / Photo by  Richard Berg
+https://www.flickr.com/photos/richardberg/9729141003
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-9.zip
+9d848059d846a9f2_m03m3pdh_1e9b2209.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[031] Jamie's Couch
+摄影 / Photo by  Matthew Clark
+https://www.flickr.com/photos/mjc/52180089
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-6.zip
+6ecf5f28c5b386f1_m03m3pdh_ddfcab22.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[032] Pavelleó Mies van del Rohe - Barcelona Chair
+摄影 / Photo by  yisris
+https://www.flickr.com/photos/yisris/267915733
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-e.zip
+e5202194c09bf353_m02crq1_fdb11e63.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[033] One man's garbage
+摄影 / Photo by  Soham Banerjee
+https://www.flickr.com/photos/soham_pablo/2042306772
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-b.zip
+b39db596aa483e38_m026qbn5_137dddf8.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[034] Furniture Set
+摄影 / Photo by  Ryan Desiderio
+https://www.flickr.com/photos/ryandesiderio/5007398917
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-7.zip
+70a6c792e498bccc_m026qbn5_c1e2505c.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[035] Couch for free (anyone?)
+摄影 / Photo by  Colin Mutchler
+https://www.flickr.com/photos/activefree/2423161538
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-e.zip
+e439430f8ba8ef09_m026qbn5_c8de323c.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[036] Chair in Coldfall wood, London
+摄影 / Photo by  Mark Hillary
+https://www.flickr.com/photos/markhillary/324985969/
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-f.zip
+ffa70a65bc910ea4_m02crq1_60c36773.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[037] Rock N roll Beds
+摄影 / Photo by  Vanguard Conversions
+https://www.flickr.com/photos/62144866@N04/7872013606
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-4.zip
+44056d6e8662c0f1_m02crq1_5997a582.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[038] Decaying chair
+摄影 / Photo by  Danielle Walquist  Lynch
+https://www.flickr.com/photos/25195310@N02/6121003070
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-b.zip
+bbe447d187440a43_m02crq1_a5bcd115.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[039] Untitled
+摄影 / Photo by  Sodanie Chea
+https://www.flickr.com/photos/sodaniechea/8017363866
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Loveseat
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-e.zip
+eabe4bd48401ad58_m0703r8_493baec1.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[040] Couch + Coffee Table
+摄影 / Photo by  Christopher
+https://www.flickr.com/photos/hydrolix/515238697
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-5.zip
+5dd20dcfad4d13fa_m026qbn5_5d4b21dd.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[041] Hospital Room
+摄影 / Photo by  Kyle Taylor
+https://www.flickr.com/photos/kyletaylor/936422226
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-a.zip
+a28a03b0d0cf8f93_m03m3pdh_a30b3bd2.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[042] Our New Hokku Designs Baxton Coffee Table
+摄影 / Photo by  Carlos Pacheco
+https://www.flickr.com/photos/carlos-pacheco/16614023802
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-2.zip
+2c9a27402bd4b84d_m026qbn5_ec9f4a80.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[043] 5 - Re-covered & Refreshing
+摄影 / Photo by  curtainsbyjoanne
+https://www.flickr.com/photos/38009628@N08/8147744806
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Loveseat
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-f.zip
+f95cc8d6dc6a10ae_m0703r8_8a29ce51.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[044] Hint of texture in my lounge
+摄影 / Photo by  Prudence Styles
+https://www.flickr.com/photos/71738633@N02/6623811103
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-6.zip
+6bcbb7a4cdc162f3_m03m3pdh_8275a42b.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[045] IMAG0148
+摄影 / Photo by  Chris Brown
+https://www.flickr.com/photos/ccpsl/7504468026
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-0.zip
+0a15d0aae0dfcbc6_m026qbn5_40d5b57b.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[046] IKEA EKTORP Sofa - $200
+摄影 / Photo by  Adam Dachis
+https://www.flickr.com/photos/dachis/7696005840
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-0.zip
+01f118711ba15c0a_m026qbn5_bfb61985.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[047] IMG_0012
+摄影 / Photo by  H2O ai
+https://www.flickr.com/photos/h2oai/15844855476/
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-e.zip
+e0a010d65d006efe_m026qbn5_89f6e0b4.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[048] after
+摄影 / Photo by  Joel Kramer
+https://www.flickr.com/photos/75001512@N00/238657364
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-f.zip
+f20933144f9ac79a_m03m3pdh_243d2a95.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[049] $17 easy chair
+摄影 / Photo by  rochelle hartman
+https://www.flickr.com/photos/tinfoilraccoon/5679609493
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Loveseat
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-c.zip
+c00738667dfdb1ae_m0703r8_323292db.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[050] Abbey of Loreto #6
+摄影 / Photo by  Chiara Marra
+https://www.flickr.com/photos/chiaramarra/480370118
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-8.zip
+86d50157682e3754_m02crq1_d54134de.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[051] Untitled
+摄影 / Photo by  Kevin Marsh
+https://www.flickr.com/photos/kevinmarsh/3028142323
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-e.zip
+e76010b71568989a_m026qbn5_f9b0cdb9.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[052] DSCF7197
+摄影 / Photo by  thekirbster
+https://www.flickr.com/photos/kirbyurner/16975169267
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-6.zip
+65fc3f65360880d8_m026qbn5_b5b57ad3.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[053] Havana1 2014 024 (230)
+摄影 / Photo by  Nina Hale
+https://www.flickr.com/photos/94693506@N00/15374292913
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Loveseat
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-f.zip
+ff18b8a051b50aaa_m0703r8_cf5b964d.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[054] Floral Setee
+摄影 / Photo by  Jonathan Haeber
+https://www.flickr.com/photos/tunnelbug/9095139496
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-8.zip
+8dc9e737e464866b_m03m3pdh_c4926e09.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[055] silvercouch
+摄影 / Photo by  Bob Doran
+https://www.flickr.com/photos/humblog/2809675922
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-5.zip
+51a73c069fc0095f_m03m3pdh_78270d62.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[056] 010
+摄影 / Photo by  Milan Klusacek
+https://www.flickr.com/photos/follow777/6895071013
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-3.zip
+38256644e1edb977_m026qbn5_e715ced4.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[057] For sale: Chesterfield four seater sofa
+摄影 / Photo by  Sebastiaan ter Burg
+https://www.flickr.com/photos/ter-burg/14893517887
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-8.zip
+857b31d5463e0943_m03m3pdh_f9eda52c.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[058] Boomerang
+摄影 / Photo by  Rachel Hinman
+https://www.flickr.com/photos/rhinman/4656273767
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-2.zip
+29c742032dc416b0_m02crq1_e78eae5e.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[059] COLD
+摄影 / Photo by  Danilo Vidovic
+https://www.flickr.com/photos/vydd/15515997800
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-f.zip
+f763db801dff6430_m03m3pdh_15281848.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[060] most uncomfortable "couch" ever
+摄影 / Photo by  Nika Vee
+https://www.flickr.com/photos/nika/2140724832
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-c.zip
+c94074cc7712414c_m026qbn5_85ea509d.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[061] IMG_0393
+摄影 / Photo by  Renzelle Mae Abasolo
+https://www.flickr.com/photos/maehabasolo/9157879423
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-8.zip
+8e26d360752dc002_m03m3pdh_570b0dec.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[062] the winner is...
+摄影 / Photo by  Dan Kamminga
+https://www.flickr.com/photos/dankamminga/5896212
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-9.zip
+935027091b243ed9_m026qbn5_ea31f31e.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[063] Aphrodite sofas
+摄影 / Photo by  martinvarsavsky
+https://www.flickr.com/photos/martinvars/6113609575
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-1.zip
+11e349eddb991989_m02crq1_096fe99b.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[064] Untitled
+摄影 / Photo by  Jamiecat *
+https://www.flickr.com/photos/jamiecat/4449821567
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-e.zip
+e46ae5193b5b48dc_m026qbn5_5905cefd.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[065] Sleeper Sofa (2)
+摄影 / Photo by  Steven Groves
+https://www.flickr.com/photos/stevengroves/4908085676
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-8.zip
+8b2f734993c80027_m026qbn5_f859fdec.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[066] Recliner
+摄影 / Photo by  Jeremy Noble
+https://www.flickr.com/photos/uberculture/3872418753
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-7.zip
+75d9cdc5ec085f7b_m03m3pdh_834d2776.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[067] Another angle
+摄影 / Photo by  Luz
+https://www.flickr.com/photos/nieve44/3369791075
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-8.zip
+8d61c33e4f949261_m026qbn5_abe91e26.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[068] cojines
+摄影 / Photo by  medea_material
+https://www.flickr.com/photos/medea_material/3785879593
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-0.zip
+08b35f797740dba6_m026qbn5_72ee4fe6.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[069] Black Counch #1
+摄影 / Photo by  Andrew Michael Nathan
+https://www.flickr.com/photos/digitaldrew/4929845469
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-0.zip
+00a55e292e46550a_m03m3pdh_6c778d36.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[070] Maddy's Sofa
+摄影 / Photo by  Uncle Fester
+https://www.flickr.com/photos/burkeandhare/7818684444
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-e.zip
+efab1896bde1ae53_m026qbn5_5c8e3970.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[071] Where Father was Hacked
+摄影 / Photo by  Jim McIntosh
+https://www.flickr.com/photos/jimcintosh/6013434966
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-1.zip
+13b734a953cc37b3_m03m3pdh_c87c7831.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[072] Reupholstered French Antique Sofa Louis XVI style
+摄影 / Photo by  French Finds
+https://www.flickr.com/photos/frenchfinds/6690255405
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-7.zip
+77c18a9ade7b9121_m02crq1_58cf40d0.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[073] Our new Danish leather
+摄影 / Photo by  Simon Doggett
+https://www.flickr.com/photos/simondee/6315175777
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-b.zip
+b35a116c3652afb9_m026qbn5_a62509c1.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[074] 20140818_122155
+摄影 / Photo by  Sally
+https://www.flickr.com/photos/quiltsalad/16519641626
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-a.zip
+a440088b113f09a0_m02crq1_4bfc3671.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[075] sofaecke
+摄影 / Photo by  Markus ›fin‹ Hametner
+https://www.flickr.com/photos/mhxbhd/5157327175
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-e.zip
+e4a6bc2b5ef4b448_m026qbn5_26b17fa5.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[076] CRIB BEDSKIRT- Sage Green String
+摄影 / Photo by  boujiandnouna
+https://www.flickr.com/photos/boujid/4594698508
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-6.zip
+692d8a604ba724b5_m02crq1_e83bca9d.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[077] Untitled
+摄影 / Photo by  Jamiecat *
+https://www.flickr.com/photos/jamiecat/4450685908
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-5.zip
+559cfe1b65632630_m026qbn5_351f1e5a.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[078] 2 Seat Couch Furniture Public Domain Photo
+摄影 / Photo by  Iwan Gabovitch
+https://www.flickr.com/photos/qubodup/8756821513
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Loveseat
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-4.zip
+4d93eeb1403977d7_m0703r8_b11f5c5c.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[079] Renovación en Nueva York
+摄影 / Photo by  Corona Mejora Tu Vida CORONA
+https://www.flickr.com/photos/disenoyarquitectura/6151423650
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-c.zip
+cc4ce8f0efa4b422_m02crq1_59397eb1.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[080] CIMG2982
+摄影 / Photo by  Bo-Yi Wu
+https://www.flickr.com/photos/appleboy/9073988780
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-f.zip
+f9e88bece2ae9a40_m03m3pdh_b6e44f5f.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[081] Natuzzi Italia
+摄影 / Photo by  aconline
+https://www.flickr.com/photos/aconline/8046994010
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-5.zip
+552ed4d7fc5e3f63_m026qbn5_67670c04.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[082] Antique Bench
+摄影 / Photo by  Thomas Quine
+https://www.flickr.com/photos/quinet/6564330807
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-5.zip
+529f91432a0d4a6f_m026qbn5_3b6c859f.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[083] Rutland chesterfield sofa in Black
+摄影 / Photo by  Chester Field
+https://www.flickr.com/photos/chesterfieldsofa/3464682527
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-b.zip
+bb473fe221c707e5_m026qbn5_2153ff8e.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[084] Jav's Camera Do Not Touch 241
+摄影 / Photo by  ActivistArtistA
+https://www.flickr.com/photos/activistartistaimages/4357990098
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-5.zip
+5be8fe2fc78d4388_m026qbn5_5169299c.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[085] barcelona-chair
+摄影 / Photo by  andreas_fischler
+https://www.flickr.com/photos/fischler/4457379298
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-5.zip
+5b0111eea95694dc_m026qbn5_e7b80480.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[086] IMG_2496
+摄影 / Photo by  jcrakow
+https://www.flickr.com/photos/bionicfarmer/3488751592
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-7.zip
+74b5a54ff72f1bfe_m026qbn5_d40aa33b.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[087] Portrait of the Best Seat in the House 1.0
+摄影 / Photo by  J Iannone
+https://www.flickr.com/photos/jiannone/362208519
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-b.zip
+b4eddf93a0ed5947_m03m3pdh_015d1780.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[088] Not the Comfy Chair!
+摄影 / Photo by  Alex Brown
+https://www.flickr.com/photos/alexbrn/5635243178
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-2.zip
+2c4d23db8687868e_m02crq1_12268ac3.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[089] 20140810_084550
+摄影 / Photo by  Gordon Tarpley
+https://www.flickr.com/photos/gordontarpley/14700278310
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Loveseat
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-8.zip
+87fdc2136aa61c5c_m0703r8_8a9b9a41.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[090] Apt Living
+摄影 / Photo by  Forsaken Fotos
+https://www.flickr.com/photos/55229469@N07/18810939839
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-f.zip
+fa4ced6645e5f55e_m02crq1_fe2fb5cd.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[091] college couch in the green room @ little fox
+摄影 / Photo by  Jordan Fischer
+https://www.flickr.com/photos/jordanfischer/4119439746
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-6.zip
+6c2be8c0390d1ff1_m03m3pdh_0a1387f5.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[092] bond villain armchair
+摄影 / Photo by  Ian Hughes
+https://www.flickr.com/photos/epredator/2670358225
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-3.zip
+343cfc8c32c8ad59_m03m3pdh_2ac17e3c.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[093] vagina sofa
+摄影 / Photo by  JPAvocat
+https://www.flickr.com/photos/40697521@N00/14825628760
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-5.zip
+5fc52815d4cd62c5_m03m3pdh_964e8b45.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[094] Sofá novo
+摄影 / Photo by  Lello Lopes
+https://www.flickr.com/photos/23740615@N05/3251805438
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-8.zip
+819903f6353b60b5_m03m3pdh_89858bc8.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[095] Couch final look
+摄影 / Photo by  Anna Majkowska
+https://www.flickr.com/photos/majkowska/57853905
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-4.zip
+48b32a631b8f954b_m03m3pdh_73a59afb.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[096] couch before 1
+摄影 / Photo by  damph
+https://www.flickr.com/photos/47993455@N00/1060880139
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Loveseat
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-b.zip
+b67fb08c393a78bc_m0703r8_1089a33c.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[097] Sofa i god stand gis bort mot henting
+摄影 / Photo by  Eirik Newth
+https://www.flickr.com/photos/eiriknewth/1709620048
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Loveseat
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-3.zip
+39def5f0acdfe2cc_m0703r8_46b78236.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[098] That Fucking Couch
+摄影 / Photo by  Lachlan Hardy
+https://www.flickr.com/photos/lachlanhardy/10866417206
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-b.zip
+b2a1b2f9988a7b44_m026qbn5_60e06fa5.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[099] 7 - Re-covered futon & bolsters
+摄影 / Photo by  curtainsbyjoanne
+https://www.flickr.com/photos/38009628@N08/8147712509
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-7.zip
+7eb7440c3e6a49a7_m026qbn5_c011c579.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[100] couch after 5
+摄影 / Photo by  damph
+https://www.flickr.com/photos/47993455@N00/1061739914
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Sofa bed
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-2.zip
+29c236b0dd8e9be0_m03m3pdh_3e08938d.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[101] Unser neues Büro Sofa! Danke Peter! #elschundfink #Münster #sofa
+摄影 / Photo by  Michael
+https://www.flickr.com/photos/elschy/18425475741
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Studio couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-a.zip
+a857d51364039de1_m026qbn5_53d22857.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[102] Fainting Couch
+摄影 / Photo by  Vegan Feast Catering
+https://www.flickr.com/photos/veganfeast/4571385500
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-1.zip
+1775f9e04be05486_m02crq1_2f488389.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[103] mush mash
+摄影 / Photo by  Julie Jordan Scott
+https://www.flickr.com/photos/juliejordanscott/14479375383
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Couch
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-2.zip
+2635b7c9951e1aec_m02crq1_d794cb0e.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[104] Morning
+摄影 / Photo by  chispita_666
+https://www.flickr.com/photos/gusilu/5341711423
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-0.zip
+082b50254afc81a3_m034c16_6a0e1c37.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[105] french damask pillow
+摄影 / Photo by  Deanna
+https://www.flickr.com/photos/prettyinpink320/3571418402
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-6.zip
+648c75973c548250_m034c16_58ce9e62.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[106] tree pillow
+摄影 / Photo by  Kriszta
+https://www.flickr.com/photos/kicsoda/4401060146
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-e.zip
+ef53b6a0fe9bb275_m034c16_4e649a17.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[107] personalized pillows
+摄影 / Photo by  Personal Creations
+https://www.flickr.com/photos/personalcreations/19736551928
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-6.zip
+6ba87681cfebcfbd_m034c16_355c15de.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[108] Sweet Dreams
+摄影 / Photo by  Scott McLeod
+https://www.flickr.com/photos/mcleod/3970906486
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-f.zip
+f989cfdb5b683318_m034c16_84539be9.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[109] 봄빛 쿠션커버
+摄影 / Photo by  어쩌면 프로젝트
+https://www.flickr.com/photos/sinbiphone/13369542004
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-6.zip
+6895057bf9adff0d_m034c16_53669f5e.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[110] MONKEY!!!!!!!!
+摄影 / Photo by  qarylla
+https://www.flickr.com/photos/9976893@N04/6572539643
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-7.zip
+754740b4ad355ddb_m034c16_e200c20f.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[111] deer1
+摄影 / Photo by  Cindy
+https://www.flickr.com/photos/hazeldog/11847308934
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-b.zip
+bd875268187f0d7e_m034c16_a3a5b5fa.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[112] Hand embroidered abstract decorative pillow cover
+摄影 / Photo by  Hey Paul Studios
+https://www.flickr.com/photos/hey__paul/9020676409
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-9.zip
+9d4a8afca8af8d8a_m034c16_05c2b9c0.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[113] IMG_0618
+摄影 / Photo by  John Pannell
+https://www.flickr.com/photos/johnpannell/2236797328
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-6.zip
+6c98114a44982486_m034c16_66fa8fb2.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[114] Skunkboy Creatures Swap
+摄影 / Photo by  Crafty Fox
+https://www.flickr.com/photos/craftyfoxes/4404277575
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-5.zip
+5bdbbb45a478b9ff_m034c16_886de280.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[115] falcon
+摄影 / Photo by  Martha W McQuade
+https://www.flickr.com/photos/uniform-studio/3150780013
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-9.zip
+95205145a16c419c_m034c16_f368a367.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[116] Mam's Cushion
+摄影 / Photo by  purplegothicqueen
+https://www.flickr.com/photos/purplegothicqueen/6563882497
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-e.zip
+ee90cee5f27f7003_m034c16_367de0ac.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[117] floral pillow
+摄影 / Photo by  Judy Tepley
+https://www.flickr.com/photos/7898902@N05/9657663914/
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-9.zip
+96fc0b0cc186268f_m034c16_ac2806de.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[118] Fluffed pillow
+摄影 / Photo by  peapod labs
+https://www.flickr.com/photos/peapodlabs/7110006575
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-8.zip
+8eeafc103a8ea08b_m034c16_d309b2ba.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[119] Christmas Pillow
+摄影 / Photo by  Rachel Booth
+https://www.flickr.com/photos/mrsrachelsbooth/8226956841
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-a.zip
+a0caf5bbd8e1f5b4_m034c16_b327ea7c.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[120] Troca - Carol Diniz
+摄影 / Photo by  Sabrina Eras
+https://www.flickr.com/photos/sabrinaeras/2058085500
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-9.zip
+9ebdece800e3ed79_m034c16_c2d4f6ee.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[121] Custom Pillow Shams
+摄影 / Photo by  curtainsbyjoanne
+https://www.flickr.com/photos/38009628@N08/16455884531
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-1.zip
+1f5221094e2ee034_m034c16_f94fe5da.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[122] mini tavolino (aperto)
+摄影 / Photo by  oggetti_arte
+https://www.flickr.com/photos/78645841@N06/6899290304
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-e.zip
+ea91893686020163_m05kyg__20bb1270.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[123] Scottish Furniture Makers Exhibit
+摄影 / Photo by  Jordanhill School D&T Dept
+https://www.flickr.com/photos/designandtechnologydepartment/4013029967
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-4.zip
+4f5d42338fc8aed0_m047j0r_8715dcf3.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[124] IMG_7756
+摄影 / Photo by  angi231700
+https://www.flickr.com/photos/49725418@N07/6887302793
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-9.zip
+90938616b44d5666_m047j0r_e678714f.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[125] L1026860.jpg
+摄影 / Photo by  George  Capalbo
+https://www.flickr.com/photos/gnc1000/16982082997
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-3.zip
+329eb1c79bca4679_m05kyg__aff6c1a2.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[126] Gateleg Folding Leaf Table
+摄影 / Photo by  cybrgrl
+https://www.flickr.com/photos/cybrgrl/4768525961
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-c.zip
+c92bfdffe1cf7f72_m05kyg__836d8a2e.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[127] USM Haller bookcase
+摄影 / Photo by  smow blog
+https://www.flickr.com/photos/smowblog/3634968539
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-c.zip
+cd0f444cde5e6f84_m047j0r_b03f8946.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[128] Bruxelles 2009 piano "1900"
+摄影 / Photo by  peuplier
+https://www.flickr.com/photos/peuplier/4014200845
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-3.zip
+3c4ed73cb7cfc280_m05kyg__0ce381eb.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[129] Bathroom Construction
+摄影 / Photo by  Chris Lattuada
+https://www.flickr.com/photos/blineconstruction/5451026289
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-b.zip
+bb561fb5cebe8415_m05kyg__02bee56b.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[130] DSC06194
+摄影 / Photo by  Jay Cross
+https://www.flickr.com/photos/jaycross/2439647793
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-6.zip
+655c336ab92f9502_m047j0r_56333e40.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[131] Douglas Macarthur desk
+摄影 / Photo by  Alan Light
+https://www.flickr.com/photos/alan-light/18121866512
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-8.zip
+8c645dd8da92ec0b_m05kyg__e25560bd.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[132] Haywood Wakefield
+摄影 / Photo by  Cambodia4kids.org Beth Kanter
+https://www.flickr.com/photos/cambodia4kidsorg/3605334934
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-2.zip
+2cea6fa6d7c15302_m05kyg__386d18f5.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[133] Dresser
+摄影 / Photo by  Amy G
+https://www.flickr.com/photos/apple_pathways/5778597117
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-f.zip
+f701b6ac595a0361_m05kyg__ea5fdc0a.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[134] 2006 PNE Prize Home Lottery Home in Vancouver, BC, Canada
+摄影 / Photo by  Brian Chow
+https://www.flickr.com/photos/free-stuff/231384434
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-7.zip
+798e136c7712ae9c_m05kyg__0e9004e5.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[135] cayenne
+摄影 / Photo by  Chuzai Living
+https://www.flickr.com/photos/7359183@N08/5094550775
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-b.zip
+b6798d4660eb5072_m047j0r_91f991e5.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[136] 2012-12-06 16.51.18
+摄影 / Photo by  tequilamike
+https://www.flickr.com/photos/hyttinen/8262387337
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-5.zip
+51bdb40a3f51cce3_m05kyg__f7430e03.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[137] Black Country Living Museum - The Workers' Institute - record player
+摄影 / Photo by  Elliott Brown
+https://www.flickr.com/photos/ell-r-brown/6061862309
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-1.zip
+1b7ba40249e89d8d_m05kyg__55f0b6c0.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[138] Kitchen
+摄影 / Photo by  Juhan Sonin
+https://www.flickr.com/photos/juhansonin/2146465441
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-1.zip
+187fef6c8b9b9429_m05kyg__c995f996.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[139] Furniture Project Sideboard
+摄影 / Photo by  cybrgrl
+https://www.flickr.com/photos/cybrgrl/5585735781
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-9.zip
+9df4bbd66911aa96_m047j0r_44e155b1.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[140] Turtle Nightstand
+摄影 / Photo by  Sue Slick
+https://www.flickr.com/photos/slick3240/14624906360
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-1.zip
+134a5612209dcdb0_m05kyg__14ffd9b4.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[141] IMG_1776
+摄影 / Photo by  stellahyc910
+https://www.flickr.com/photos/stellahyc/21049166654
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-e.zip
+e18fd691284d2afb_m05kyg__c9b3fef7.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[142] DEC PDP 11/23
+摄影 / Photo by  Matthias Schmidt
+https://www.flickr.com/photos/vegms/2767560383
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-b.zip
+bdd2ad970bc22e8c_m047j0r_906f1a4d.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[143] Mid Century Modern 50s Blonde Sideboard
+摄影 / Photo by  Beth Bijak
+https://www.flickr.com/photos/34581947@N06/5367217485
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-f.zip
+f1b480761060081e_m047j0r_3a56139b.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[144] Wardrobe in B&B
+摄影 / Photo by  David Quigley
+https://www.flickr.com/photos/power_on/4629977701
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-2.zip
+2924756d0c31e5b1_m05kyg__399dc17f.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[145] closet 012
+摄影 / Photo by  Renee V
+https://www.flickr.com/photos/reneeviehmann/844885948
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-a.zip
+ad0be291d7cfdee1_m047j0r_13fd3c6c.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[146] mobiletto legno scuro
+摄影 / Photo by  oggetti_arte
+https://www.flickr.com/photos/78645841@N06/7045378161
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-1.zip
+1ae5d1726ce7e04f_m047j0r_ff319be8.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[147] commode in the kitchen
+摄影 / Photo by  color line
+https://www.flickr.com/photos/sunrise/84069323
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-3.zip
+3a7e9a321135a226_m047j0r_823e5e18.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[148] hudson nightstand
+摄影 / Photo by  Edward Lund
+https://www.flickr.com/photos/the_hookups/2264237182
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-c.zip
+c157519c390325b8_m05kyg__82c56f66.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[149] Storkcraft-Aspen-3-Drawer-Combo-Dresser
+摄影 / Photo by  fictures
+https://www.flickr.com/photos/fictures/13143233193
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-0.zip
+0cd9c7cc7f63adc8_m047j0r_0bf2dd89.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[150] Wood cabinet front view
+摄影 / Photo by  Mark
+https://www.flickr.com/photos/relentlesslyoptimistic/51650675
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-1.zip
+157e5ab3d1edeeba_m05kyg__1539a597.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[151] Chest of drawers / TANSU / 箪笥(たんす)
+摄影 / Photo by  TANAKA Juuyoh (田中十洋)
+https://www.flickr.com/photos/tanaka_juuyoh/8820974530
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-4.zip
+4d9613a8629296b7_m05kyg__efd02d57.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[152] Jeremy-in-the-box
+摄影 / Photo by  Dr Zito
+https://www.flickr.com/photos/drzito/3208120252
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-f.zip
+fbeb16e8a12ae749_m05kyg__fc5edb9c.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[153] Shabby chic furniture shop
+摄影 / Photo by  Linda Hartley
+https://www.flickr.com/photos/lindah/1809180274
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-9.zip
+98d715ef0fe2d559_m047j0r_d44761c8.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[154] image
+摄影 / Photo by  Jeff Sandquist
+https://www.flickr.com/photos/jeffsand/13897772114
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-2.zip
+20393a271a3547f0_m05kyg__8c5e8932.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[155] Great Grandpa Dan made a whole set of knotty pine cottage furniture
+摄影 / Photo by  loppear
+https://www.flickr.com/photos/24062889@N00/20680149514
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-e.zip
+e5eb853c477f4ba7_m047j0r_2d07821b.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[156] SOLD
+摄影 / Photo by  Salvage Design
+https://www.flickr.com/photos/salvagedesign/5683528323
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-6.zip
+6a72afe97d27d3b6_m05kyg__912a6dd7.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[157] A - Base
+摄影 / Photo by  Moe Wood
+https://www.flickr.com/photos/biggirlblue/2790721619
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-d.zip
+d4b569658ae0a30c_m047j0r_b0a7de28.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[158] Server cabinet before & after chalk paint.
+摄影 / Photo by  Tommy Yon
+https://www.flickr.com/photos/tcy3/15063751009
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-b.zip
+b369d622cdc2b3c9_m05kyg__c52c823d.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[159] Converted Wooden Trunk
+摄影 / Photo by  magicatwork
+https://www.flickr.com/photos/37031597@N05/14615967845
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-e.zip
+e7667c571440ca5e_m05kyg__7ca98a6e.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[160] 07-14-11 028
+摄影 / Photo by  lacasavictoria
+https://www.flickr.com/photos/19568916@N07/5941622816
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-6.zip
+6f50b202b7ae436c_m05kyg__9608ef6e.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[161] 14042009106
+摄影 / Photo by  Ralf Smallkaa
+https://www.flickr.com/photos/smallkaa/6279762580
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/test-masks/test-masks-f.zip
+fe96d6c7e6e1cbb7_m047j0r_85b8c69b.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[162] cushions
+摄影 / Photo by  Andy / Andrew Fogg
+https://www.flickr.com/photos/ndrwfgg/289715073
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-e.zip
+eaf093324f219b70_m034c16_c834bc8e.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[163] My Cat Is Fatter Than Your Cat
+摄影 / Photo by  Joe Shlabotnik
+https://www.flickr.com/photos/joeshlabotnik/2176843606
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-4.zip
+43d99b3a8c95a41d_m034c16_2b62a39f.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[164] Autumn flowers pillow
+摄影 / Photo by  Kelly Loughlin
+https://www.flickr.com/photos/48518765@N03/6487125373
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-c.zip
+c37752154e1c0523_m034c16_de310075.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[165] Papillon pillow
+摄影 / Photo by  Melinda
+https://www.flickr.com/photos/melindasutton/7248423528
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-0.zip
+0f8c04a91af8c42a_m034c16_2754c280.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[166] Copying & printing on fabric will be a breeze in #gigatownnsn with new fast tech in my #gigahome
+摄影 / Photo by  Karen Rachel Lee
+https://www.flickr.com/photos/100087993@N03/12266749396
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Pillow
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-5.zip
+588594ab25a52fe7_m034c16_fbc268bd.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[167] manatee county, florida
+摄影 / Photo by  Shannon Holman
+https://www.flickr.com/photos/shannonholman/410086133
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-5.zip
+53f9fa304263f470_m05kyg__39b69cac.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[168] Our favorite things: Munchkin diaper pail
+摄影 / Photo by  Abi Porter
+https://www.flickr.com/photos/vanillaandlaceblog/16300139853
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-2.zip
+260802f47131158f_m05kyg__6589e27f.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[169] IMG_9184
+摄影 / Photo by  Abigail Batchelder
+https://www.flickr.com/photos/abbybatchelder/3338174611
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-1.zip
+19349d4334093e00_m05kyg__97e19bf8.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[170] AN EARLY 18th.CENTURY BUREAU
+摄影 / Photo by  summonedbyfells
+https://www.flickr.com/photos/summonedbyfells/6946201451/
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-c.zip
+c780bf71657c519c_m05kyg__cf0f9046.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[171] wardrobe revamp
+摄影 / Photo by  Sean MacEntee
+https://www.flickr.com/photos/smemon/4951453299
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-9.zip
+9afab31afacbba12_m047j0r_08ea5ff5.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[172] IMG_4464
+摄影 / Photo by  Design Build Love
+https://www.flickr.com/photos/59265321@N03/6837085783
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-f.zip
+fdd6b016045ea8bf_m05kyg__f171b206.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[173] ZoneTag Photo Friday 08:17:36
+摄影 / Photo by  Michael Galloway
+https://www.flickr.com/photos/94606360@N00/120783377
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-1.zip
+1fd45dbdf423e354_m047j0r_1fbe6f64.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[174] Collectibles
+摄影 / Photo by  Cambodia4kids.org Beth Kanter
+https://www.flickr.com/photos/cambodia4kidsorg/3605335896
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-a.zip
+a0f881141625f648_m05kyg__9d6c6431.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[175] Armoire en bambou (L'esprit Mingei, Musée du Quai Branly)
+摄影 / Photo by  Jean-Pierre Dalbéra
+https://www.flickr.com/photos/dalbera/3036084010
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-4.zip
+4e3f0daf8e5e2307_m05kyg__23080912.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[176] Wood furniture
+摄影 / Photo by  Anugerah Jati
+https://www.flickr.com/photos/indonesia-furniture/9476704985
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-0.zip
+06df78346e1d333e_m05kyg__ea541bb8.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[177] DSC04165
+摄影 / Photo by  Robert Hunt
+https://www.flickr.com/photos/rb-rt/4934826051
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-c.zip
+ce7aae56d7607c50_m05kyg__310970ce.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[178] DSC09482
+摄影 / Photo by  Dakil Auctioneers
+https://www.flickr.com/photos/29694550@N06/14335008168
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-c.zip
+ce10b909451393b7_m05kyg__892d70f5.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[179] 12er Dadantbeuten für 2010 - 3
+摄影 / Photo by  Maja Dumat
+https://www.flickr.com/photos/blumenbiene/4350365859
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-f.zip
+fd21435721d28b95_m05kyg__94e5fee6.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[180] PICT0999.JPG
+摄影 / Photo by  Beatrice Murch
+https://www.flickr.com/photos/blmurch/135201690
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-2.zip
+2623415850b406cf_m047j0r_84f2b173.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[181] Original old shabby chic french drawers #frenchfurniture #shabbychic
+摄影 / Photo by  French Finds
+https://www.flickr.com/photos/frenchfinds/8567403893
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-9.zip
+9ad70cf96cd3c162_m047j0r_eddcdba7.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[182] After: Shiny Mahogany!
+摄影 / Photo by  Robin Zebrowski
+https://www.flickr.com/photos/firepile/567286544
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-4.zip
+4f73ea854581dd94_m05kyg__1e556138.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[183] Dresser
+摄影 / Photo by  Jeremy T. Hetzel
+https://www.flickr.com/photos/jthetzel/7807920818
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-c.zip
+c8096c36b36d8f3b_m05kyg__58cdcf6a.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[184] SOLD: Oak 2-drawer file
+摄影 / Photo by  The Living Room
+https://www.flickr.com/photos/thelivingroominkenmore/4336637884
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-3.zip
+3d93458d9b114321_m05kyg__beae07bf.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[185] Actividades varias de la UPV
+摄影 / Photo by  Manuel
+https://www.flickr.com/photos/martius/14265499791
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Filing cabinet
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-2.zip
+2973a8567ac40ef6_m047j0r_32966e18.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+[186] Eight years later
+摄影 / Photo by  Laurie Avocado
+https://www.flickr.com/photos/auntylaurie/14541634628
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+标注 / Annotation  Google LLC  ·  Open Images V5  ·  Chest of drawers
+https://storage.googleapis.com/openimages/v5/validation-masks/validation-masks-e.zip
+ed897e3c646c618c_m05kyg__4a17bccf.png
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
