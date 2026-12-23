@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light"><title>床垫精修台 · 精修二版</title>
+<link rel="icon" href="data:,"><meta name="color-scheme" content="light"><title>商品精修台 · 本机 AI</title>
 <style>:root{--accent:#365fe8;--solid:#284fd0;--wash:#edf2ff;--ink:#1d2432;--sub:#6c7484;--border:#e5e8ee;--hover:#f2f4f8;--paper:#fff;--rail:194px;--panel:301px;--head:66px;font:14px/1.48 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink);font-synthesis:none}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff}body{user-select:none;-webkit-user-select:none}[hidden]{display:none!important}button,select,input{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;cursor:pointer}input[type=number]{cursor:text;appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;border-radius:7px;transition:background .15s,color .15s}button:disabled{opacity:.36;cursor:default}button:not(:disabled):hover{background-color:var(--hover)}button:active:not(:disabled){transform:translateY(1px)}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #7c9aff;outline-offset:2px}b,h3,strong{font-weight:600}i{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;font-style:normal}i svg{height:18px;width:18px;display:block;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}i[data-i=down] svg{width:15px;height:15px}.grow{flex:1}.pipe{height:18px;width:1px;background:var(--border);flex-shrink:0;margin:0 6px}
 .appheader{height:var(--head);display:flex;align-items:center;gap:12px;padding:0 22px;border-bottom:1px solid var(--border);position:relative;z-index:4}.brand{display:flex;gap:11px;font-size:19px;letter-spacing:.1px;font-weight:650;align-items:center}.brand svg{color:var(--accent);width:35px;height:35px}.workspace{color:var(--sub);font-size:13px}.private{display:flex;gap:6px;align-items:center;color:var(--sub);font-size:12px}.private i{color:#33977e}.private svg{width:16px}.btn{padding:0 15px;height:36px;font-weight:550;font-size:13px;gap:8px}.btn i svg{width:17px}.btn.outline,.selectBox{background:#fff;border:1px solid #dce0e7;box-shadow:0 1px 2px #151f3806}.btn.blue{background:var(--accent);color:white;box-shadow:inset 0 0 0 1px #294fd91a,0 2px 4px #254ecc19}.btn.blue:hover{background:var(--solid)}.blue i[data-i=down] svg{width:14px}.btn.tint{background:var(--wash);color:var(--solid);border:1px solid #d7e1ff}.btn.tint:hover{background:#dce6ff}.ico{width:34px;height:34px;color:#495365;flex-shrink:0}.ico.is,.ico.is:hover{background:var(--wash);color:var(--accent)}.ico.sm{width:28px;height:28px}.ico.sm svg{width:16px;height:16px}.textBtn{color:var(--accent);padding:6px 9px}
@@ -50,11 +50,111 @@ dialog{max-height:92vh;overflow:auto}
 #beforeLabel:not(:disabled)::after{content:"⇄";margin-left:6px}
 #resolution{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#27324adc;color:white;font-size:12px;border-radius:6px;padding:6px 11px;pointer-events:none;z-index:3;white-space:nowrap}
 #alignOption{margin-top:12px}
+.aiActions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+.aiActions button{padding:0 5px;white-space:nowrap}.aiNote{font-size:11px;line-height:1.5;color:var(--sub);margin-top:8px}
+#refineLocal{margin-top:12px;height:32px}
+#frame.transparency :is(#edited,#detail){background:conic-gradient(#eeeef1 25%,#fff 0 50%,#eeeef1 0 75%,#fff 0) 0 0/18px 18px}
+.number input{width:37px}.adj{grid-template-columns:1fr 72px}
+#localTools button[data-tool=smart],#localTools button[data-tool=box]{grid-column:span 2}
+#hTools [data-tool=smart]{color:var(--solid)}
+@media(max-width:1090px){#hTools [data-tool=smart]{display:none}}
+ /* The composer shares the active photo with the editor. Its drawer overlays the
+   stage, so opening the conversation never changes magnification. */
+body.chatHome #files,body.chatHome #panel,body.chatHome main>.toolbar,body.chatHome main>.statusbar,body.chatHome #project,body.chatHome .brand+.pipe,body.chatHome #send,body.chatHome #guide+.pipe{display:none}
+body.chatHome #stage{touch-action:auto;background-color:#f6f8fc;background-image:radial-gradient(#aab6cf62 .65px,transparent .9px);background-size:18px 18px;cursor:default!important}
+#stage:has(#empty:not([hidden])){touch-action:auto}
+#empty{inset:0;width:auto;transform:none;overflow:auto;overscroll-behavior:contain;gap:0;padding:28px 16px;touch-action:auto;cursor:default;z-index:3}
+#empty>*{flex-shrink:0}
+.chatHero{text-align:center;margin:auto 0 24px}
+#empty .chatMark{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 auto 15px;background:linear-gradient(140deg,#6387fa,#2b50d4 92%);box-shadow:0 4px 12px #2a51cb22,inset 0 1px 1px #ffffff45;border-radius:16px}
+#empty .chatMark i svg{width:30px;height:30px;color:white;stroke-width:1.55px}
+.chatHero h1{font-size:clamp(24px,2.3vw,32px);line-height:1.4;font-weight:650;margin:0;color:var(--ink)}
+.chatHero p{font-size:14px;margin:9px 0 0;color:#636f85}
+.chatExtra{display:flex;gap:8px;align-items:center;margin:11px 0 auto}
+.chatExtra button{font-size:12px}
+#chatPanel{width:min(100%,608px);color:var(--ink);font-size:13px;touch-action:auto}
+.chatBox{background:white;padding:17px 18px 15px;border:1px solid #d9dfea;border-radius:18px;box-shadow:0 12px 34px #182e6510,0 2px 5px #1d316508;transition:border-color .15s,box-shadow .15s}
+.chatBox:focus-within{border-color:#7290eb;box-shadow:0 0 0 3px #5076df16,0 8px 24px #1129660d}
+#chatPrompt{background:none;color:inherit;font-family:inherit;font-size:15px;line-height:1.65;padding:0;width:100%;display:block;border:0;outline:none;resize:none;user-select:text;-webkit-user-select:text;caret-color:var(--accent)}
+#chatPrompt::placeholder{color:#79849a}
+.chatActions,.chatAttachment{display:flex;align-items:center;gap:10px;min-width:0}
+.chatActions{margin-top:12px}
+#chatPanel .btn{margin:0;height:37px;padding:0 14px;border-radius:10px}
+#chatPanel i svg{color:inherit;width:17px;height:17px}
+#chatPanel #chatAttach{color:#42506a;border-color:#dce1eb}
+#chatPanel #chatAttach i svg{color:var(--accent)}
+#chatPanel #chatRun{padding:0 15px 0 18px}
+#chatPanel #chatRun i svg{stroke-width:2}
+#chatRun:disabled{opacity:.56}
+.chatAttachment{background:#f4f6fa;padding:7px 10px 7px 7px;margin:0 0 13px;border-radius:11px}
+.chatAttachment img{display:block;width:52px;height:45px;object-fit:contain;border-radius:6px;background:#fff;flex-shrink:0}
+.chatAttachment>div{min-width:0;flex:1}
+.chatAttachment strong,.chatAttachment small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chatAttachment small{font-size:11px;color:#647087;margin-top:1px}
+#chatPlan{font-size:12px;color:#476391;text-align:center;margin:15px 0 12px;overflow-wrap:anywhere}
+#chatPlan.issue{color:#a4491b}
+.chatExamples{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.chatExamples button{background:#ffffffdb;border:1px solid #dce2ed;color:#495672;border-radius:20px;padding:6px 13px;font-size:13px}
+.chatExamples button:hover:not(:disabled){background:var(--wash);color:var(--solid);border-color:#bfcffa}
+.chatInfo{font-size:12px;color:#697489;text-align:center;line-height:1.65;margin-top:17px;text-wrap:balance}
+#chatDock{display:flex;align-items:center;justify-content:center;flex:none;position:relative;z-index:3;border-top:1px solid var(--border);padding:5px 12px;background:#f9faff}
+#chatToggle{font-size:12px;height:31px;width:100%;padding:0 6px;gap:7px;min-width:0;color:var(--solid)}
+#chatToggle i svg{width:16px;height:16px}
+#chatToggle i:last-child{transform:rotate(180deg);transition:transform .15s}
+#chatToggle[aria-expanded=true] i:last-child{transform:none}
+#chatSummary{flex:1;text-align:left;color:#56647e;text-overflow:ellipsis;overflow:hidden;min-width:0}
+#chatDock #chatPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 6px);width:min(580px,100% - 16px);border-radius:17px;padding:14px;background:#fff;box-shadow:0 8px 44px #182b572b,0 1px 6px #17295710;border:1px solid #d7dfef;max-height:calc(100vh - var(--head) - 158px);max-height:calc(100dvh - var(--head) - 158px);overflow:auto;overscroll-behavior:contain}
+#chatDock .chatBox{padding:11px 12px;box-shadow:none;border-radius:12px}
+#chatDock .chatAttachment{margin-bottom:8px;padding:4px}
+#chatDock .chatAttachment img{height:35px;width:42px}
+#chatDock .chatActions{margin-top:5px}
+#chatDock .chatInfo,#chatDock #chatPlan{margin-top:9px;font-size:11px}
+#chatDock #chatPlan{margin-bottom:8px}
+#chatHistory{overflow:auto;max-height:min(160px,22vh);overflow-wrap:anywhere;overscroll-behavior:contain;white-space:pre-wrap;user-select:text;-webkit-user-select:text;scrollbar-width:thin;margin-bottom:10px;display:flex;flex-direction:column;gap:7px}
+#chatHistory>div{padding:7px 10px;border-radius:10px;max-width:90%}
+.chatQuestion{background:var(--wash);color:#3253b8;align-self:flex-end}
+.chatAnswer{background:#f3f5f8;color:#46536b;align-self:flex-start}
+body.focus #chatDock{display:none}
+@media(max-width:620px){
+ #empty{padding:20px 13px}
+ .chatHero p{font-size:13px}
+ .chatHero{margin-bottom:20px}
+ #chatPanel{container-type:inline-size}
+ #chatPrompt{font-size:16px}
+ .chatBox{padding:14px}
+ .chatActions{margin-top:10px}
+ #chatPanel .btn{height:40px}
+ .chatInfo{font-size:11px}
+ #chatDock{padding:4px 7px}
+ #chatDock #chatPanel{padding:10px}
+ #chatHistory{max-height:18vh}
+}
+@container(max-width:420px){
+ .chatExamples{gap:4px}
+ .chatExamples button{font-size:12px;padding:7px 9px}
+}
+@container(max-width:322px){
+ .chatExamples{display:grid;grid-template-columns:1fr 1fr}
+ .chatExamples button{padding:5px}
+}
+@media(max-height:600px){
+ #empty{padding:12px}
+ .chatHero{margin-bottom:12px}
+ #empty .chatMark{display:none}
+ .chatHero h1{font-size:20px}
+ .chatHero p{margin-top:3px}
+ #chatPlan,.chatInfo,.chatExtra{margin-top:8px}
+}
+.homeModel{display:inline-flex;gap:6px;align-items:center;font-size:12px;line-height:24px;color:var(--sub);border-right:1px solid #d8deee;margin-right:6px;padding-right:16px;position:relative}
+.homeModel select{font-weight:500;color:#354564;z-index:1;padding-right:16px}
+.homeModel i{position:absolute;right:15px;pointer-events:none}
+.homeModel i svg{width:13px;height:13px}
+@media(max-width:360px){.homeModel>span{display:none}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" id="icons" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
 <header class="appheader">
-  <div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><g fill="none" stroke="white" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m6.6 14 10-5.2q1.4-.7 2.8 0l10 5.2-10.1 5.2q-1.3.7-2.6 0z" fill="white"/><path d="m7 19 9.7 5c.9.4 1.7.4 2.6 0l9.7-5"/><path d="m7 23.6 9.7 5c.9.4 1.7.4 2.6 0l9.7-5" opacity=".72"/></g></svg><span>床垫精修台</span></div>
+  <div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="currentColor"/><g fill="none" stroke="white" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m6.6 14 10-5.2q1.4-.7 2.8 0l10 5.2-10.1 5.2q-1.3.7-2.6 0z" fill="white"/><path d="m7 19 9.7 5c.9.4 1.7.4 2.6 0l9.7-5"/><path d="m7 23.6 9.7 5c.9.4 1.7.4 2.6 0l9.7-5" opacity=".72"/></g></svg><span>商品精修台</span></div>
   <span class="pipe"></span><button class="workspace" id="project" title="保存或载入当前调整"><i data-i="file"></i>调整记录<i data-i="down"></i></button>
   <div class="grow"></div><span class="private"><i data-i="shield"></i>仅在本机处理</span>
   <button class="ico" id="guide" title="操作指南及快捷键"><i data-i="help"></i></button><span class="pipe"></span>
@@ -86,7 +186,7 @@ dialog{max-height:92vh;overflow:auto}
     <div id="divider" tabindex="0" role="slider" aria-label="原图与精修图分界" aria-valuemin="0" aria-valuemax="100"><span><i data-i="drag"></i></span></div>
     <button id="beforeLabel" class="tag" disabled>原图</button><span id="resolution" hidden role="status"></span><span id="afterLabel" class="tag">精修</span>
     <div class="editorTip" id="tip" hidden></div>
-    <div id="empty" hidden><i data-i="images"></i><b>拖入床垫照片</b><div>支持 JPG、PNG 和 WebP，可批量导入</div><button class="btn blue" id="start">选择原片</button><button class="textBtn" id="tryDemo">试用示例图片</button></div>
+    <div id="empty" hidden><i data-i="images"></i><b>拖入商品照片</b><div>支持 JPG、PNG 和 WebP，可批量导入</div><button class="btn blue" id="start">选择原片</button><button class="textBtn" id="tryDemo">试用示例图片</button></div>
     <div id="busy" hidden><div class="spinner"></div><span>正在识别轮廓</span></div>
     <div id="brushCursor" hidden></div><div id="cross" hidden></div>
    </section>
@@ -99,17 +199,25 @@ dialog{max-height:92vh;overflow:auto}
    </footer>
  </main>
  <aside id="panel">
-  <div class="panelhead"><b>精修面板</b><span class="engine">二版 · 保真</span><div class="grow"></div><button id="reset"><i data-i="refresh"></i>重置</button></div>
+  <div class="panelhead"><b>精修面板</b><span class="engine">本机 AI</span><div class="grow"></div><button id="reset"><i data-i="refresh"></i>重置</button></div>
   <div id="tabs"><button class="chosen" data-tab="global">全局调整</button><button data-tab="local">局部精修</button></div>
   <div id="inspector">
    <section id="global">
     <div class="stack first">
-     <div class="selectRow"><span>拍摄角度</span><div class="selectBox"><select id="kind" aria-label="拍摄角度"><option value="auto">自动识别</option><option value="front">正面</option><option value="angle">斜侧面</option><option value="corner">边角特写</option><option value="logo">刺绣特写</option><option value="fabric">面料细节</option></select><i data-i="down"></i></div></div>
+     <div class="selectRow"><b>通用抠图</b><div class="selectBox"><select id="aiQuality" aria-label="模型精度"><option value="hq">精细 · 56 MB</option><option value="lite">轻量 · 16 MB</option></select><i data-i="down"></i></div></div>
+     <div class="aiActions"><button id="aiCut" class="btn blue"><i data-i="spark"></i>AI 抠图</button><button class="btn outline" id="boxCut"><i data-i="box"></i>框选主体</button></div>
+     <div class="aiNote">首次下载模型，照片和指令仅在本机处理</div>
+    </div>
+    <div class="stack">
+     <div class="selectRow"><span>床垫视角</span><div class="selectBox"><select id="kind" aria-label="拍摄角度"><option value="auto">自动识别</option><option value="front">正面</option><option value="angle">斜侧面</option><option value="corner">边角特写</option><option value="logo">刺绣特写</option><option value="fabric">面料细节</option></select><i data-i="down"></i></div></div>
      <div class="presets"><button id="faithful" class="btn outline" title="仅抠白底，保留原色和原始位置"><i data-i="cut"></i>保真抠图</button><button id="auto" class="btn outline" title="校正边带和圆角，轻微增强纹理"><i data-i="spark"></i>一键精修</button></div>
      <div id="alignOption" class="selectRow protect" hidden><span>对比时对齐原片</span><button id="alignSplit" role="switch" aria-label="对比时对齐原片" aria-checked="true"></button></div>
      <div id="hint" hidden></div>
     </div>
-    <section id="gMask" class="stack"><h3><i data-i="cut"></i>白底抠图<span class="grow"></span><button role="switch" aria-label="白底抠图" data-toggle="cut"></button></h3><div data-group="mask"></div></section>
+    <section id="gMask" class="stack"><h3><i data-i="cut"></i>抠图与修边<span class="grow"></span><button role="switch" aria-label="抠图" data-toggle="cut"></button></h3><div class="selectRow protect"><span>智能修边</span><button role="switch" aria-label="智能修边" data-toggle="smart"></button></div>
+     <div class="selectRow protect"><span>透明背景 · PNG</span><button role="switch" aria-label="透明背景" data-toggle="transparent"></button></div>
+     <button class="btn tint fill" id="refineLocal"><i data-i="smart"></i>局部智能修边</button>
+     <div data-group="mask"></div></section>
     <section id="gShape" class="stack"><h3><i data-i="curve"></i>形状校正<span class="grow"></span><button role="switch" aria-label="形状校正" data-toggle="shape"></button></h3><div data-group="geometry"></div><div class="selectRow protect" id="frameOption"><span id="frameName">自动构图</span><button role="switch" data-toggle="frame" aria-label="自动构图"></button></div></section>
     <section class="stack"><h3><i data-i="sun"></i>色彩与质感<span class="grow"></span><button role="switch" aria-label="色彩与质感" data-toggle="tone"></button></h3><div class="selectRow protect"><span>自动调色</span><button role="switch" data-toggle="autoTone" aria-label="自动调色"></button></div><div data-group="tone"></div>
      <div class="selectRow protect"><span>保留刺绣原色</span><button role="switch" data-toggle="logo" aria-label="保留刺绣原色"></button></div>
@@ -550,12 +658,12 @@ function traceContour(src,w,h,guide,kind,white=false,key=225,native=false){
 }
 
 ;
-// V2 geometry: recover guides from luminance, follow both piping ridges, fit
-// separate tangents on each face and inverse-map a column of smooth sections.
+// Recover piping ridges, jointly fit the turn on all visible layers and
+// inverse-map each column. Only the mattress views support this deformation.
 // All measurements are relative to this image's silhouette, in pixel centers.
 function fitGeometry(pixels,w,h,kind,path){
  const id={map:(u,v)=>[u,v],confidence:0,guides:[]};
- if(kind==='fabric'||!path||path.length<3||w<80||h<60)return id;
+ if(!['front','angle','corner','logo'].includes(kind)||!path||path.length<3||w<80||h<60)return id;
  const {min,max,abs,round,floor,ceil,exp}=Math;
  const clip=(a,l,r)=>a<l?l:a>r?r:a,lerp=(a,b,t)=>a+(b-a)*t;
  function step(a,b,x){let t=clip((x-a)/(b-a||1),0,1);return t*t*(3-2*t)}
@@ -627,7 +735,8 @@ function fitGeometry(pixels,w,h,kind,path){
    let mixRad=max(.001*W,r*abs(a.k-b.k));
    return {a,b,apex,curve:fillet(a,b,mixRad,back)}
  }
- const lower=model(bot,W*(near?.055:.037)),upper=slant?model(top,W*.024,true):null;
+ let lower=model(bot,W*(near?.055:.037));
+ const upper=slant?model(top,W*.024,true):null;
  const C=lower.apex,apexY=slant?lower.a.k*C+lower.a.b:lower.curve(C);
  const yMin=clip(round(ys(top,(C-L)/W)+H*.035),0,h-1);
  const yMax=min(h-1,round(apexY-3.8*radius));
@@ -730,10 +839,16 @@ function fitGeometry(pixels,w,h,kind,path){
    selected.push(c);if(selected.length===2)break
  }
  selected.sort((a,b)=>a.y-b.y);
+ // No supported seam means no evidence for reshaping a product.
+ if(!selected.length)return id;
  // Viterbi tracking of the actual ridge in a narrow strip along each
  // inferred guide. Gaussian filtering damps noise without joining ridges.
  function track(c){
-   const r=radius,S=max(1,round(r*.42)),span=max(5,round(min(H*.055,r*(near?4.8:4.25)))),D=2*span+1;
+   const r=radius,S=max(1,round(r*.42)),faceSpan=max(5,round(min(H*.055,r*(near?4.8:4.25))));
+   // At the turn the actual radius can exceed the initial straight-line
+   // estimate by several seam widths. Search farther there, keeping the
+   // face search narrow so repetitive stitches cannot capture the path.
+   const span=slant?max(faceSpan,round(min(H*.082,r*(near?9:6.4)))):faceSpan,D=2*span+1;
    const rad=max(1,abs(c.m-c.n)*W*(near?.052:.033));
    const guide=slant?fillet({k:c.m,b:c.y-c.m*C},{k:c.n,b:c.y-c.n*C},rad):(x=>c.y+(x-C)*c.m);
    const start=max(L+1,round(L+(near||logo?.002:.017)*W)),end=min(R-1,round(R-(near||logo?.002:.017)*W));
@@ -741,6 +856,7 @@ function fitGeometry(pixels,w,h,kind,path){
    const origin=ceil(r*2.2)+2,offset=max(1,round(r)),dr=max(1,round(r*.20)),smoothing=max(1,round(r*.2));
    for(let i=0;i<count;i++){
      let x=start+i*S,y=guide(x),k=(guide(x+r*2)-guide(x-r*2))/(4*r);
+     const allowed=lerp(faceSpan,span,step(near?.24:.15,near?.1:.06,abs(x-C)/W));
      for(let j=0;j<lumBuf.length;j++)lumBuf[j]=bar(x,y+j-origin-span,k,dr,5);
      let high=-Infinity;
      for(let j=0;j<D;j++){
@@ -749,7 +865,8 @@ function fitGeometry(pixels,w,h,kind,path){
        let y0=y+j-span;
        score=clip(score/3,-10,21);
        if(y0>bot[x]-2.6*r||y0<top[x]+1.6*r||chroma(round(y0)*w+x)>28)score=-5;
-       score-=7*((j-span)/span)**2;
+       score-=7*((j-span)/allowed)**2;
+       if(abs(j-span)>allowed)score-=20;
        let best=-1e20,from=j;
        for(let a=max(0,j-S);a<=min(D-1,j+S);a++){
          const q=(j-a)/S,cost=prev[a]-q*q*min(135,52*S)-abs(q)*3;
@@ -761,7 +878,9 @@ function fitGeometry(pixels,w,h,kind,path){
    }
    let k=0;for(let j=0;j<D;j++)if(prev[j]>prev[k])k=j;
    for(let i=count-1;i>=0;i--){ridge[i]=guide(start+i*S)+k-span;k=back[i*D+k]}
-   let v=vec(),sigma=max(1.5,r*1.72/S),N=ceil(sigma*2.65);
+   // Keep the truncated weight negligible when the native-size sampling
+   // window advances by one step on a slope.
+   let v=vec(),sigma=max(1.5,r*1.72/S),N=ceil(sigma*(slant?4.25:2.65));
    for(let x=L;x<=R;x++){
      let f=clip((x-start)/S,0,count-1),s=0,wt=0;
      for(let i=max(0,round(f)-N);i<=min(count-1,round(f)+N);i++){
@@ -773,6 +892,79 @@ function fitGeometry(pixels,w,h,kind,path){
  }
  let tracks=selected.map(c=>track(c));
  const targets=tracks.map(v=>model(v,W*(near?.082:.049)));
+ // Fit the base and piping about one axis. The projected tangent of each
+ // face may change with height, but all layers turn together. For x on the
+ // left/right the basis becomes a straight line outside [-r,r]. Its first
+ // AND second derivatives meet the faces continuously at the two ends.
+ function bend(dx,r){
+   const z=max(0,1-abs(dx)/r);
+   return r*z*z*z*(4-z)/16
+ }
+ function sharedTurn(){
+   if(!slant||C<L+.22*W||C>R-.22*W)return null;
+   const planes=[lower,...targets],samples=[bot,...tracks];
+   if(planes.some(p=>abs(p.apex-C)>.068*W||p.a.k<.025||p.b.k>-.025))return null;
+   const pts=[];
+   for(let j=0;j<=128;j++){
+     const x=X(.08+.84*j/128);
+     if(bot[x]>=h-2||bot[x]<=top[x])continue;
+     pts.push({x,u:0,v:0,weight:1})
+   }
+   if(pts.length<105)return null;
+   const guess=quant(planes.map(p=>p.apex)),ref=W*(near?.079:.046)*4/3,tol=max(1.1,radius*1.25);
+   function solve(axis,r){
+     const models=[];
+     let cost=tol*tol*(.18*((axis-guess)/(.017*W))**2+.12*((r/ref-1)/.22)**2);
+     for(const p of pts){
+       const dx=p.x-axis,f=bend(dx,r);
+       p.u=min(dx,0)-f;p.v=max(dx,0)+f;
+       p.weight=1+.75*step(2*r,.35*r,abs(dx))
+     }
+     for(let i=0;i<samples.length;i++){
+       const src=samples[i];
+       let y=0,m=0,n=0;
+       // Solve a robust three-parameter fit for height and both slopes.
+       for(let pass=0;pass<3;pass++){
+         let sw=0,su=0,sv=0,sy=0,uu=0,vv=0,uv=0,uy=0,vy=0;
+         for(const p of pts){
+           const {x,u,v}=p,a=src[x],d=a-y-m*u-n*v;
+           const wt=pass?p.weight/Math.hypot(1,d/tol):p.weight;
+           sw+=wt;su+=wt*u;sv+=wt*v;sy+=wt*a;
+           uu+=wt*u*u;vv+=wt*v*v;uv+=wt*u*v;uy+=wt*u*a;vy+=wt*v*a
+         }
+         uu-=su*su/sw;vv-=sv*sv/sw;uv-=su*sv/sw;uy-=su*sy/sw;vy-=sv*sy/sw;
+         const det=uu*vv-uv*uv;
+         if(!(det>1))return null;
+         m=(uy*vv-vy*uv)/det;n=(vy*uu-uy*uv)/det;y=(sy-su*m-sv*n)/sw
+       }
+       if(!(m>.02&&n<-.02)||max(abs(m-planes[i].a.k),abs(n-planes[i].b.k))>.11)return null;
+       for(const {x,u,v,weight} of pts)
+         cost+=weight*2*tol*(Math.hypot(tol,src[x]-y-m*u-n*v)-tol)/(pts.length*samples.length);
+       const curve=x=>y+(x-axis)*(x<axis?m:n)+(n-m)*bend(x-axis,r);
+       models.push({curve,a:{k:m,b:y-m*axis},b:{k:n,b:y-n*axis},apex:axis})
+     }
+     return {cost,models,axis,r}
+   }
+   let best=null;
+   for(const scale of [1,.25]){
+     const cx=best?.axis??guess,r0=best?.r??ref;
+     for(let i=-3;i<=3;i++)for(let j=-2;j<=2;j++){
+       const candidate=solve(cx+W*.006*i*scale,r0+ref*.12*j*scale);
+       if(candidate&&(!best||candidate.cost<best.cost))best=candidate
+     }
+   }
+   if(!best||best.cost>tol*tol*8)return null;
+   // Reject unreliable fits instead of flattening a discontinuity or fold.
+   const order=best.models.slice(1).concat(best.models[0]);
+   for(const {x} of pts)for(let i=1;i<order.length;i++)
+     if(order[i].curve(x)-order[i-1].curve(x)<radius*2)return null;
+   return best
+ }
+ const turn=sharedTurn();
+ if(turn){
+   lower=turn.models[0];
+   for(let i=0;i<tracks.length;i++)targets[i]=turn.models[i+1]
+ }
  let confidence=selected.length===2?clip(.48+min(selected[0].s,selected[1].s)*.058,.51,.97):selected.length?.48:.18;
  // Top horizontal plane and sloping shoulders, with tangent fillets at
  // both turns. Near-frame details are never forced into an outer rectangle.
@@ -801,18 +993,27 @@ function fitGeometry(pixels,w,h,kind,path){
  // Continue the last reliable front-face shift through the rounded end.
  // Fading it to zero there would reintroduce a dip just before the turn.
  const front=kind==='front',fromX=front?X(.024):L,toX=front?X(.976):R;
+ // Soft saturation prevents a crease where a correction reaches its
+ // displacement budget. Preserve the exact fit throughout the linear part.
+ function bounded(v,budget){
+   if(!turn)return clip(v,-budget,budget);
+   const f=abs(v)/budget;
+   return f<=.75?v:Math.sign(v)*budget*(.75+.25*Math.tanh(4*(f-.75)))
+ }
+ const turnCore=turn?turn.r/W:near?.055:.023;
+ const turnEnd=turn?turnCore+(near?.084:.07):near?.18:.115;
  // Anchor displacements along each column. Limit derivatives between
  // neighboring anchors to maintain a one-to-one mapping at 150% strength.
  for(let x=L;x<=R;x++){
-   let d=min(x-L,R-x)/W,taper=near||logo?1:front?step(.002,.024,d):step(.008,.056,d),cusp=slant?step(near?.18:.115,near?.055:.023,abs(x-lower.apex)/W):step(.098,.02,d);
+   let d=min(x-L,R-x)/W,taper=near||logo?1:front?step(.002,.024,d):step(.008,.056,d),cusp=slant?step(turnEnd,turnCore,abs(x-lower.apex)/W):step(.098,.02,d);
    let a=base[0][x]=top[x],b=base[rows-1][x]=bot[x];
-   let low=clip(lower.curve(x)-lowSrc[x],-.026*H,.026*H)*taper;
+   let low=bounded(lower.curve(x)-lowSrc[x],.026*H)*taper;
    if(b>=h-2)low=0;
    db[rows-1][x]=low*(1-cusp);dc[rows-1][x]=low*cusp;
    if(topCurve&&a>1)dc[0][x]=clip(topCurve(x)-highSrc[x],-.035*H,.035*H)*taper;
    for(let i=0;i<tracks.length;i++){
      let y=base[i+1][x]=tracks[i][x];
-     let f=clip(targets[i].curve(x)-y,-.029*H,.029*H)*taper;
+     let f=bounded(targets[i].curve(x)-y,.029*H)*taper;
      db[i+1][x]=f*(1-cusp);dc[i+1][x]=f*cusp
    }
    let fade=1;
@@ -821,8 +1022,9 @@ function fitGeometry(pixels,w,h,kind,path){
      fade=min(fade,step(2,4*radius,gap));
      if(!fade)break;
      let diff=abs(db[i][x]-db[i-1][x])+abs(dc[i][x]-dc[i-1][x]);
-     if(diff>gap*.17){
-       let wt=gap*.17/diff;
+     const limit=gap*(turn?.235:.17);
+     if(diff>limit*(turn?.75:1)){
+       let wt=bounded(diff,limit)/diff;
        db[i][x]=lerp(db[i-1][x],db[i][x],wt);dc[i][x]=lerp(dc[i-1][x],dc[i][x],wt)
      }
    }
@@ -900,7 +1102,12 @@ function fitGeometry(pixels,w,h,kind,path){
            // displacement decays smoothly, with room for the shift itself.
            const reach=Math.max(W*.024,4*Math.abs(prevD),4*Math.abs(delta),8);
            if(local&&gap>2*reach){
-             delta=prevD*(1-step(prevY,prevY+reach,y))+delta*step(yy-reach,yy,y)
+             const separate=prevD*(1-step(prevY,prevY+reach,y))+delta*step(yy-reach,yy,y);
+             // As the gap narrows around an oblique turn, blend between
+             // overlapping and isolated anchors without a column seam.
+             if(slant&&gap<3.5*reach)
+               delta=lerp(lerp(prevD,delta,step(prevY,yy,y)),separate,step(2*reach,3.5*reach,gap));
+             else delta=separate
            }else delta=lerp(prevD,delta,step(prevY,yy,y));
          }
          if(marks[j]&&marks[j][i]>0&&yy>prevY){
@@ -929,7 +1136,7 @@ function finishPhoto(src,w,h,kind,mask,p) {
  // Sample the inside, excluding the white backing and border. Estimate both
  // the color of neutral cloth and its usable exposure range.
  const skip=Math.max(1,Math.floor(Math.sqrt(N/100000))),lum=new Uint32Array(256),rd=new Uint32Array(65),bd=new Uint32Array(65);
- const interior=127.5+Math.min(100,4*unit*scale);
+ const interior=zero+Math.min(30000,4*unit*scale);
  let count=0,eligible=0,ink=0;
  for(let y=skip>>1;y<h;y+=skip)for(let x=skip>>1;x<w;x+=skip){
    const i=y*w+x;if(a&&a[i]<interior)continue;
@@ -1009,7 +1216,7 @@ function finishPhoto(src,w,h,kind,mask,p) {
    // A candidate touching a long seam or a colored region is rejected.
    const d=clamp(Math.round(4*scale),1,10),cols=Math.floor(w/d),rows=Math.floor(h/d);
    const mean=new Uint8Array(cols*rows);
-   const edge=127.5+Math.min(100,unit*6*scale),half=d>>1;
+   const edge=zero+Math.min(30000,unit*6*scale),half=d>>1;
    for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
      const i=(y*d+half)*w+x*d+half;
      if(a&&a[i]<edge)continue;
@@ -1114,9 +1321,215 @@ function finishPhoto(src,w,h,kind,mask,p) {
 }
 
 ;
+// A signed distance field supports holes, disconnected objects, and sub-pixel edits.
+// The neural network supplies only a prior. No model RGB ever reaches the output.
+const zero=32767.5;
+function maskDistance(a,w,h,unit){
+ const u=unit,di=Math.round(u*Math.SQRT2),pos=32768,neg=32767;
+ // Seed pixel boundaries before the two chamfer sweeps.
+ for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){
+  const inside=a[i]>zero;
+  let d=inside?65535:0;
+  if(x&&inside!==(a[i-1]>zero)||y&&inside!==(a[i-w]>zero)||x<w-1&&inside!==(a[i+1]>zero)||y<h-1&&inside!==(a[i+w]>zero))d=inside?pos+(u>>1):neg-(u>>1);
+  a[i]=d
+ }
+ for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){
+  let d=a[i];
+  if(d>zero){
+   if(x)d=Math.min(d,a[i-1]+u);
+   if(y){d=Math.min(d,a[i-w]+u);if(x)d=Math.min(d,a[i-w-1]+di);if(x+1<w)d=Math.min(d,a[i-w+1]+di)}
+   a[i]=Math.max(pos,d)
+  }else{
+   if(x)d=Math.max(d,a[i-1]-u);
+   if(y){d=Math.max(d,a[i-w]-u);if(x)d=Math.max(d,a[i-w-1]-di);if(x+1<w)d=Math.max(d,a[i-w+1]-di)}
+   a[i]=Math.min(neg,d)
+  }
+ }
+ for(let y=h-1,i=w*h-1;y>=0;y--)for(let x=w-1;x>=0;x--,i--){
+  let d=a[i];
+  if(d>zero){
+   if(x+1<w)d=Math.min(d,a[i+1]+u);
+   if(y+1<h){d=Math.min(d,a[i+w]+u);if(x)d=Math.min(d,a[i+w-1]+di);if(x+1<w)d=Math.min(d,a[i+w+1]+di)}
+   a[i]=Math.max(pos,d)
+  }else{
+   if(x+1<w)d=Math.max(d,a[i+1]-u);
+   if(y+1<h){d=Math.max(d,a[i+w]-u);if(x)d=Math.max(d,a[i+w-1]-di);if(x+1<w)d=Math.max(d,a[i+w+1]-di)}
+   a[i]=Math.min(neg,d)
+  }
+ }
+ return {a,unit,w,h}
+}
+function resampleMask(prior,w,h){
+ const {a:src,w:W,h:H,roi=[0,0,1,1],unit}=prior;
+ const [l,t,r,b]=roi,dx=W/(w*(r-l)),dy=H/(h*(b-t)),a=new Uint16Array(w*h);
+ const threshold=unit?zero:127.5;
+ const ix=new Int32Array(w),wx=new Float32Array(w);
+ for(let x=0;x<w;x++){
+  const u=(x+.5-w*l)*dx-.5,q=Math.min(W-1.00001,Math.max(0,u));
+  ix[x]=u<-.5||u>=W-.5?-1:q|0;wx[x]=q-(q|0);
+ }
+ for(let y=0;y<h;y++){
+  const v=(y+.5-h*t)*dy-.5;if(v<-.5||v>=H-.5)continue;
+  const q=Math.min(H-1.00001,Math.max(0,v)),k=(q|0)*W,fy=q-(q|0);
+  for(let x=0,i=y*w;x<w;x++,i++){
+   if(ix[x]<0)continue;
+   const j=k+ix[x],f=wx[x];
+   const p=(1-fy)*(src[j]+(src[j+1]-src[j])*f)+fy*(src[j+W]+(src[j+W+1]-src[j+W])*f);
+   if(p>threshold)a[i]=65535
+  }
+ }
+ return maskDistance(a,w,h,256)
+}
+// Follow the color transition across the local normal, not a global brightness
+// threshold. For each edge sample, compare both sides at two scales, then
+// interpolate matching offsets over the narrow band using an edge grid.
+function snapEdges(im,base,radius,marks=null){
+ const {w,h,data}=im,{a,unit}=base,R=Math.max(2,Math.round(radius)),g=Math.max(2,Math.round(R*.36)),nx=Math.ceil(w/g)+3,ny=Math.ceil(h/g)+3;
+ const offsets=new Float32Array(nx*ny),weights=new Float32Array(nx*ny),out=a.slice();
+ const den=1/g,normalSpan=Math.max(2,Math.round(R*.5)),span=Math.max(1,Math.round(R*.16));
+ const at=(x,y)=>Math.min(h-1,Math.max(0,Math.round(y)))*w+Math.min(w-1,Math.max(0,Math.round(x)));
+ const delta=(j,k)=>{
+  j*=4;k*=4;let u=data[j]-data[k],v=data[j+1]-data[k+1],z=data[j+2]-data[k+2];
+  return Math.sqrt((u*u+2*v*v+z*z)*.25)
+ };
+ const levels=new Float32Array(R*2+1);
+ for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){
+  if(a[i]<zero||a[i]>zero+unit*.65)continue;
+  const gx=a[at(x+normalSpan,y)]-a[at(x-normalSpan,y)],gy=a[at(x,y+normalSpan)]-a[at(x,y-normalSpan)];
+  const len=Math.hypot(gx,gy);if(len<unit*.1)continue;
+  const u=gx/len,v=gy/len,xx=x-u*.5,yy=y-v*.5;
+  const front=at(xx+u*R,yy+v*R),back=at(xx-u*R,yy-v*R);
+  let best=0,winner=0;
+  for(let s=-R;s<=R;s++){
+   const X=xx+u*s,Y=yy+v*s;
+   const f=at(X+u*span,Y+v*span),b=at(X-u*span,Y-v*span);
+   const edge=delta(at(X+u*.56,Y+v*.56),at(X-u*.56,Y-v*.56));
+   const separation=delta(f,b);
+   const consistency=Math.max(-25,Math.min(25,(delta(b,front)+delta(f,back)-delta(b,back)-delta(f,front))*.25));
+   const value=(edge*.58+separation*.42+consistency)*(1-.46*s*s/(R*R))-.8*Math.abs(s);
+   levels[s+R]=value;
+   if(value>best){best=value;winner=s}
+  }
+  const m=winner+R;
+  let sub=0;
+  if(m>0&&m<2*R)sub=Math.max(-.5,Math.min(.5,.5*(levels[m-1]-levels[m+1])/(levels[m-1]+levels[m+1]-2*best||1)));
+  const shift=(winner+sub)*Math.min(1,Math.max(0,(best-2)/12)),power=Math.min(70,best)+1;
+  const cx=xx*den+1,cy=yy*den+1;
+  for(let j=Math.floor(cy)-1;j<=cy+1.5;j++)for(let k=Math.floor(cx)-1;k<=cx+1.5;k++){
+   const t=power*Math.max(0,1-((k-cx)**2+(j-cy)**2)/2.55),p=j*nx+k;
+   weights[p]+=t;offsets[p]+=t*shift
+  }
+ }
+ const width=(R+2)*unit;
+ for(let y=0,i=0;y<h;y++){
+  const line=marks?.filter(o=>y+.5>=o.top&&y+.5<=o.bottom);
+  if(line&&!line.length){i+=w;continue}
+  for(let x=0;x<w;x++,i++){
+   const d=a[i]-zero;if(Math.abs(d)>width)continue;
+   let amt=1;
+   if(line){
+    amt=0;
+    for(const op of line){
+     if(x+.5<op.left||x+.5>op.right)continue;
+     let p=op.pts[0];
+     for(const q of op.pts){
+      const dx=q[0]-p[0],dy=q[1]-p[1],t=Math.min(1,Math.max(0,((x+.5-p[0])*dx+(y+.5-p[1])*dy)/(dx*dx+dy*dy||1)));
+      const dist=Math.hypot(x+.5-p[0]-dx*t,y+.5-p[1]-dy*t)/op.r;
+      amt=Math.max(amt,op.power*Math.max(0,Math.min(1,(1-dist)/Math.max(.1,op.soft))));p=q
+     }
+    }
+    if(!amt)continue
+   }
+   const ax=a[i+Math.min(normalSpan,w-1-x)]-a[i-Math.min(normalSpan,x)],ay=a[i+Math.min(normalSpan,h-1-y)*w]-a[i-Math.min(normalSpan,y)*w];
+   const k=d/(unit*(Math.sqrt(ax*ax+ay*ay)||1));
+   const xx=Math.min(nx-1.001,Math.max(0,(x-k*ax)*den+1)),yy=Math.min(ny-1.001,Math.max(0,(y-k*ay)*den+1));
+   const j=(xx|0)+(yy|0)*nx,fx=xx-(xx|0),fy=yy-(yy|0);
+   const read=t=>(1-fy)*((1-fx)*t[j]+fx*t[j+1])+fy*((1-fx)*t[j+nx]+fx*t[j+nx+1]);
+   const q=read(offsets)/(read(weights)||1);
+   out[i]=Math.min(65535,Math.max(0,Math.round(a[i]-q*unit*amt)))
+  }
+ }
+ // A local pass must leave all unpainted pixels untouched.
+ if(marks)return {a:out,unit,w,h};
+ // Re-establish uniform signed distances after a large correction. Preserve
+ // the subpixel crossing nearest to the physical edge for fractional controls.
+ const cross=[];
+ for(let i=0;i<out.length;i++)if(Math.abs(out[i]-zero)<unit*.95)cross.push(i,out[i]);
+ const result=maskDistance(out,w,h,unit);
+ for(let i=0;i<cross.length;i+=2){const j=cross[i];if(Math.abs(out[j]-zero)<unit)out[j]=cross[i+1]}
+ return result
+}
+// Suppress isolated, low-confidence flecks such as distant equipment. Substantial
+// separate pieces and internal gaps remain eligible for the mask.
+function isolateForeground(prob,n){
+ const count=n*n,seen=new Uint8Array(count),queue=new Int32Array(count);
+ const groups=[];let tail=0,largest=0;
+ for(let i=0;i<count;i++){
+  if(seen[i]||prob[i]<128)continue;
+  let start=tail,head=tail,peak=0,total=0;
+  queue[tail++]=i;seen[i]=1;
+  while(head<tail){
+   const k=queue[head++],x=k%n;
+   peak=Math.max(peak,prob[k]);total+=prob[k];
+   for(let j=k-n;j<=k+n;j+=n)if(j>=0&&j<count){
+    for(let t=j-(x>0);t<=j+(x<n-1);t++){
+     if(!seen[t]&&prob[t]>=128){queue[tail++]=t;seen[t]=1}
+    }
+   }
+  }
+  const size=tail-start;
+  largest=Math.max(largest,size);
+  groups.push({start,size,peak,mean:total/size})
+ }
+ for(const c of groups)if(c.size<largest&&(c.size<largest*.004||c.size<largest*.06&&(c.peak<231||c.mean<191))){
+  for(let j=c.start;j<c.start+c.size;j++)prob[queue[j]]=0
+ }
+}
+// White upholstery against a dark plinth often makes a semantic mask follow the
+// plinth. Only trust the studio measurement when both estimates agree in area,
+// most of the interior is pale and neutral, and the disagreement is dark.
+function agreeWithPiping(im,semantic,studio){
+ const {data}=im;
+ let union=0,both=0,light=0,extra=0,dark=0;
+ for(let i=0;i<semantic.a.length;i+=7){
+  const ai=semantic.a[i]>zero,cloth=studio.a[i]>zero;
+  if(!ai&&!cloth)continue;
+  union++;
+  const j=i*4,low=Math.min(data[j],data[j+1],data[j+2]),high=Math.max(data[j],data[j+1],data[j+2]);
+  if(ai&&cloth){both++;if(low>156&&high-low<45)light++}
+  if(ai&&!cloth){extra++;if(high<100)dark++}
+ }
+ return both>union*.91&&light>both*.88&&extra<both*.07&&(extra<both*.013||dark>extra*.75)
+}
+// Piping is a continuous seam. Smooth only its normal displacement along the
+// fitted tangent, so tiny gaps between stitches do not turn into notches.
+function smoothPiping(im,guide,found){
+ const {w,h}=im,a=guide.a,b=found.a,unit=guide.unit;
+ const radius=Math.max(5,Math.min(48,Math.round(Math.max(w,h)/220))),span=Math.max(3,Math.round(radius*.55));
+ const out=a.slice(),limit=unit*Math.min(30,Math.max(9,radius*.85));
+ for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){
+  if(Math.abs(a[i]-zero)>limit)continue;
+  const gx=a[i+Math.min(span,w-1-x)]-a[i-Math.min(span,x)],gy=a[i+Math.min(span,h-1-y)*w]-a[i-Math.min(span,y)*w];
+  const norm=Math.sqrt(gx*gx+gy*gy)||1,tx=-gy/norm,ty=gx/norm;
+  const px=x-(a[i]-zero)*gx/unit/norm,py=y-(a[i]-zero)*gy/unit/norm;
+  let sum=0,weight=0;
+  for(let k=-radius;k<=radius;k++){
+   const u=Math.round(px+k*tx),v=Math.round(py+k*ty);
+   if(u<0||u>=w||v<0||v>=h)continue;
+   const j=v*w+u,off=(b[j]-zero)/found.unit-(a[j]-zero)/unit;
+   const t=1-k*k/(radius*radius);
+   sum+=t*t*off;weight+=t*t
+  }
+  const delta=Math.min(2,Math.max(-2,sum/(weight||1)))*.62;
+  out[i]=Math.min(65535,Math.max(0,Math.round(a[i]+unit*delta)))
+ }
+ return {w,h,a:out,unit}
+}
+
+;
 // A single, offline analysis path for all imports, including previews.
 (()=>{
-let pre=null,screenImage=null,full=null;
+let segment=null,pre=null,screenImage=null,full=null;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, mix=(a,b,t)=>a+(b-a)*t;
 const step=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 function measure(im,seed,native){
@@ -1150,7 +1563,7 @@ function measure(im,seed,native){
  }
  if(native){shift=seed.shift;reach=seed.reach}
  im.fit={kind,path,white,key,confidence,shift,reach,support,geom};
- im.mask=null;im.cache=null;
+ im.mask=null;im.cache=null;im.matte=null;
  return {kind,confidence,shift,reach,exists:!!path.length,lines:Math.max(0,(geom.guides?.[0]?.length||1)-1)};
 }
 function analyse(mode){
@@ -1161,7 +1574,7 @@ function analyse(mode){
 function outline(w,h,path){
  if(!path?.length)return null;
  const rows=Array.from({length:h},()=>[]),p=path.map(q=>[q[0]*w-.5,q[1]*h-.5]);
- const a=new Uint8Array(w*h),r=clamp(Math.max(w,h)*40/6960,7,94),unit=126/r;
+ const a=new Uint16Array(w*h),r=clamp(Math.max(w,h)*40/6960,40,94),unit=32766/r;
  for(let i=0;i<p.length;i++){
   let [x,y]=p[i],[u,v]=p[(i+1)%p.length];
   for(let k=Math.max(0,Math.ceil(Math.min(y,v)));k<Math.min(h,Math.max(y,v));k++)
@@ -1169,7 +1582,7 @@ function outline(w,h,path){
  }
  for(let y=0;y<h;y++){
   let xs=rows[y].sort((a,b)=>a-b);
-  for(let j=0;j+1<xs.length;j+=2)a.fill(255,y*w+xs[j],y*w+xs[j+1]);
+  for(let j=0;j+1<xs.length;j+=2)a.fill(65535,y*w+xs[j],y*w+xs[j+1]);
  }
  for(let i=0;i<p.length;i++){
    let [x,y]=p[i],[u,v]=p[(i+1)%p.length],parts=Math.ceil(Math.hypot(u-x,v-y)/Math.max(7,r));
@@ -1182,15 +1595,15 @@ function outline(w,h,path){
        let px=k-x,py=j-y,t=clamp((px*dx+py*dy)*inv,0,1),u=px-t*dx,v=py-t*dy,d=u*u+v*v;
        if(d>r*r)continue;
        let pos=j*w+k,z=a[pos],b=Math.round(unit*Math.sqrt(d));
-       if(z>=128){if(b<z-128)a[pos]=128+b}else if(b<127-z)a[pos]=127-b;
+       if(z>=32768){if(b<z-32768)a[pos]=32768+b}else if(b<32767-z)a[pos]=32767-b;
       }
    }
  }
- return {a,unit};
+ return {a,unit,w,h};
 }
 function scaleOps(ops,w,h){
  return ops.map(op=>{
-  let pts=op.pts.map(([u,v])=>[u*w,v*h]),size=op.size*Math.max(w,h)/2000;
+  let pts=op.pts.map(([u,v])=>[u*w,v*h]),size=op.diameter?Math.max(.48,op.diameter*Math.max(w,h)/op.long/2):op.size*Math.max(w,h)/2000;
   let x=pts.map(p=>p[0]),y=pts.map(p=>p[1]);
   let data={...op,pts,r:size,power:op.power*.01,soft:op.soft*.01,left:Math.min(...x)-size,right:Math.max(...x)+size,top:Math.min(...y)-size,bottom:Math.max(...y)+size};
   if(op.t==='clone'){data.dx=op.delta[0]*w;data.dy=op.delta[1]*h;}
@@ -1236,38 +1649,73 @@ function brush(X,Y,ops){
 const weight=(f,i)=>i===0?-.5*f*(1-f)*(1-f):i===1?1-f*f*(2.5-1.5*f):i===2?1-(1-f)*(1-f)*(1+1.5*f):-.5*(1-f)*f*f;
 // Adjust color in source space. Keep an unmodified original for split view,
 // reset and resampling. Cache by actual photometric controls, never filename.
-function prepared(im,p){
+function prepared(im,p,mask){
  const key=[p.tone,p.autoTone,p.dust,p.neutral,p.logo,p.brightness,p.contrast,p.texture].join(',');
- if(im.cache?.key!==key){
+ if(im.cache?.key!==key||im.cache?.mask!==mask){
    im.cache=null;
    const tone=p.tone&&(p.autoTone||p.neutral||p.texture||p.brightness||p.contrast);
-   const photo=tone||p.dust?finishPhoto(im.data,im.w,im.h,im.fit.kind,im.mask,p):{data:im.data,dustCount:0};
-   im.cache={key,...photo};
+   const photo=tone||p.dust?finishPhoto(im.data,im.w,im.h,im.fit.kind,mask,p):{data:im.data,dustCount:0};
+   im.cache={key,mask,...photo};
  }
  return im.cache.data
+}
+function makeMatte(im,p,ops,toSource){
+ const {w,h,fit}=im,path=ops.find(o=>o.t==='path'),pens=ops.filter(o=>o.t==='smart').map(o=>toSource?{...o,pts:o.pts.map(toSource)}:o);
+ const ai=p.ai&&!path;
+ if(ai&&(!segment||segment.key!==p.ai))throw Error('请重新执行 AI 抠图');
+ if(!path&&!ai&&!fit.path.length)return null;
+ const key=JSON.stringify([path?.pts,ai?p.ai:'',p.smart,pens]);
+ if(im.matte?.key===key)return im.matte.result;
+ im.matte=null;im.cache=null;
+ let base,studio=false;
+ if(ai){
+   const prior=im===pre?segment:makeMatte(pre,p,ops.filter(o=>o.t!=='smart'));
+   if(im===pre){
+    base=resampleMask(prior,w,h);
+    if(p.smart&&!JSON.parse(p.ai)[1]&&fit.confidence>.64&&fit.key>172&&fit.path.length&&fit.geom.guides?.length){
+     const candidate=outline(w,h,fit.path);
+     if(agreeWithPiping(im,base,candidate)){base=candidate;studio=true}
+    }
+   }else{
+    studio=prior.studio&&!!fit.path.length;
+    base=studio?outline(w,h,fit.path):resampleMask(prior,w,h)
+   }
+ }else base=outline(w,h,path?path.pts:fit.path);
+ if(!base)return null;
+ const R=Math.max(3,Math.min(24,Math.round(Math.max(w,h)/(im===pre&&ai?92:490))));
+ if(p.smart){const refine=studio||(!ai&&!path&&fit.key>172&&fit.confidence>.64);const revised=snapEdges(im,base,refine?Math.max(2,Math.round(R*.31)):R);base=refine?smoothPiping(im,base,revised):revised;}
+ if(pens.length)base=snapEdges(im,base,Math.min(44,R*2+2),scaleOps(pens,w,h));
+ base.studio=studio;im.matte={key,result:base};return base
 }
 function render(im,p,ops,rect,fast,check,drawing,reference=false){
  const bg=check?53:255;
  if(!im.fit)measure(im,pre.fit,true);
  const {w,h,fit}=im,F=Math.max(w,h)/6960;
  const [x0,y0,ow,oh]=rect||[0,0,w,h],out=new Uint8ClampedArray(ow*oh*4);
- if(im.mask===null&&fit.path.length)im.mask=outline(w,h,fit.path);
  const path=ops.find(o=>o.t==='path');
- if(path&&p.cut&&!drawing){const key=JSON.stringify(path.pts);if(key!==im.shapeKey){im.shapeKey=key;im.pathMask=outline(w,h,path.pts)}}
- const mask=!reference&&p.cut&&!drawing?(path?im.pathMask:im.mask):null;
  const band=p.band/100,round=p.round/100,geom=p.shape&&fit.path.length&&(band||round);
  const strength=p.cut&&geom&&p.frame!==false?Math.min(1,Math.max(round,band)):0;
  const dx=fit.shift[0]*strength,dy=fit.shift[1]*strength,zoom=mix(1,fit.reach,strength);
  const project=(u,v)=>fit.geom.map(.5+(u-.5)*zoom-dx,v-dy,band,round,p.localWarp);
- const actions=scaleOps(ops.filter(o=>o.t!=='path'&&!(drawing&&['erase','restore'].includes(o.t))),w,h);
+ const actions=scaleOps(ops.filter(o=>o.t!=='path'&&o.t!=='smart'&&!(drawing&&['erase','restore'].includes(o.t))),w,h);
+ const warps=actions.filter(o=>o.t==='line'||o.t==='push');
+ const toSource=([u,v])=>{
+  if(warps.length){const [a,b]=brush(u*w,v*h,warps);u=a/w;v=b/h}
+  return geom&&!path?project(u,v):[u,v]
+ };
+ const mask=!reference&&p.cut&&!drawing?makeMatte(im,p,ops,toSource):null;
+ const transparent=p.transparent&&!reference&&p.cut&&!drawing&&!check&&!!mask;
  const isClose=fit.kind==='corner'||fit.kind==='logo';
- const inset=((isClose?2:.7)-p.edge)*F;
- const lo=inset-.8*F,hi=inset+Math.max(.65,p.feather*F*(isClose?1.85:1));
- const src=reference?im.data:prepared(im,p);
- const protect=fit.white||(!geom&&!p.autoTone)?0:step(152,210,fit.key||0);
+ const scale=Math.max(w,h)/(p.sourceLong||6960);
+ const inset=(mask?.studio?(isClose?1.25:.65)*F:p.ai||p.smart?0:(isClose?2:.7)*F)-p.edge*scale;
+ const soft=Math.max(.62,p.feather*scale*.5+.45);
+ const modern=p.ai||p.smart;
+ const lo=inset-(modern?soft:.8*F),hi=inset+(modern?soft:Math.max(.65,p.feather*scale*(isClose?1.85:1)));
+ const src=reference?im.data:prepared(im,p,mask);
+ const protect=p.ai||fit.white||(!geom&&!p.autoTone)?0:step(152,210,fit.key||0);
  // Pre-composite before cubic resampling at the silhouette. Only the narrow
  // strip needs special handling. Keep brush restoration on source RGB.
- const baked=mask&&!path&&!fast&&!actions.length&&geom;
+ const baked=!transparent&&mask&&!path&&!fast&&!actions.length&&geom;
  const blendEdge=(v,dist,y)=>{
    const width=(isClose?(fit.kind==='logo'&&y<h*.4?15:25):12)*F;
    v+=Math.max(0,(isClose?213:211)-v)*.9*protect*(1-step(F,width,dist));
@@ -1286,7 +1734,7 @@ function render(im,p,ops,rect,fast,check,drawing,reference=false){
    if(Math.abs(px-x)<1e-6)px=x;
    if(Math.abs(py-y)<1e-6)py=y;
    if(px<-.51||px>w-.49||py<-.51||py>h-.49){
-    out[ptr]=out[ptr+1]=out[ptr+2]=bg;out[ptr+3]=255;continue;
+    out[ptr]=out[ptr+1]=out[ptr+2]=bg;out[ptr+3]=transparent?0:255;continue;
    }
    const exact=px===x&&py===y;
    px=clamp(px,0,w-1.00001);py=clamp(py,0,h-1.00001);
@@ -1294,18 +1742,18 @@ function render(im,p,ops,rect,fast,check,drawing,reference=false){
    let alpha=1,dist=1000;
    if(mask){
     let a=mask.a,am=exact?a[y*w+x]:mix(mix(a[k],a[k+1],fx),mix(a[k+w],a[k+w+1],fx),fy);
-    dist=((path?a[y*w+x]:am)-127.5)/mask.unit;
+    dist=((path?a[y*w+x]:am)-zero)/mask.unit;
     alpha=step(lo,hi,dist);
    }
    alpha=alpha*base+add;
    const edgePass=baked&&dist<Math.max(34*F,hi)+3&&dist>lo-3&&ix>0&&iy>0&&ix<w-2&&iy<h-2;
-   if(alpha<=.0001&&!stamp&&!edgePass){out[ptr]=out[ptr+1]=out[ptr+2]=bg;out[ptr+3]=255;continue}
+   if(alpha<=.0001&&!stamp&&!edgePass){out[ptr]=out[ptr+1]=out[ptr+2]=bg;out[ptr+3]=transparent?0:255;continue}
    let r=0,g=0,b=0;
    if(edgePass){
      for(let v=0;v<4;v++){
        let l=k+(v-1)*w-1,f=weight(fy,v);
        for(let u=0;u<4;u++,l++){
-         const d=(mask.a[l]-127.5)/mask.unit,amt=step(lo,hi,d),t=f*weight(fx,u);
+         const d=(mask.a[l]-zero)/mask.unit,amt=step(lo,hi,d),t=f*weight(fx,u);
          for(let c=0;c<3;c++){
            const val=bg+(blendEdge(src[l*4+c],d,iy)-bg)*amt;
            if(!c)r+=val*t;else if(c===1)g+=val*t;else b+=val*t
@@ -1334,7 +1782,7 @@ function render(im,p,ops,rect,fast,check,drawing,reference=false){
        cx-=.5;cy-=.5;let ax=cx|0,ay=cy|0,k=(ay*w+ax),a=cx-ax,beta=cy-ay;
        let l=k*4,tx=ax<w-1?4:0,ty=ay<h-1?w*4:0;
        let sample=i=>mix(mix(src[l+i],src[l+tx+i],a),mix(src[l+ty+i],src[l+tx+ty+i],a),beta);
-       let sa=mask?step(lo,hi,(mask.a[k]-127.5)/mask.unit):1;
+       let sa=mask?step(lo,hi,(mask.a[k]-zero)/mask.unit):1;
        let gain=f*sa,opacity=alpha*(1-f)+gain,blend=gain/(opacity||1);
        r=mix(r,sample(0),blend);g=mix(g,sample(1),blend);b=mix(b,sample(2),blend);
        alpha=opacity;
@@ -1343,6 +1791,7 @@ function render(im,p,ops,rect,fast,check,drawing,reference=false){
    if(mask&&!edgePass&&dist<34*F&&base>.001&&dist>=-.05){
      r=blendEdge(r,dist,iy);g=blendEdge(g,dist,iy);b=blendEdge(b,dist,iy);
    }
+   if(transparent){out[ptr]=r+adjust;out[ptr+1]=g+adjust;out[ptr+2]=b+adjust;out[ptr+3]=alpha*255;continue}
    out[ptr]=bg+(r+adjust-bg)*alpha;out[ptr+1]=bg+(g+adjust-bg)*alpha;out[ptr+2]=bg+(b+adjust-bg)*alpha;out[ptr+3]=255;
   }
  }
@@ -1354,15 +1803,18 @@ self.onmessage=({data:m})=>{
   const mk=()=>({data:new Uint8ClampedArray(m.buffer),w:m.w,h:m.h,mask:null});
   let reply={seq};
   if(cmd==='open'){
-   pre=mk();full=screenImage=null;
+   segment=null;pre=mk();full=screenImage=null;
    reply.meta=analyse(m.mode||'auto');
+  }else if(cmd==='segment'){
+   segment={key:m.key,w:m.n,h:m.n,a:new Uint8Array(m.buffer),roi:m.roi||[0,0,1,1]};
+   isolateForeground(segment.a,m.n);for(let im of [pre,screenImage,full])if(im)im.matte=im.cache=null
   }else if(cmd==='mode'){reply.meta=analyse(m.mode)}
   else if(cmd==='screen'){screenImage=mk()}
   else if(cmd==='full'){screenImage=null;full=mk()}
   else if(cmd==='render'){
    let im=m.native?full:m.screen?screenImage:pre;if(!im)throw Error('请重新打开原片');
-   reply.buffer=render(im,m.p,m.ops,m.rect,im===pre,m.check,m.drawingPath);
-   reply.dustCount=im.cache.dustCount;
+   m.p.sourceLong=m.p.sourceLong||6960;reply.buffer=render(im,m.p,m.ops,m.rect,im===pre,m.check,m.drawingPath);
+   reply.dustCount=im.cache.dustCount;reply.studio=!!im.matte?.result?.studio;
    // A separate comparison surface allows the divider to move without
    // ever resampling a rendered frame or reverting to a smaller preview.
    if(m.reference==='registered'){
@@ -1510,6 +1962,8 @@ async function makeZip(files){
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const icon=d=>'<i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-'+d+'"/></svg></i>';
 const ico={
+ box:'M4 8V4h4m8 0h4v4m0 8v4h-4m-8 0H4v-4M8 8h8v8H8z',
+ smart:'m4 20 12-12 2 2L6 22zM6 3v6M3 6h6m9 8v6m-3-3h6M16 2v3m-1.5-1.5h3',
  path:'M4 5h4v4H4zM17 3h4v4h-4zM13 17h4v4h-4zM8 6l9-1m2 2-4 10m-2 1L6 9',
  shield:'M12 3 4 6v5c0 5 3 8 8 10 5-2 8-5 8-10V6z M8.5 12l2.4 2.3 4.8-5',
  help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9a3 3 0 1 1 4.4 2.5c-1.1.6-1.4 1.3-1.4 2.5M12 17v.1',
@@ -1542,6 +1996,8 @@ const byId=id=>document.getElementById(id),on=(id,fn)=>byId(id).onclick=fn;
 const ctl=(val,min,max)=>Math.min(max,Math.max(min,val)),copy=o=>JSON.parse(JSON.stringify(o));
 const names={auto:'自动识别',front:'正面',angle:'斜侧面',corner:'边角特写',logo:'刺绣特写',fabric:'面料细节'};
 const toolList={
+ smart:['智能修边','R','沿轮廓缺口涂抹，利用原图色彩变化重新寻找边界。整片缺失请用框选或恢复。'],
+ box:['框选主体','Q','拖出一个完整包住商品的选框，松开后运行本机 AI。请在四周留少量背景。'],
  pan:['移动','H','拖动画布，滚轮缩放。'],
  restore:['恢复','B','沿被误删的包边涂抹，恢复该处原片。可以缩小画笔，逐段补回细线。'],
  erase:['擦除','E','涂抹需要变白的背景、黑边和线头。'],
@@ -1552,9 +2008,9 @@ const toolList={
  path:['描边','M','沿产品外轮廓依次打点，弯角多加几个点。拖动蓝点可微调，点击起点或按 Enter 闭合。描边期间暂时显示背景。'],
  darken:['加深','A','涂抹需要加强层次的缝线、包边或阴影。']
 };
-const defaults={mode:'auto',cut:true,edge:0,feather:2,shape:false,band:100,round:100,tone:true,autoTone:false,brightness:0,contrast:0,neutral:0,texture:0,logo:true,dust:false,frame:false,localWarp:true};
-const ranges={mask:[['edge','边缘扩展',-12,12,'px'],['feather','羽化',0,12,'px']],geometry:[['band','边带拉直',0,150,'%'],['round','圆角修整',0,150,'%']],tone:[['brightness','亮度',-45,45,''],['contrast','对比度',-60,60,''],['neutral','去色偏',0,100,'%'],['texture','纹理清晰度',0,85,'']],brush:[['size','笔刷大小',2,200,''],['power','强度',1,100,'%'],['soft','柔边',0,100,'%']]};
-const brush={size:42,power:100,soft:38},brushPrefs={push:{size:108,power:88,soft:50},line:{size:64,power:100,soft:50},lighten:{size:72,power:30,soft:70},darken:{size:72,power:30,soft:70}};
+const defaults={ai:'',smart:false,transparent:false,mode:'auto',cut:true,edge:0,feather:2,shape:false,band:100,round:100,tone:true,autoTone:false,brightness:0,contrast:0,neutral:0,texture:0,logo:true,dust:false,frame:false,localWarp:true};
+const ranges={mask:[['edge','边缘扩展',-12,12,'px'],['feather','羽化',0,12,'px']],geometry:[['band','边带拉直',0,150,'%'],['round','圆角修整',0,150,'%']],tone:[['brightness','亮度',-45,45,''],['contrast','对比度',-60,60,''],['neutral','去色偏',0,100,'%'],['texture','纹理清晰度',0,85,'']],brush:[['size','笔刷直径',1,1200,'px'],['power','强度',1,100,'%'],['soft','柔边',0,100,'%']]};
+const brush={size:80,power:100,soft:38},brushPrefs={smart:{size:180,power:100,soft:46},push:{size:650,power:88,soft:50},line:{size:390,power:100,soft:50},lighten:{size:320,power:30,soft:70},darken:{size:320,power:30,soft:70}};
 const stage=$('#stage'),frame=$('#frame'),original=$('#original'),edited=$('#edited'),ink=$('#ink'),detail=$('#detail'),dialog=$('#modal');
 const aligned=$('#aligned'),detailBase=$('#detailBase');
 let checking=false,alignSplit=true,hasAligned=false;
@@ -1568,13 +2024,14 @@ function confirmDo(title,desc,ok,action){modal(title,'<p>'+desc+'</p>','<button 
 function setbusy(b){pending=b;$('#project').disabled=b||!cur;$('#inspect').disabled=b||!cur;$('#panel').inert=b||!cur;$('#send').disabled=b||!cur;$('#toptools').inert=b||!cur}
 function failure(e){if(e?.message==='cancel')return;console.error(e);busy('');setbusy(false);toast(e?.message||'图片处理失败，请换一张原片',4600)}
 function startWorker(){
+ activeSegment="";
  if(worker)worker.terminate();
  for(const p of callbacks.values())p.reject(new Error('cancel'));callbacks.clear();
  const uri=URL.createObjectURL(new Blob([$('#workerCode').textContent],{type:'text/javascript'}));worker=new Worker(uri);URL.revokeObjectURL(uri);
  worker.onmessage=({data:r})=>{const p=callbacks.get(r.seq);if(p){callbacks.delete(r.seq);r.error?p.reject(new Error(r.error)):p.resolve(r)}};
  worker.onerror=e=>{for(const p of callbacks.values())p.reject(new Error(e.message||'处理器无法启动'));callbacks.clear();failure(e)};
 }
-function request(cmd,data={}){return new Promise((resolve,reject)=>{let id=++seq;callbacks.set(id,{resolve,reject});worker.postMessage({...data,cmd,seq:id},data.buffer?[data.buffer]:[])})}
+function request(cmd,data={}){return new Promise((resolve,reject)=>{let id=++seq;callbacks.set(id,{resolve,reject});worker.postMessage({...data,p:data.p?{...data.p,sourceLong:Math.max(cur.w,cur.h)}:undefined,cmd,seq:id},data.buffer?[data.buffer]:[])})}
 function canvas(w,h){let cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv}
 function dispose(cv){cv.width=cv.height=1}
 async function decode(blob){try{return await createImageBitmap(blob)}catch{const img=new Image,uri=URL.createObjectURL(blob);img.src=uri;try{await img.decode();return img}finally{URL.revokeObjectURL(uri)}}}
@@ -1598,17 +2055,17 @@ function gallery(){
 }
 function releaseThumb(url){if(url?.startsWith("blob:"))setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function clean(){for(const it of items)releaseThumb(it.url);items=[]}
-function addFiles(files,demo=false){
- if(locked)return;
+function addFiles(files,demo=false,raw=false){
+ if(locked||aiJob)return;
  let valid=Array.from(files).filter(f=>/\.(jpe?g|png|webp)$/i.test(f.name)&&!f.name.startsWith('._'));if(!valid.length){toast('请选择 JPG、PNG 或 WebP 图片');return}
  if(items.length&&items.every(f=>f.demo)&&!demo){clean();checking=false;$('#inspect').setAttribute('aria-pressed','false')}
  let added=[];
  for(let file of valid){
-  if(items.some(it=>it.name===file.name&&it.file.size===file.size&&it.file.lastModified===file.lastModified))continue;
+  if(!raw&&items.some(it=>it.name===file.name&&it.file.size===file.size&&it.file.lastModified===file.lastModified))continue;
   let name=file.name,i=2;while(items.some(it=>stem(it.name)===stem(name)))name=file.name.replace(/(\.[^.]+)$/,'-'+i+++'$1');
   const it={name,file,demo,url:URL.createObjectURL(file),p:{...defaults},ops:[],undo:[],redo:[],meta:null};items.push(it);added.push(it)
  }
- if(added.length){openItem(added[0]);if(!demo){mode='split';ratio=.43;switchTab('global');setView('split');toast('已导入 '+added.length+' 张原片')}}else toast('这些原片已在列表中')
+ if(added.length){if(raw)added[0].p.cut=false;const ready=openItem(added[0]);if(!demo){mode='split';ratio=.43;switchTab('global');setView('split');if(!raw)toast('已导入 '+added.length+' 张原片')}return ready}else toast('这些原片已在列表中')
 }
 function refs(files){
  let n=0;for(let f of files){const it=items.find(i=>stem(i.file.name)===stem(f.name));if(it){it.ref=f;n++}}
@@ -1638,10 +2095,12 @@ async function openItem(item,forExport=false){
    const r=await request('open',{w:sw,h:sh,mode:cur.p.mode,buffer:c.getImageData(0,0,sw,sh).data.buffer});
    if(id!==session)return;
    const first=!item.meta;item.meta=r.meta;
-   if(first){if(!item.meta.exists&&!item.ops.some(o=>o.t==='path'))item.p.cut=false;if(item.meta.kind==='fabric')item.p.shape=false}
+   if(item.p.ai)await activateMask(item,item.p.ai);
+   if(id!==session)return;
+   if(first){if(!item.p.ai&&!item.meta.exists&&!item.ops.some(o=>o.t==='path'))item.p.cut=false;if(item.meta.kind==='fabric')item.p.shape=false}
    $('#dims').textContent=w+' × '+h+' px';gallery();update();setView(mode);
    if(!forExport){
-    const out=await request('render',{check:checking,drawingPath:tool==='path',p:cur.p,ops:cur.ops,reference:reference()});if(id!==session)return;
+    const out=await request('render',{check:checking,drawingPath:tool==='path'||tool==='box',p:cur.p,ops:cur.ops,reference:reference()});if(id!==session)return;
     showPreview(out);frame.hidden=false;fitWindow();busy('');setbusy(false);update();
     $('.shot.on')?.scrollIntoView({block:'nearest'}); 
    }
@@ -1666,7 +2125,7 @@ async function redraw(){
  if(working){queueRedraw=true;return}
  working=true;let id=session,rev=revision;
  try{
-   const r=await request('render',{check:checking,drawingPath:tool==='path',p:cur.p,ops:cur.ops,reference:reference()});
+   const r=await request('render',{check:checking,drawingPath:tool==='path'||tool==='box',p:cur.p,ops:cur.ops,reference:reference()});
    if(session===id&&rev===revision){showPreview(r);highRes()}
  }catch(e){failure(e)}finally{if(id===session){working=false;if(queueRedraw){queueRedraw=false;redraw()}}}
 }
@@ -1685,6 +2144,7 @@ function showPreview(reply){
 }
 function layers(){
  if(!cur?.w)return;
+ frame.classList.toggle('transparency',!!(cur.p.transparent&&cur.p.cut&&!checking));
  const split=mode==='split',raw=mode==='before',registered=split&&alignSplit&&hasAligned;
  aligned.hidden=!registered;
  edited.hidden=raw;
@@ -1747,7 +2207,7 @@ function highRes(){
    const x=Math.max(0,Math.floor(-ox/zoom/sx)-2),y=Math.max(0,Math.floor(-oy/zoom/sy)-2);
    const rw=Math.min(w-x,Math.ceil(W/zoom/sx)+5),rh=Math.min(h-y,Math.ceil(H/zoom/sy)+5);
    if(rw<=0||rh<=0){invalidateTile();return}
-   const r=await request('render',{check:checking,drawingPath:tool==='path',p:it.p,ops:it.ops,screen:intermediate,native:!intermediate,rect:[x,y,rw,rh],reference:source});
+   const r=await request('render',{check:checking,drawingPath:tool==='path'||tool==='box',p:it.p,ops:it.ops,screen:intermediate,native:!intermediate,rect:[x,y,rw,rh],reference:source});
    if(!valid())return;
    tileRect=[x*sx,y*sy,rw*sx,rh*sy];
    for(let [cv,buffer] of [[detailBase,r.reference],[detail,r.buffer]]){
@@ -1803,17 +2263,18 @@ function updateDraft(){
  if(msg)$('#snack').hidden=true;t.textContent=msg;t.hidden=!msg||!cur
 }
 function setTool(t){
- const pathChanged=tool==='path'||t==='path';
+ const pathChanged=['path','box'].includes(tool)||['path','box'].includes(t);
  if(tool!==t&&tool!=='pan')brushPrefs[tool]={...brush};tool=t;
  if(t!=='pan'){
-  Object.assign(brush,brushPrefs[t]||{size:42,power:100,soft:38});if(mode!=='after')setView('after')
+  Object.assign(brush,brushPrefs[t]||{size:80,power:100,soft:38});if(mode!=='after')setView('after')
  }
- stage.style.cursor=tool==='pan'?'grab':['line','path'].includes(tool)?'crosshair':'none';
+ stage.style.cursor=tool==='pan'?'grab':['line','path','box'].includes(tool)?'crosshair':'none';
  $$('[data-tool]').forEach(b=>b.classList.toggle('is',b.dataset.tool===t));clearDraft();$('#toolHint').textContent=toolList[t][2];$('#localTitle').textContent=['line','push'].includes(t)?'范围与强度':'笔刷设置';
- $('[data-group="brush"]').hidden=t==='path';
+ $('[data-group="brush"]').hidden=t==='path'||t==='box';
+ if(t==='box')$('#localTitle').textContent='拖框选中商品';
  if(t==='path')$('#localTitle').textContent='手动轮廓';
  if(pathChanged&&cur?.meta&&!pending)change();
- $('#row-soft').hidden=['line','push'].includes(t);$('#row-size label').textContent=['line','push'].includes(t)?'影响范围':'笔刷大小';
+ $('#row-soft').hidden=['line','push'].includes(t);$('#row-size label').textContent=['line','push'].includes(t)?'影响直径':'笔刷直径';
  update()
 }
 function switchTab(next,explicit){
@@ -1824,7 +2285,7 @@ function switchTab(next,explicit){
 }
 function outlineCommit(){
  if(tool!=='path'||linePts.length<3)return;
- remember();cur.ops=cur.ops.filter(op=>op.t!=='path');cur.ops.push({t:'path',pts:linePts.slice(),size:2,power:100,soft:0});
+ remember();cur.p.ai='';cur.ops=cur.ops.filter(op=>op.t!=='path');cur.ops.push({t:'path',pts:linePts.slice(),size:2,power:100,soft:0});
  cur.p.cut=true;linePts=[];switchTab('global');change();toast('已更新轮廓，可继续调整羽化或撤销')
 }
 function undoPoint(){linePts.pop();drawInk();updateDraft()}
@@ -1851,9 +2312,14 @@ function drawInk(){
     linePts.map(pt).forEach(([x,y],i)=>{c.fillStyle=i===2?'#f57f30':'#2460ef';c.beginPath();c.arc(x,y,5,0,Math.PI*2);c.fill();c.strokeStyle='#fff';c.stroke()})
  }
  if(drag?.op){
-   const op=drag.op,ps=op.pts.map(pt);c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(...ps[0]);for(let p of ps)c.lineTo(...p);
+   const op=drag.op,ps=op.pts.map(pt);
+   if(op.t==='box'){
+    const [a,b=a]=ps;const rect=[...a,b[0]-a[0],b[1]-a[1]];
+    c.lineWidth=3;c.strokeStyle='#fff';c.strokeRect(...rect);c.lineWidth=1.5;c.strokeStyle='#215bea';c.strokeRect(...rect);
+    c.fillStyle='#3874ff20';c.fillRect(...rect);return
+   }c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(...ps[0]);for(let p of ps)c.lineTo(...p);
    if(ps.length===1)c.lineTo(ps[0][0]+.1,ps[0][1]);
-   c.lineWidth=op.t==='push'?3:Math.max(2,op.size*Math.max(cur.w,cur.h)*zoom/1000);c.strokeStyle=op.t==='erase'?'#f857463f':op.t==='push'?'#3368ff':'#3368ff40';c.stroke()
+   c.lineWidth=op.t==='push'?3:Math.max(2,op.size*zoom);c.strokeStyle=op.t==='erase'?'#f857463f':op.t==='push'?'#3368ff':'#3368ff40';c.stroke()
  }
 }
 function snapshot(it=cur){return {p:{...it.p},ops:it.ops.slice()}}
@@ -1861,13 +2327,17 @@ function remember(it=cur,before=snapshot(it)){
  it.undo.push(before);if(it.undo.length>60)it.undo.shift();it.redo=[]
 }
 async function applyState(s){
- const old=cur.p.mode;cur.p=s.p;cur.ops=s.ops;clearDraft();if(cur.p.mode!==old)await reanalyse(false);
+ const old=cur.p.mode;
+ if(s.p.ai&&activeSegment!==s.p.ai){
+   freezeEdit(true);try{await activateMask(cur,s.p.ai)}catch(e){failure(e);return}finally{freezeEdit(false);busy('')}
+ }
+ cur.p=s.p;cur.ops=s.ops;clearDraft();if(cur.p.mode!==old)await reanalyse(false);
  change()
 }
 async function reanalyse(defaultMask=true){
  let id=session;setbusy(true);busy('正在重新识别…');revision++;
  try{let r=await request('mode',{mode:cur.p.mode});if(id!==session)return;cur.meta=r.meta;
-  if(defaultMask){cur.p.cut=r.meta.exists||cur.ops.some(o=>o.t==='path')}busy('');setbusy(false);change()
+  if(defaultMask){cur.p.cut=!!cur.p.ai||r.meta.exists||cur.ops.some(o=>o.t==='path')}busy('');setbusy(false);change()
  }catch(e){failure(e)}
 }
 function stepHistory(undo){
@@ -1882,6 +2352,7 @@ stage.addEventListener('pointerdown',e=>{
  let [x,y,u,v]=pointer(e);
  let type=e.target.closest('#divider')?'divide':space||tool==='pan'||e.button===1?'pan':tool;
  if(!['pan','divide','path'].includes(type)&&(u===0||v===0||u===1||v===1))return;
+ if(type==='smart'&&(!cur.p.cut||(!cur.meta.exists&&!cur.p.ai&&!cur.ops.some(o=>o.t==='path')))){toast('请先抠图或描边');return}
  if(type==='path'){
    const i=linePts.findIndex(([a,b])=>Math.hypot((u-a)*cur.w*zoom,(v-b)*cur.h*zoom)<8);
    if(i>=0){stage.setPointerCapture(e.pointerId);drag={id:e.pointerId,type:'handle',x,y,index:i};return}
@@ -1896,13 +2367,13 @@ stage.addEventListener('pointerdown',e=>{
  }
  stage.setPointerCapture(e.pointerId);drag={id:e.pointerId,type,x,y,ox,oy};
  if(type==='pan')stage.style.cursor='grabbing';
- if(!['pan','divide'].includes(type)){drag.op={t:type,pts:[[u,v]],...brush};if(type==='clone')drag.op.delta=cloneDelta.slice();drawInk()}
+ if(!['pan','divide'].includes(type)){drag.op={t:type,pts:[[u,v]],...brush,diameter:brush.size,long:Math.max(cur.w,cur.h)};if(type==='clone')drag.op.delta=cloneDelta.slice();drawInk()}
 });
 stage.addEventListener('pointermove',e=>{
  if(!cur?.w||frame.hidden)return;
  let [x,y,u,v]=pointer(e);
- const b=$('#brushCursor');b.hidden=space||['line','pan','path'].includes(tool)||u<=0||v<=0||u>=1||v>=1;
- if(!b.hidden){const d=ctl(brush.size*Math.max(cur.w,cur.h)*zoom/1000,4,2000);Object.assign(b.style,{left:x+'px',top:y+'px',height:d+'px',width:d+'px'})}
+ const b=$('#brushCursor');b.hidden=space||['line','pan','path','box'].includes(tool)||u<=0||v<=0||u>=1||v>=1;
+ if(!b.hidden){const d=ctl(brush.size*zoom,4,2000);Object.assign(b.style,{left:x+'px',top:y+'px',height:d+'px',width:d+'px'})}
  if(!drag||e.pointerId!==drag.id)return;
  if(drag.type==='handle'){
    if(drag.moved||Math.hypot(x-drag.x,y-drag.y)>2){drag.moved=true;linePts[drag.index]=[u,v];drawInk()}
@@ -1910,8 +2381,8 @@ stage.addEventListener('pointermove',e=>{
  else if(drag.type==='pan'){ox=drag.ox+x-drag.x;oy=drag.oy+y-drag.y;layout()}
  else{
    const pts=drag.op.pts,last=pts[pts.length-1];
-   if(drag.type==='push')pts[1]=[u,v];
-   else if(Math.hypot(u-last[0],v-last[1])>.0006&&pts.length<2200)pts.push([u,v]);
+   if(['push','box'].includes(drag.type))pts[1]=[u,v];
+   else if(Math.hypot((u-last[0])*cur.w,(v-last[1])*cur.h)>.5/Math.max(zoom,.12)&&pts.length<2200)pts.push([u,v]);
    drawInk()
  }
 });
@@ -1919,7 +2390,8 @@ stage.onpointerup=e=>{
  if(!drag||drag.id!==e.pointerId)return;
  const a=drag;drag=null;
  if(a.type==='handle'&&a.index===0&&!a.moved)return outlineCommit();
- if(a.type==='pan')stage.style.cursor=tool==='pan'?'grab':['line','path'].includes(tool)?'crosshair':'none';
+ if(a.type==='pan')stage.style.cursor=tool==='pan'?'grab':['line','path','box'].includes(tool)?'crosshair':'none';
+ if(a.type==='box'){drawInk();const [,,u,v]=pointer(e);finishBox([a.op.pts[0],[u,v]]);return}
  if(a.op&&(a.type!=='push'||a.op.pts.length>=2))appendOp(a.op);drawInk()
 };
 stage.onpointercancel=()=>{drag=null;drawInk()};
@@ -1943,7 +2415,7 @@ function update(){
  $('#hint').textContent=manual?'已应用手动轮廓。可在局部操作中删除描边。':m.confidence<.55?(m.exists?'边缘或边带不够清晰，请用「查边」检查，必要时手动描边。':'未确认轮廓，已保留全图。可切换角度或用「描边」框出床垫。'):m.kind==='fabric'?'面料特写保留整幅画面。需要抠图时可切换角度或手动描边。':(m.lines?'已定位 '+m.lines+' 条边带，请用「查边」复核包边和圆角。':'已分析轮廓，请复核边带和圆角。');
  const pure=isFaithful(),warp=moved();
  $('#faithful').setAttribute('aria-pressed',pure);
- $('#auto').setAttribute('aria-pressed',!!((p.shape&&m.exists||m.kind==='fabric')&&p.texture===18&&p.tone&&!p.frame&&!p.autoTone&&!p.dust));
+ $('#auto').setAttribute('aria-pressed',!!((p.shape&&m.exists||m.kind==='fabric')&&p.texture===(p.ai?0:18)&&p.tone&&!p.frame&&!p.autoTone&&!p.dust));
  $('#alignOption').hidden=!warp;
  $('#alignSplit').setAttribute('aria-checked',alignSplit);
  $('#frameName').textContent=m.kind==='corner'?'收紧边角构图':'自动居中';
@@ -1956,7 +2428,12 @@ function update(){
  }
  $('#undo').disabled=!cur.undo.length;$('#redo').disabled=!cur.redo.length;$('#sync').disabled=items.length<2;
  $$('[data-toggle]').forEach(b=>b.setAttribute('aria-checked',!!p[b.dataset.toggle]));
- const hasMask=m.exists||cur.ops.some(o=>o.t==='path');
+ if(p.ai&&!manual){
+  $('#hint').classList.add('muted');$('#hint').textContent=p.cut?(JSON.parse(p.ai)[0]?'精细':'轻量')+' AI 已选取主体。'+(p.smart?'已启用原图修边。':'')+'用「查边」复核细节，目标有误时可重新框选。':'已保留原背景。'
+ }
+ const hasMask=!!p.ai||m.exists||cur.ops.some(o=>o.t==='path');
+ for(const k of ['smart','transparent'])$('[data-toggle="'+k+'"]').disabled=!hasMask||!p.cut;
+ $('#refineLocal').disabled=!hasMask||!p.cut;
  const active={mask:p.cut&&hasMask,geometry:p.shape&&m.kind!=='fabric'&&m.exists,tone:p.tone,brush:true};
  for(let [g,list]of Object.entries(ranges)){
   $('[data-group="'+g+'"]').classList.toggle('off',!active[g]);
@@ -1984,20 +2461,21 @@ for(const [g,list]of Object.entries(ranges)){
   row.innerHTML='<label for="ctl-'+k+'" title="双击重置">'+label+'</label><span class="number"><input type="number" min="'+min+'" max="'+max+'" aria-label="'+label+'数值" id="num-'+k+'"><em>'+unit+'</em></span><input type="range" min="'+min+'" max="'+max+'" id="ctl-'+k+'">';
   parent.append(row);
   let slider=byId('ctl-'+k),number=byId('num-'+k),history;
+  slider.step=number.step=g==='mask'?'0.1':'1';
   const val=()=>g==='brush'?brush:cur.p;
   slider.oninput=()=>{if(g!=='brush'&&!history){history=true;remember()}val()[k]=Number(slider.value);if(g!=='brush')change(55);else update()};
   slider.onchange=()=>{history=false;if(g!=='brush')change()};
-  const accept=v=>{v=ctl(Math.round(v),min,max);if(v!==val()[k]&&g!=='brush')remember();val()[k]=v;number.value=v;if(g==='brush')update();else change()};
+  const accept=v=>{v=ctl(g==='mask'?Math.round(v*10)/10:Math.round(v),min,max);if(v!==val()[k]&&g!=='brush')remember();val()[k]=v;number.value=v;if(g==='brush')update();else change()};
   number.onchange=()=>accept(Number(number.value));number.onkeydown=e=>{if(e.key==='Enter')number.blur()};
   row.querySelector('label').ondblclick=()=>accept(defaults[k]??42)
  }
 }
 for(let [t,[label,key]]of Object.entries(toolList)){
  const make=compact=>{let b=document.createElement('button');b.title=label+'  '+key;b.setAttribute('aria-label',label);b.dataset.tool=t;b.innerHTML=icon(t)+(compact?'':label);b.onclick=()=>{switchTab(t==='pan'?'global':'local',t);if(!compact&&innerWidth<881)closeRails()};return b};
- if(!['darken','lighten','path'].includes(t)){let b=make(true);b.className='ico';$('#hTools').append(b)}
+ if(!['darken','lighten','path','box'].includes(t)){let b=make(true);b.className='ico';$('#hTools').append(b)}
  if(t!=='pan')$('#localTools').append(make(false))
 }
-$$('[data-toggle]').forEach(b=>b.onclick=()=>{remember();let k=b.dataset.toggle;cur.p[k]=!cur.p[k];if(k==='autoTone'){if(cur.p.autoTone&&!cur.p.neutral)cur.p.neutral=100;else if(!cur.p.autoTone&&cur.p.neutral===100)cur.p.neutral=0}change()});
+$$('[data-toggle]').forEach(b=>b.onclick=()=>{remember();let k=b.dataset.toggle;cur.p[k]=!cur.p[k];if(k==='transparent'&&cur.p[k])cur.p.cut=true;if(k==='autoTone'){if(cur.p.autoTone&&!cur.p.neutral)cur.p.neutral=100;else if(!cur.p.autoTone&&cur.p.neutral===100)cur.p.neutral=0}change()});
 function toggleAlignment(){
  if(!cur||pending||locked||!moved())return;
  alignSplit=!alignSplit;change();layout()
@@ -2008,7 +2486,10 @@ $$('[data-mode]').forEach(b=>b.onclick=()=>setView(b.dataset.mode));
 $('#kind').onchange=e=>{remember();cur.p.mode=e.target.value;reanalyse()};
 on('undo',()=>stepHistory(true));on('redo',()=>stepHistory(false));
 function preset(retouch){
- remember();cur.p={...defaults,mode:cur.p.mode,shape:retouch,texture:retouch?18:0};
+ if(retouch&&cur.p.ai&&cur.meta.lines<2){
+   toast('未检测到床垫双边带，已保留当前形状。需要修整时请用「局部精修」。',4300);return
+ }
+ remember();cur.p={...defaults,ai:cur.p.ai,smart:cur.p.smart,transparent:cur.p.transparent,mode:cur.p.mode,shape:retouch,texture:retouch&&!cur.p.ai?18:0};
  checking=false;$('#inspect').setAttribute('aria-pressed','false');
  if(!retouch)cur.ops=cur.ops.filter(o=>o.t==='path');
  clearDraft();setView('split');
@@ -2021,14 +2502,14 @@ on('faithful',()=>{
 on('auto',()=>preset(true));
 on('reset',()=>{remember();checking=false;$('#inspect').setAttribute('aria-pressed','false');cur.ops=[];cur.p={...defaults,cut:false,shape:false,tone:false,dust:false};switchTab('global');reanalyse(false);toast('已还原原片，可撤销')});
 on('sync',()=>confirmDo('同步全局参数','将当前图片的抠图、校形和色彩参数应用到其他图片，分别识别每张的轮廓。局部操作保持独立。','同步参数',()=>{
- for(const it of items)if(it!==cur){remember(it);it.p={...cur.p,mode:it.p.mode};if(it.meta?.kind==='fabric'){it.p.cut=it.ops.some(o=>o.t==='path');it.p.shape=false}}
+ for(const it of items)if(it!==cur){remember(it);it.p={...cur.p,ai:cur.p.ai?JSON.stringify([JSON.parse(cur.p.ai)[0],null]):'',mode:it.p.mode};if(!it.p.ai&&it.meta?.kind==='fabric'){it.p.cut=it.ops.some(o=>o.t==='path');it.p.shape=false}}
  toast('已同步到 '+(items.length-1)+' 张图片')
 }));
 let cancelJob=false;
 function pickExport(){
  if(linePts.length){toast('请先应用或取消画面上的标记');return}
  if(locked||pending||!cur)return;
- let scope='one',proof=false,format='jpg';
+ let scope='one',proof=false,format='png';
  modal('导出图片','<div id="choices"></div><div class="notice" id="expInfo"></div>','<button id="expNo" class="btn outline">取消</button><button id="expYes" class="btn blue">'+icon('download')+'开始导出</button>');
  const block=(title,entries,selected,choose)=>{
   let node=document.createElement('div');node.className='selectRow';node.innerHTML='<span>'+title+'</span><span class="options"></span>';
@@ -2041,7 +2522,7 @@ function pickExport(){
  block('对照图',[[false,'不附带'],[true,'附带对照图']],proof,k=>proof=k);
  function updateExport(){
   let list=scope==='one'?[cur]:items,n=list.filter(it=>it.ref).length;
-  $('#expInfo').textContent=(scope==='one'?'保持 '+cur.w+' × '+cur.h+' 原始尺寸。':'按每张原图尺寸导出 ZIP。')+(proof?'成品在根目录，对照图单独存放。'+(n?'其中 '+n+' 张会包含人工样片。':'未关联样片，将对比原图和精修图。'):'仅包含精修成品。')+(format==='jpg'?' JPG 会重新压缩。需逐像素保留内部纹理，请选 PNG 无损。':'')
+  $('#expInfo').textContent=(scope==='one'?'保持 '+cur.w+' × '+cur.h+' 原始尺寸。':'按每张原图尺寸导出 ZIP。')+(proof?'成品在根目录，对照图单独存放。'+(n?'其中 '+n+' 张会包含人工样片。':'未关联样片，将对比原图和精修图。'):'仅包含精修成品。')+(format==='jpg'?' JPG 会重新压缩并合成白底。保留透明度和内部纹理请选择 PNG。':'')
  }
  updateExport();on('expNo',()=>dialog.close());on('expYes',()=>startExport(scope,proof,format))
 }
@@ -2054,8 +2535,8 @@ function composition({meta,p}){
 }
 async function exportOne(it,proof,format,status){
  if(cur!==it||frame.hidden)await openItem(it,true);
- status('读取原尺寸图像');await nativeData();if(cancelJob)throw Error('cancel');
- status('应用精修参数');const r=await request('render',{p:it.p,ops:it.ops,native:true});
+ disposeEngine();status('读取原尺寸图像');await nativeData();if(cancelJob)throw Error('cancel');
+ status('应用精修参数');const r=await request('render',{p:{...it.p,transparent:format==='png'&&it.p.transparent},ops:it.ops,native:true});
  if(cancelJob)throw Error('cancel');
  let cv=canvas(1,1);place(cv,r.buffer,it.w,it.h);r.buffer=null;
  let source,ref;
@@ -2066,7 +2547,7 @@ async function exportOne(it,proof,format,status){
   let files=[{name:fileName,blob:await jpeg(cv,.997,format==='png'?'image/png':'image/jpeg')}];
   if(proof){
    if(cancelJob)throw Error('cancel');
-   status('制作局部对照图');source=await decode(it.file);if(it.ref)ref=await decode(it.ref);
+   if(format==='png'&&it.p.transparent){let g=cv.getContext('2d');g.globalCompositeOperation='destination-over';g.fillStyle='white';g.fillRect(0,0,it.w,it.h)}status('制作局部对照图');source=await decode(it.file);if(it.ref)ref=await decode(it.ref);
    files.push({name:'对照图/'+base+'.JPG',blob:await makeProof({source,result:cv,reference:ref,name:fileName,kind:it.meta.kind,meta:composition(it)})})
   }
   return files
@@ -2099,7 +2580,7 @@ async function startExport(scope,proof,format){
  }
 }
 on('send',pickExport);
-on('guide',()=>modal('使用精修台','<p><b>导入与对比</b>　默认「保真抠图」只换背景，面料特写保留整图。需要校形可点「一键精修」，自动调色、去尘和构图调整可单独开启。校形后左侧标注「已对齐」时，原片按相同位置取样。点左上角标签可查看实际位置，顶部「原图」始终显示未调整的照片。拖动中线比较前后，点「查边」用深色背景复核白色包边。</p><p><b>局部精修</b>　用恢复和擦除修边，推形微调圆角。拉直时先点两端，再点偏离的缝线。轮廓误差较大时，选描边，沿边缘打点后点起点闭合。按 Esc 取消标记。</p><p><b>保存与交付</b>　「调整记录」保存参数和笔触。下次先导入相同原片再载入记录。关联同名人工样片后导出对照图，可同时查看原片、人工样片和精修图。</p><p>滚轮缩放，按住空格拖动。0 适合窗口，1 原尺寸，左右键切图。⌘ / Ctrl + Z 撤销。按住反斜杠查看原图。</p><div class="notice">原片保持不变。请在关闭或刷新之前导出图片或保存调整记录。</div>'));
+on('guide',()=>modal('使用精修台','<p><b>对话修图</b>　添加一张原片，输入「抠图换白底，保留原纹理」等指令，查看操作预览再执行。文字控制处理步骤，多件商品请拖框选择。通用 AI 在本机运行，首次下载模型和运行库。<a href="./ISNET.txt" target="_blank" rel="noopener">精细模型说明</a> · <a href="./THIRD-PARTY.txt" target="_blank" rel="noopener">轻量模型及运行库</a></p><p><b>批量导入与对比</b>　默认「保真抠图」只换背景，面料特写保留整图。需要校形可点「一键精修」，自动调色、去尘和构图调整可单独开启。校形后左侧标注「已对齐」时，原片按相同位置取样。点左上角标签可查看实际位置，顶部「原图」始终显示未调整的照片。拖动中线比较前后，点「查边」用深色背景复核白色包边。</p><p><b>局部精修</b>　沿边缘涂抹「智能修边」重算局部轮廓，用恢复和擦除修边，推形微调圆角。拉直时先点两端，再点偏离的缝线。轮廓误差较大时，选描边，沿边缘打点后点起点闭合。按 Esc 取消标记。</p><p><b>保存与交付</b>　「调整记录」保存参数和笔触。下次先导入相同原片再载入记录。关联同名人工样片后导出对照图，可同时查看原片、人工样片和精修图。</p><p>滚轮缩放，按住空格拖动。0 适合窗口，1 原尺寸，左右键切图。⌘ / Ctrl + Z 撤销。按住反斜杠查看原图。</p><div class="notice">原片保持不变。请在关闭或刷新之前导出图片或保存调整记录。</div>'));
 function closeRails(){$('#files').classList.remove('open');$('#panel').classList.remove('open')}
 on('showfiles',()=>{$('#panel').classList.remove('open');$('#files').classList.toggle('open')});
 on('showpanel',()=>{$('#files').classList.remove('open');$('#panel').classList.toggle('open')});
@@ -2137,7 +2618,7 @@ window.addEventListener('keydown',e=>{
  }
  for(let [key,[_,shortcut]]of Object.entries(toolList))if(k===shortcut.toLowerCase())switchTab(key==='pan'?'global':'local',key)
 });
-window.addEventListener('keyup',e=>{if(e.key===' '){space=false;stage.style.cursor=tool==='pan'?'grab':['line','path'].includes(tool)?'crosshair':'none'}if(e.code==='Backslash'&&prevMode){mode=prevMode;prevMode=null;layout()}});
+window.addEventListener('keyup',e=>{if(e.key===' '){space=false;stage.style.cursor=tool==='pan'?'grab':['line','path','box'].includes(tool)?'crosshair':'none'}if(e.code==='Backslash'&&prevMode){mode=prevMode;prevMode=null;layout()}});
 window.addEventListener('blur',()=>space=false);
 new ResizeObserver(()=>{if(!frame.hidden&&cur?.w)fitWindow()}).observe(stage);
 function loadDemo(){
@@ -2147,15 +2628,426 @@ function loadDemo(){
 on('inspect',()=>{
  if(!cur||pending||frame.hidden)return;
  checking=!checking;$('#inspect').setAttribute('aria-pressed',String(checking));
- if(mode!=='after')setView('after');change();toast(checking?'深色仅用于查边，导出仍为白底':'已返回白底预览',1700)
+ if(mode!=='after')setView('after');change();toast(checking?'深色仅用于查边，不影响导出':'已恢复预览',1700)
 });
 switchTab('global');frame.hidden=true;setbusy(false);window.addEventListener('DOMContentLoaded',loadDemo);
+
+;
+// Dedicated local inference worker. Only fetch pinned public assets, never files or prompt text.
+async function inferenceTask(){
+ let model;
+ self.onmessage=async({data:{image,resources,hq}})=>{
+  try{
+   if(!model){
+    const js=bin=>URL.createObjectURL(new Blob([bin],{type:'text/javascript'}));
+    const [code,module,wasm,weights]=resources;
+    const entry=js(code),esm=js(module),binary=URL.createObjectURL(new Blob([wasm],{type:"application/wasm"}));
+    try{
+     importScripts(entry);
+     ort.env.wasm.numThreads=1;
+     ort.env.wasm.proxy=false;
+     ort.env.wasm.wasmPaths={mjs:esm,wasm:binary};
+     model=await ort.InferenceSession.create(new Uint8Array(weights),{executionProviders:['wasm'],graphOptimizationLevel:'all'});
+    }finally{URL.revokeObjectURL(entry);URL.revokeObjectURL(esm);URL.revokeObjectURL(binary)}
+   }
+   const N=hq?768:320,S=N*N,t=new Float32Array(S*3),scores=new Float32Array(S);
+   let peak=1;
+   for(let i=0;i<S*4;i+=4)peak=Math.max(peak,image[i],image[i+1],image[i+2]);
+   // Mirrored inference reduces sensitivity to an object's orientation.
+   for(let flip=0;flip<=(hq?0:1);flip++){
+    for(let i=0;i<S;i++){
+      const j=(flip?i+319-2*(i%N):i)*4;
+      if(hq){for(let c=0;c<3;c++)t[i+c*S]=(image[j+c]-128)/256;continue}
+      t[i]=(image[j]/peak-.485)/.229;
+      t[i+S]=(image[j+1]/peak-.456)/.224;
+      t[i+2*S]=(image[j+2]/peak-.406)/.225;
+    }
+    const name=hq?"output":model.outputNames[0],tensor=new ort.Tensor('float32',t,[1,3,N,N]);
+    const result=await model.run({[model.inputNames[0]]:tensor},[name]),d=result[name].data;
+    for(let i=0;i<S;i++)scores[i]+=d[flip?i+319-2*(i%N):i]*(hq?1:.5);
+    result[name].dispose();
+   }
+   let lo=1,hi=0;
+   for(const a of scores){lo=Math.min(lo,a);hi=Math.max(hi,a)}
+   const prob=new Uint8ClampedArray(S);
+   let sum=0;
+   for(let i=0;i<S;i++){prob[i]=(scores[i]-lo)*255/Math.max(.01,hi-lo);if(prob[i]>=128)sum++}
+   postMessage({n:N,prob,coverage:sum/S,hi,lo},[prob.buffer])
+  }catch(e){postMessage({error:e.message||String(e)})}
+ }
+}
+const aiResources=[
+ ['ort.wasm.min.js','e66568724f8848e57cc2a56e4bea3a5b86ce3ff81b2da11eac8ed7ab02b27bd4'],
+ ['ort-wasm-simd-threaded.mjs','745eb7c0ce6f18a6aa521971b2877babc7ffb27eecb58ab3bc6e5ef4692672e8'],
+ ['ort-wasm-simd-threaded.wasm','207d02be4591c156b0a98f024f3d58005b5b04c92274d759fb390338c63559ea'],
+ ['u2netp.onnx','309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8']
+];
+const isnetParts=[
+ ['isnet-1.bin','9df4ed6ac1099b5ca03b74a9adc9d87b378d3c0a4b3c20e77ccc4b4780586b7f'],
+ ['isnet-2.bin','d0d8820ed668d154ba3147101e22f9ae3a330bf4a33bbca36dd9383416e3f2ee'],
+ ['isnet-3.bin','63c16ea0d793efcbeef851a1e6df369d7cadeff33a0886cd9b27bfb1da484a87']
+];
+async function aiAsset([file,digest]){
+ const path=new URL('./'+file+'?v='+digest.slice(0,12),location.href).href;
+ let cache;
+ try{if(location.protocol!=='file:')cache=await caches.open('retouch-inference-v1')}catch{}
+ async function verify(buf){
+   if(!crypto.subtle)throw Error('请通过 HTTPS 打开精修台');
+   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),b=>b.toString(16).padStart(2,'0')).join('');
+   return hash===digest
+ }
+ try{const old=await cache?.match(path);if(old){const b=await old.arrayBuffer();if(await verify(b))return b}}catch{}
+ const mirror=file==='u2netp.onnx'?'@rmbg/model-u2netp@0.0.1/'+file:'onnxruntime-web@1.20.1/dist/'+file;
+ for(const url of (location.protocol==='file:'?(file.endsWith('.bin')?[]:['https://cdn.jsdelivr.net/npm/'+mirror]):[path])){
+  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),45000);
+  try{
+   const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal});
+   if(!r.ok)continue;
+   const buf=await r.arrayBuffer();if(!await verify(buf))continue;
+   try{await cache?.put(path,new Response(buf))}catch{}
+   return buf
+  }catch{}finally{clearTimeout(timer)}
+ }
+ throw Error('无法加载或校验本机 AI 文件 '+file+'，请联网重试。原图未上传。')
+}
+let aiHQ=false,aiWorker=null,aiTimer;
+function disposeEngine(){clearTimeout(aiTimer);aiWorker?.terminate();aiWorker=null}
+async function inferROI(source,roi,hq=false,pad=0){
+ if(aiHQ!==hq)disposeEngine();aiHQ=hq;const n=hq?768:320;
+ const [x,y,r,b]=roi||[0,0,1,1],w=source.width,h=source.height;
+ const cv=canvas(n,n),ctx=cv.getContext('2d');
+ ctx.imageSmoothingQuality='high';ctx.fillStyle='#444';ctx.fillRect(0,0,n,n);ctx.drawImage(source,x*w,y*h,(r-x)*w,(b-y)*h,pad,pad,n-2*pad,n-2*pad);
+ const image=ctx.getImageData(0,0,n,n).data;dispose(cv);
+ clearTimeout(aiTimer);
+ let resources=[];
+ if(!aiWorker){
+  busy(hq?'加载精细模型 · 首次约 56 MB':'加载轻量模型 · 首次约 16 MB');
+  resources=await Promise.all((hq?[...aiResources.slice(0,3),...isnetParts]:aiResources).map(aiAsset));
+  if(hq){const parts=resources.splice(3);resources.push(await new Blob(parts).arrayBuffer())}
+  const url=URL.createObjectURL(new Blob(['('+inferenceTask.toString()+')()'],{type:'text/javascript'}));
+  aiWorker=new Worker(url);URL.revokeObjectURL(url)
+ }
+ busy('AI 正在本机识别主体…');
+ try{
+  const result=await new Promise((resolve,reject)=>{
+   let timer=setTimeout(()=>reject(Error('本机 AI 运行超时，请关闭其他占用内存的网页后重试')),60000);
+   aiWorker.onmessage=({data})=>{clearTimeout(timer);data.error?reject(Error(data.error)):resolve(data)};
+   aiWorker.onerror=e=>{clearTimeout(timer);reject(Error(e.message||'浏览器不支持本机 AI，请使用新版 Chrome'))};
+   aiWorker.postMessage({image,resources,hq},[image.buffer,...resources])
+  });
+  aiTimer=setTimeout(disposeEngine,45000);
+  if(pad){
+    const w=result.n=n-2*pad,a=new Uint8ClampedArray(w*w);
+    for(let y=0;y<w;y++)a.set(result.prob.subarray((y+pad)*n+pad,(y+pad)*n+pad+w),y*w);
+    result.prob=a;result.coverage=a.reduce((sum,c)=>sum+(c>=128),0)/a.length
+  }
+  return result
+ }catch(e){disposeEngine();throw e}
+}
+
+;
+// Operations share one deterministic recipe across chat, toolbar, undo, preview and export.
+// The per-image cache holds masks only. A recipe stores model choice and ROI, never pixels.
+const aiQuality=$('#aiQuality');
+aiQuality.value=location.protocol==='file:'||/Android|iPhone|iPad/i.test(navigator.userAgent)||navigator.maxTouchPoints>1||navigator.deviceMemory<=4?'lite':'hq';
+let activeSegment='',aiJob=false;
+function validKey(key){
+ if(typeof key!=='string'||key.length>160)return false;
+ try{
+  const [hq,box]=JSON.parse(key);
+  return typeof hq==='boolean'&&(box===null||Array.isArray(box)&&box.length===4&&box.every(q=>Number.isFinite(q)&&q>=0&&q<=1)&&box[2]-box[0]>=.025&&box[3]-box[1]>=.025)
+ }catch{return false}
+}
+async function activateMask(it,key){
+ if(!key||activeSegment===key)return;
+ if(!validKey(key))throw Error('无法识别 AI 选区参数');
+ const [hq,roi]=JSON.parse(key),id=session;
+ it.segments??=new Map();
+ let r=it.segments.get(key);
+ if(!r){
+  r=await inferROI(original,roi,hq);
+  if(id!==session)throw Error('cancel');
+  const tiny=roi ? .012 : .04;
+  if(!hq&&(r.coverage<tiny||r.hi<.45))r=await inferROI(original,roi,false,32);
+  if(id!==session)throw Error('cancel');
+  if(!(r.hi>.36&&r.hi-r.lo>.13&&r.coverage>=tiny&&r.coverage<.966)){
+    throw Object.assign(Error('主体不明确，未应用 AI 选区。请框选完整商品，或用「描边」指定轮廓。'),{uncertain:true})
+  }
+  if(it.segments.size>=5)it.segments.delete(it.segments.keys().next().value);
+  it.segments.set(key,r)
+ }
+ busy('正在原图坐标上精细修边…');
+ await request('segment',{buffer:r.prob.slice().buffer,n:r.n,roi,key});
+ activeSegment=key
+}
+function freezeEdit(value){
+ aiJob=value;setbusy(value);
+ for(const el of [$('#files'),$('#add'),$('#modes'),$('#showfiles'),$('#showpanel')])el.inert=value
+}
+async function runDialogEdit(file,options,roi=null){
+ if(pending||locked||aiJob)throw Error('请等待当前处理完成');
+ if(file){
+  const same=items.find(it=>it.file===file);
+  if(same){if(same!==cur)await openItem(same)}
+  else await addFiles([file],false,true);
+  if(!cur?.meta||cur.file!==file||frame.hidden)throw Error('无法打开照片，请选择 JPG、PNG 或 WebP 图片')
+ }
+ if(!cur?.meta)throw Error('请先选择一张照片');
+ const it=cur,id=session,prev=snapshot(),p={...it.p},notes=[];
+ let ops=it.ops.slice(),manual=ops.some(o=>o.t==='path'),alert='';
+ freezeEdit(true);clearTimeout(renderTimer);invalidateTile();revision++;
+ try{
+  let select=options.ai||!manual&&!p.ai&&!it.meta.exists&&(options.refine||options.transparent!=null);
+  if(select){
+   let high=aiQuality.value==='hq',key=JSON.stringify([high,roi]);
+   try{await activateMask(it,key)}
+   catch(e){
+    if(e.message==='cancel')throw e;
+    if(high&&!e.uncertain){
+     high=false;key=JSON.stringify([false,roi]);alert='精细模型不可用，已切换轻量模型。';
+     await activateMask(it,key)
+    }else if(e.uncertain&&!roi&&!manual&&!p.ai&&it.meta.exists&&it.meta.confidence>=.55&&['corner','logo'].includes(it.meta.kind)){
+     key='';alert='AI 未确认完整主体，已用床垫特写轮廓，请查边。'
+    }else throw e
+   }
+   if(id!==session)throw Error('cancel');
+   p.ai=key;p.cut=true;p.feather=.6;p.edge=0;p.shape=false;p.frame=false;
+   ops=ops.filter(o=>!['path','smart','restore','erase'].includes(o.t));
+   manual=false;notes.push(key?(high?'精细 AI 抠图':'轻量 AI 抠图'):'特写轮廓')
+  }
+  if(options.keep)Object.assign(p,{tone:true,brightness:0,contrast:0,texture:0,neutral:0,autoTone:false,dust:false});
+  if(options.transparent!=null){
+   p.transparent=options.transparent;p.cut=true;notes.push(p.transparent?'透明底 PNG':'白底')
+  }
+  if(options.refine){p.smart=true;p.cut=true;notes.push('智能修边')}
+  if(options.round||options.band){
+   if(it.meta.exists&&it.meta.kind!=='fabric'&&it.meta.confidence>.32&&(!p.ai||it.meta.lines>=2)){
+    p.band=options.band?100:(p.shape?p.band:0);p.round=options.round?100:(p.shape?p.round:0);
+    p.shape=true;p.localWarp=true;p.frame=false;
+    if(options.round)notes.push('圆角修整');if(options.band)notes.push('边带拉直')
+   }else alert+='未找到可靠的床垫轮廓，已跳过校形。'
+  }
+  if(options.keep)notes.push('保留原色');
+  if(!p.ai&&!manual&&!it.meta.exists)p.cut=false;
+  if(id!==session)throw Error('cancel');
+  switchTab('global');checking=false;$('#inspect').setAttribute('aria-pressed','false');
+  const result=await request('render',{p,ops,reference:alignSplit&&(p.shape||ops.some(o=>['push','line'].includes(o.t)))?'registered':'raw'});
+  if(id!==session)throw Error('cancel');
+  if(result.studio)notes.push("包边定位");remember(it,prev);it.p=p;it.ops=ops;showPreview(result);setView('split');
+  const message=(notes.length?'已应用 '+notes.join(' · ')+'。':'')+alert;
+  if(alert)toast(alert,5400);
+  return message
+ }catch(e){
+  if(id===session&&prev.p.ai&&prev.p.ai!==activeSegment)await activateMask(it,prev.p.ai);
+  throw e
+ }finally{
+   freezeEdit(false);busy('');if(cur===it){update();highRes()}
+ }
+}
+function quick(options,box){
+ return runDialogEdit(null,options,box).then(msg=>toast(msg,4200)).catch(e=>{if(e.message!=='cancel')toast(e.message,5200)})
+}
+on('aiCut',()=>quick({ai:true,refine:true}));
+on('boxCut',()=>{switchTab('local','box');closeRails();toast('拖框包住整件商品，松开后识别框内前景',4200)});
+on('refineLocal',()=>{switchTab('local','smart');closeRails()});
+function finishBox(pts){
+ const [[x,y],[a,b]]=pts;
+ if(Math.abs(a-x)<.025||Math.abs(b-y)<.025){toast('请拖出一个覆盖商品的方框');return}
+ const box=[Math.min(x,a),Math.min(y,b),Math.max(x,a),Math.max(y,b)];
+ switchTab('global');quick({ai:true,refine:true},box)
+}
+
+;
+// Local commands only. File contents and prompt text never leave this page.
+function parseEditPrompt(raw,fresh){
+ const fail=error=>({error});
+ let s=raw.normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+ if(!s&&!fresh)return fail('输入想做的调整，或选择下方示例。');
+ const read=re=>{const prev=s;s=s.replace(re,' ');return s!==prev};
+ const keep=read(/(?:保留|保持|保真|还原|保护|不改变?|别动|不要(?:改变?|动)|维持)(?:所有|全部|原来|原有|原图|原始|商品|的|和|与|及|、|布料|面料|产品)*(?:(?:原始?|原图)?(?:纹理|原色|本色|细节|颜色|色调|纹路|色彩|画质|分辨率|质感|清晰度|logo|刺绣|7k|精度|尺寸)(?:和|与|及|、|不变)?(?:所有|全部|原有)?)+|(?:原色|原纹理|原图色调|纹理|原始分辨率)不变|(?:不|不要|无需)调色|保真/gi);
+ if(/不要|不想|不用|无需|别|取消|禁止|不需要|不做|不抠|不修|不拉|不换|不改|不加|不动/.test(s))
+   return fail('请只写要执行的操作，如「换白底，保留原纹理」。');
+ const transparent=read(/(?:背景(?:改为|改成|变成|换成|换为|为|变)?)?透明(?:背景|底图?|图|png)?|去底色|transparent(?:background)?/g);
+ const white=read(/(?:纯)?白(?:色)?(?:的)?(?:背景|底(?:图|色)?)|背景(?:改为|改成|变成|换成|为|变)?(?:纯)?白色?/g);
+ if(transparent&&white)return fail('白底和透明底只能选一种。');
+ const repair=read(/(?:智能|自动|精细|重新)?(?:修边|修整边缘|修复(?:缺失的?)?边缘|优化边缘|细化边缘|精修边缘|边缘(?:精修|优化|修复|处理|细化)|修饰边缘|修好包边|修复包边|边缘修整)/g);
+ const round=read(/(?:精修|修整|校正|调整|优化|修复|修)?圆角(?:过渡|修整|优化|精修|平滑)?/g);
+ const band=read(/(?:拉直|校正|修直)(?:边带|包边|侧边)?|(?:边带|包边|侧边)(?:拉直|校正|修直)/g);
+ const shape=read(/(?:一键|自动|整体)?精修(?:床垫)?|校形/g);
+ if((shape||round||band)&&/沙发|椅子|桌子|柜子/.test(s))return fail('圆角和边带校正只适用于床垫。其他商品可用「抠图，智能修边」。');
+ // Accept free-form product names only when directly attached to a selection verb.
+ s=s.replace(/保留(?=沙发|桌子|椅子|床垫|主体|前景|产品|商品|物体)/g,'抠出')
+    .replace(/(抠出|抠下|提取|选中|选择|分割)([a-z\u4e00-\u9fa5]{1,15})(?=[\s,.;!、。]|$)/g,(all,verb,name)=>
+       /调|修|换|改|图|剪|背景|底|水印|logo|添加|移|去|删|增|减|润|提|磨|画|替|生成|放|延|拉|加|阴影|滤镜|模糊|锐|清晰|重|亮|擦|遮|裁|补|导出|左|右|第|和|并|再|色$/i.test(name)?all:verb);
+ const cut=read(/(?:通用|智能|自动|ai)?(?:抠图|抠出来|抠出|抠下|抠|提取|分割|选中|选择|去背景|去掉背景|移除背景|删除背景|去除背景|换底|去背|去底)|cutout|removebackground/gi);
+ // Reject unknown operations instead of silently executing a supported fragment.
+ const extra=s.replace(/换成|换为|改成|改为|加上|做成|设置成|设置为|设置|调成|调为|变成|改|变|背景换|背景改|自动|通用|智能|请帮我|请|帮我|这个|这张|这款|照片|图片|原图|以后|的|先|再|和|然后|并且|并|将|把|用|换|给|为|要|只|做|处理|一下|出来|成|上|ai|7k|[\s,.，。!、+；;！]/gi,'');
+ const other=extra.replace(/床垫|沙发|桌子|椅子|座椅|单椅|柜子|商品|物体|主体|前景|主图|家具|产品|抱枕|床|凳子|布艺|皮质|布料|[黑白灰红黄蓝绿深浅米棕]色(?=床垫|沙发|桌子|椅子|商品|产品|主体)/g,'');
+ if(other)
+   return fail('暂不支持「'+other.slice(0,16)+'」。请参考下方示例修改指令。');
+ if(!cut&&!repair&&!round&&!band&&!shape&&!white&&!transparent&&raw.trim()&&!keep)
+   return fail('请写明操作，如「抠图换白底」或「床垫修圆角」。');
+ const ai=!!fresh||cut,options={ai,refine:ai||repair,round:shape||round,band:shape||band,transparent:transparent?true:white?false:null,keep};
+ const steps=[ai&&'AI 抠图',options.refine&&'智能修边',(transparent||white||fresh)&&(transparent?'透明底':'白底'),options.round&&'修圆角',options.band&&'拉直边带',keep&&'保留原色和纹理'];
+ return {options,plan:steps.filter(Boolean).join(' · ')};
+}
+
+;(()=>{
+ const empty=$('#empty'),demo=$('#tryDemo'),start=$('#start');
+ const dock=document.createElement('div'),panel=document.createElement('div');
+ dock.id='chatDock';dock.hidden=true;
+ dock.innerHTML='<button id="chatToggle" aria-expanded="false" aria-controls="chatPanel">'+icon('spark')+'<strong>对话修图</strong><span id="chatSummary" role="status"></span>'+icon('down')+'</button>';
+ $('.statusbar').before(dock);
+ empty.replaceChildren();
+ empty.innerHTML='<div class="chatHero"><div class="chatMark">'+icon('spark')+'</div><h1>今天想怎么修图？</h1><p>拖入原片或添加图片，写好要求后再执行</p></div>';
+ panel.id='chatPanel';
+ panel.innerHTML=`
+   <div id="chatHistory" role="log" aria-label="本图对话" hidden></div>
+   <div class="chatBox">
+    <input type="file" id="chatFile" accept="image/jpeg,image/png,image/webp" multiple hidden>
+    <div class="chatAttachment" hidden><img alt=""><div><strong></strong><small></small></div><button class="ico sm" id="chatRemove" title="移除附件" aria-label="移除附件">${icon('x')}</button></div>
+    <textarea rows="2" id="chatPrompt" maxlength="300" aria-label="输入修图指令" placeholder="例如，抠出沙发，换白底，保留原纹理"></textarea>
+    <div class="chatActions"><button id="chatAttach" class="btn outline">${icon('plus')}<span>添加图片</span></button><span class="grow"></span><button id="chatRun" class="btn blue">执行 <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></i></button></div>
+   </div>
+   <div id="chatPlan" role="status"></div>
+   <div class="chatExamples"></div>
+   <div class="chatInfo">指令在本机解析。AI 自动选择主要前景，指定某件商品请用框选。</div>`;
+ empty.append(panel);
+ const extra=document.createElement('div');extra.className='chatExtra';start.className='textBtn';start.textContent='批量导入';extra.append(start,demo);empty.append(extra);
+ const modelChoice=document.createElement('label');
+ modelChoice.className='homeModel';
+ modelChoice.innerHTML='<span>本机模型</span><select id="chatQuality" aria-label="本机模型"><option value="hq">精细 · 56 MB</option><option value="lite">轻量 · 16 MB</option></select>'+icon('down');
+ extra.prepend(modelChoice);
+ const sel=modelChoice.querySelector('select');sel.value=aiQuality.value;
+ sel.onchange=()=>{aiQuality.value=sel.value};
+ aiQuality.onchange=()=>{sel.value=aiQuality.value};
+ const get=id=>panel.querySelector('#chat'+id),prompt=get('Prompt'),run=get('Run'),attach=get('Attach'),remove=get('Remove'),input=get('File'),plan=get('Plan'),history=get('History'),attachment=panel.querySelector('.chatAttachment');
+ const toggle=$('#chatToggle'),summary=$('#chatSummary'),examples=panel.querySelector('.chatExamples');
+ let attached=null,url='',sending=false,open=false,item=null,home=true;
+ const logs=new WeakMap();
+ const choices=[['抠图换白底','抠出主体，换白底，保留原纹理'],['透明底','抠出主体，透明背景'],['智能修边','智能修边'],['床垫精修','床垫，修圆角、边带拉直']];
+ for(const [label,text] of choices){
+   const button=document.createElement('button');button.textContent=label;button.title=text;
+   button.onclick=()=>{prompt.value=text;refresh();if(matchMedia('(pointer:fine)').matches)prompt.focus()};examples.append(button);
+ }
+ function release(){
+   if(url)URL.revokeObjectURL(url);
+   url='';attached=null;attachment.querySelector('img').removeAttribute('src')
+ }
+ function refresh(){
+   const selected=attached||(!home&&cur?.file);
+   attachment.hidden=!selected;
+   if(selected){
+    if(attached&&!url)url=URL.createObjectURL(attached);
+    const img=attachment.querySelector('img'),src=attached?url:cur.url;
+    if(img.getAttribute('src')!==src)img.src=src;
+    attachment.querySelector('strong').textContent=attached?attached.name:cur.name;
+    attachment.querySelector('small').textContent=attached?'已准备好 · 等待执行':'当前图片 · '+cur.w+' × '+cur.h+' px';
+    remove.hidden=!attached
+   }
+   attach.querySelector('span').textContent=attached?'更换图片':home?'添加图片':'添加新图';
+   const parsed=parseEditPrompt(prompt.value,!!attached||home);
+   plan.classList.toggle('issue',!!parsed.error&&!!prompt.value.trim());
+   plan.textContent=sending?'正在本机处理…':parsed.error||(parsed.plan?'将执行 '+parsed.plan:'');
+   sel.disabled=sending;run.disabled=sending||!selected||!!parsed.error;
+   for(const b of [prompt,attach,remove,...examples.children])b.disabled=sending;
+   const log=logs.get(item)||[];
+   history.hidden=!log.length||home||!!attached;
+   summary.textContent=sending?'正在本机处理…':attached?'待执行 · '+attached.name:log.at(-1)?.answer||'输入指令，继续调整当前图片';
+   summary.title=summary.textContent
+ }
+ function displayLog(){
+   history.replaceChildren();
+   for(const msg of logs.get(item)||[]){
+    const q=document.createElement('div'),a=document.createElement('div');
+    q.className='chatQuestion';q.textContent=msg.question;
+    a.className='chatAnswer';a.textContent=msg.answer;
+    history.append(q,a)
+   }
+   requestAnimationFrame(()=>{history.scrollTop=history.scrollHeight})
+ }
+ function fold(expanded){
+   open=expanded;panel.hidden=!home&&!open;toggle.setAttribute('aria-expanded',String(open));
+   if(open){closeRails();displayLog()}
+ }
+ function sync(){
+   const emptyView=!empty.hidden;
+   const changed=cur!==item;item=cur;
+   if(changed&&!sending){release();prompt.value=''}
+   home=emptyView;document.body.classList.toggle('chatHome',home&&!items.length);
+   if(home&&panel.parentNode!==empty)empty.insertBefore(panel,extra);
+   if(!home&&panel.parentNode!==dock)dock.append(panel);
+   dock.hidden=home;
+   if(changed||home)fold(false);
+   refresh()
+ }
+ new MutationObserver(sync).observe(empty,{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(sync).observe($('#currentName'),{childList:true});
+ new MutationObserver(refresh).observe($('#dims'),{childList:true});
+ toggle.onclick=()=>{fold(!open);if(open&&!sending&&matchMedia("(pointer:fine)").matches)prompt.focus({preventScroll:true})};
+ document.addEventListener('pointerdown',e=>{if(open&&!dock.contains(e.target))fold(false)},true);
+ function choose(files){
+   if(sending||locked||pending||dialog.open)return;
+   const valid=Array.from(files).filter(f=>/\.(jpe?g|png|webp)$/i.test(f.name)&&!f.name.startsWith('._'));
+   if(!valid.length){toast('请选择 JPG、PNG 或 WebP 图片');return}
+   if(valid.length>1){
+     if(attached||prompt.value.trim()){toast('对话每次处理一张。批量导入请点下方「批量导入」。',4600);return}
+     addFiles(valid);return;
+   }
+   release();attached=valid[0];fold(!home);refresh();
+   if(matchMedia('(pointer:fine)').matches)prompt.focus()
+ }
+ input.onchange=()=>{choose(input.files);input.value=''};
+ attach.onclick=()=>input.click();
+ remove.onclick=()=>{release();refresh();prompt.focus()};
+ $('#add').addEventListener('click',e=>{
+   if(home){
+    e.stopImmediatePropagation();input.click()
+   }
+ },true);
+ document.addEventListener('drop',e=>{
+   if(dialog.open||!home&&!open||!e.dataTransfer.files.length)return;
+   e.preventDefault();e.stopImmediatePropagation();$('#drop').hidden=true;choose(e.dataTransfer.files)
+ },true);
+ document.addEventListener('paste',e=>{
+   if(dialog.open||!home&&!open||!e.clipboardData?.files?.length)return;
+   e.preventDefault();choose(e.clipboardData.files)
+ });
+ prompt.oninput=refresh;
+ for(const node of [panel,toggle])for(const event of ['keydown','keyup'])node.addEventListener(event,e=>{
+   e.stopPropagation();
+   if(event!=='keydown'||e.isComposing)return;
+   if(e.key==='Escape'&&open){fold(false);toggle.focus()}
+   if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run.click()}
+ });
+ run.onclick=async()=>{
+   if(sending||locked||pending||dialog.open){toast('请等当前操作完成');return}
+   const file=attached,parsed=parseEditPrompt(prompt.value,!!file);
+   if(!file&&home||parsed.error){refresh();return}
+   const question=prompt.value.trim()||parsed.plan;
+   sending=true;fold(false);refresh();
+   try{
+    const answer=await runDialogEdit(file,parsed.options);
+    if(!cur||file&&cur.file!==file)return;
+    const log=logs.get(cur)||[];
+    log.push({question,answer:answer||'已执行 '+parsed.plan});logs.set(cur,log.slice(-8));
+    release();prompt.value='';displayLog()
+   }catch(e){
+    if(e.message!=='cancel'){
+     const answer=e.message||'本次未完成，请稍后重试';
+     if(cur){logs.set(cur,[...(logs.get(cur)||[]),{question,answer}].slice(-8));if(file&&cur.file===file)release();displayLog()}
+     toast(answer,5000)
+    }
+   }finally{sending=false;sync()}
+ };
+ sync()
+})();
 
 // Recipes deliberately exclude image data and absolute paths. Revive only bounded numbers and known actions.
 function readRecipe(x){
  if(!x?.p||!Object.hasOwn(names,x.p.mode)||!Array.isArray(x.ops)||x.ops.length>5000)throw Error('无效的调整记录');
  const value=(n,lo,hi)=>{if(!Number.isFinite(n)||n<lo||n>hi)throw Error('记录包含超出范围的参数');return n};
- const p={...defaults,mode:x.p.mode};
+ const p={...defaults,mode:x.p.mode,ai:validKey(x.p.ai)?x.p.ai:"",smart:x.p.smart===true,transparent:x.p.transparent===true};
  // Keep the behavior of earlier saved adjustments when new flags are missing.
  p.autoTone=x.p.autoTone!==false;
  p.localWarp=x.p.localWarp===true;
@@ -2165,12 +3057,13 @@ function readRecipe(x){
  for(const k of ['cut','shape','tone','logo']){if(typeof x.p[k]!=='boolean')throw Error('调整选项不完整');p[k]=x.p[k]}
  for(const [,list] of Object.entries(ranges).filter(([key])=>key!=='brush'))for(const [key,,lo,hi] of list)p[key]=value(x.p[key],lo,hi);
  const ops=x.ops.map(o=>{
-   if(!o||!Object.hasOwn(toolList,o.t)||o.t==='pan'||!Array.isArray(o.pts))throw Error('无法读取局部记录');
+   if(!o||!Object.hasOwn(toolList,o.t)||o.t==="pan"||o.t==="box"||!Array.isArray(o.pts))throw Error('无法读取局部记录');
    const len=o.pts.length;
    if((o.t==='path'&&len<3)||(o.t==='push'&&len!==2)||(o.t==='line'&&len!==3)||len<1||len>2200)throw Error('局部记录不完整');
    const op={t:o.t,pts:o.pts.map(v=>[value(v[0],0,1),value(v[1],0,1)])};
    for(const [key,,lo,hi] of ranges.brush)op[key]=value(o[key],lo,hi);
-   if(op.t==='clone')op.delta=[value(o.delta[0],-1,1),value(o.delta[1],-1,1)];
+   if(o.diameter){op.diameter=value(o.diameter,1,1200);op.long=value(o.long,12,16384)}
+   if(op.t==="clone")op.delta=[value(o.delta[0],-1,1),value(o.delta[1],-1,1)];
    return op
  });
  return {p,ops}
