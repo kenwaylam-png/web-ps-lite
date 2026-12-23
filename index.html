@@ -148,7 +148,7 @@ body.focus #chatDock{display:none}
 .homeModel{display:inline-flex;gap:6px;align-items:center;font-size:12px;line-height:24px;color:var(--sub);border-right:1px solid #d8deee;margin-right:6px;padding-right:16px;position:relative}
 .homeModel select{font-weight:500;color:#354564;z-index:1;padding-right:16px}
 .homeModel i{position:absolute;right:15px;pointer-events:none}
-.homeModel i svg{width:13px;height:13px}
+#empty .homeModel i svg{width:13px;height:13px;color:var(--sub)}
 @media(max-width:360px){.homeModel>span{display:none}}
 </style></head>
 <body>
@@ -1490,16 +1490,19 @@ function isolateForeground(prob,n){
 // most of the interior is pale and neutral, and the disagreement is dark.
 function agreeWithPiping(im,semantic,studio){
  const {data}=im;
- let union=0,both=0,light=0,extra=0,dark=0;
+ let union=0,both=0,light=0,extra=0,dark=0,above=0,first=0,missing=0;
  for(let i=0;i<semantic.a.length;i+=7){
   const ai=semantic.a[i]>zero,cloth=studio.a[i]>zero;
   if(!ai&&!cloth)continue;
   union++;
   const j=i*4,low=Math.min(data[j],data[j+1],data[j+2]),high=Math.max(data[j],data[j+1],data[j+2]);
-  if(ai&&cloth){both++;if(low>156&&high-low<45)light++}
-  if(ai&&!cloth){extra++;if(high<100)dark++}
+  if(cloth&&!ai)missing++;if(ai&&cloth){both++;if(low>156&&high-low<45)light++}
+  if(ai&&!cloth){extra++;if(high<100)dark++;if(i<im.w*im.h*.3)above++;if(i<im.w*im.h*.02)first++}
  }
- return both>union*.91&&light>both*.88&&extra<both*.07&&(extra<both*.013||dark>extra*.75)
+ // A cropped product can also touch both sides while the network keeps
+ // the entire studio wall above the measured top seam.
+ const overhang=both>union*.72&&missing<both*.025&&light>both*.95&&above>extra*.94&&first>im.w*im.h*.015/7;
+ return overhang||both>union*.91&&light>both*.88&&extra<both*.07&&(extra<both*.013||dark>extra*.75)
 }
 // Piping is a continuous seam. Smooth only its normal displacement along the
 // fitted tangent, so tiny gaps between stitches do not turn into notches.
@@ -1524,6 +1527,21 @@ function smoothPiping(im,guide,found){
   out[i]=Math.min(65535,Math.max(0,Math.round(a[i]+unit*delta)))
  }
  return {w,h,a:out,unit}
+}
+// Keep the AI selection in the interior (including holes), and outside of it
+// allow only a narrow correction for the piping. The measured boundary can
+// trim an over-selected wall or plinth, but cannot select a different object.
+function anchorPiping(semantic,guide){
+ const limit=Math.max(4,Math.max(guide.w,guide.h)*.017);
+ const cap=limit*semantic.unit;
+ for(let j=0;j<guide.a.length;j++){
+  const s=semantic.a[j]-zero,d=guide.a[j]-zero;
+  if(d>0&&s< -cap)guide.a[j]=0;
+  else if(d>guide.unit*limit&&s<cap){
+   guide.a[j]=Math.min(65535,Math.max(0,Math.round(zero+s*guide.unit/semantic.unit)))
+  }
+ }
+ return guide
 }
 
 ;
@@ -1674,11 +1692,12 @@ function makeMatte(im,p,ops,toSource){
     base=resampleMask(prior,w,h);
     if(p.smart&&!JSON.parse(p.ai)[1]&&fit.confidence>.64&&fit.key>172&&fit.path.length&&fit.geom.guides?.length){
      const candidate=outline(w,h,fit.path);
-     if(agreeWithPiping(im,base,candidate)){base=candidate;studio=true}
+     if(agreeWithPiping(im,base,candidate)){base=anchorPiping(base,candidate);studio=true}
     }
    }else{
     studio=prior.studio&&!!fit.path.length;
-    base=studio?outline(w,h,fit.path):resampleMask(prior,w,h)
+    base=resampleMask(prior,w,h);
+    if(studio)base=anchorPiping(base,outline(w,h,fit.path))
    }
  }else base=outline(w,h,path?path.pts:fit.path);
  if(!base)return null;
@@ -2065,7 +2084,7 @@ function addFiles(files,demo=false,raw=false){
   let name=file.name,i=2;while(items.some(it=>stem(it.name)===stem(name)))name=file.name.replace(/(\.[^.]+)$/,'-'+i+++'$1');
   const it={name,file,demo,url:URL.createObjectURL(file),p:{...defaults},ops:[],undo:[],redo:[],meta:null};items.push(it);added.push(it)
  }
- if(added.length){if(raw)added[0].p.cut=false;const ready=openItem(added[0]);if(!demo){mode='split';ratio=.43;switchTab('global');setView('split');if(!raw)toast('已导入 '+added.length+' 张原片')}return ready}else toast('这些原片已在列表中')
+ if(added.length){if(raw)added[0].p.cut=false;const ready=openItem(added[0],false,raw);if(!demo){mode='split';ratio=.43;switchTab('global');setView('split');if(!raw)toast('已导入 '+added.length+' 张原片')}return ready}else toast('这些原片已在列表中')
 }
 function refs(files){
  let n=0;for(let f of files){const it=items.find(i=>stem(i.file.name)===stem(f.name));if(it){it.ref=f;n++}}
@@ -2075,7 +2094,7 @@ function thumbFor(item,img){
  const t=canvas(360,240),scale=360/Math.max(img.width,img.height);draw(t,img,Math.max(1,Math.round(img.width*scale)),Math.max(1,Math.round(img.height*scale)));
  if(item.url.startsWith('blob:'))releaseThumb(item.url);item.url=t.toDataURL('image/jpeg',.88);dispose(t)
 }
-async function openItem(item,forExport=false){
+async function openItem(item,forExport=false,aiFirst=false){
  const id=++session;revision++;clearTimeout(renderTimer);clearTimeout(highTimer);nativeReady=false;screenSize=null;invalidateTile();hasAligned=false;aligned.hidden=true;working=queueRedraw=false;
  drag=null;clearDraft();cur=item||null;if(!cur){checking=false;$('#inspect').setAttribute('aria-pressed','false')}detail.hidden=true;$('#empty').hidden=!!cur;frame.hidden=true;$('#divider').hidden=$('#beforeLabel').hidden=$('#afterLabel').hidden=true;
  busy(cur&&!forExport?'正在分析图像…':'');setbusy(true);startWorker();gallery();$('#currentName').textContent=cur?.name||'';$('#dims').textContent='';$('#snack').hidden=true;$('#modes').inert=!cur;
@@ -2092,7 +2111,8 @@ async function openItem(item,forExport=false){
    const q=Math.min(1,1776/Math.max(w,h)),sw=Math.round(w*q),sh=Math.round(h*q);if(Math.min(sw,sh)<12){img.close?.();throw Error('图片过窄或像素过少，请选择完整照片')}
    Object.assign(item,{w,h,sw,sh});
    let c=draw(original,img,sw,sh);thumbFor(item,img);img.close?.();
-   const r=await request('open',{w:sw,h:sh,mode:cur.p.mode,buffer:c.getImageData(0,0,sw,sh).data.buffer});
+   item.awaitingAI=aiFirst;
+   const r=await request('open',{w:sw,h:sh,mode:aiFirst?'fabric':cur.p.mode,buffer:c.getImageData(0,0,sw,sh).data.buffer});
    if(id!==session)return;
    const first=!item.meta;item.meta=r.meta;
    if(item.p.ai)await activateMask(item,item.p.ai);
@@ -2236,7 +2256,7 @@ function layout(){
  $('#divider').hidden=shared;
  Object.assign($('#divider').style,{left:xx+'px',top:Math.max(0,oy)+'px',height:Math.min(h,H)+'px'});
  $('#divider').setAttribute('aria-valuenow',Math.round(ratio*100));
- $('#beforeLabel').hidden=shared||xx<Math.max(0,ox)+(moved()?142:85);$('#afterLabel').textContent=checking?'查边预览':isFaithful()?'保真抠图':'精修';$('#afterLabel').hidden=shared||xx>W-Math.max(0,ox)-85;
+ $('#beforeLabel').hidden=shared||xx<Math.max(0,ox)+(moved()?142:85);$('#afterLabel').textContent=checking?'查边预览':cur.p.ai&&cur.p.cut?'AI 抠图':isFaithful()?'保真抠图':'精修';$('#afterLabel').hidden=shared||xx>W-Math.max(0,ox)-85;
  Object.assign($('#beforeLabel').style,{left:Math.max(0,ox)+13+'px',top:Math.max(0,oy)+13+'px'});
  Object.assign($('#afterLabel').style,{right:Math.max(0,ox)+13+'px',top:Math.max(0,oy)+13+'px'});
  $('#zPct').textContent=(zoom*100).toFixed(zoom<.1?1:0)+'%';$('#one').classList.toggle('is',zoom===1);
@@ -2336,7 +2356,7 @@ async function applyState(s){
 }
 async function reanalyse(defaultMask=true){
  let id=session;setbusy(true);busy('正在重新识别…');revision++;
- try{let r=await request('mode',{mode:cur.p.mode});if(id!==session)return;cur.meta=r.meta;
+ try{let r=await request('mode',{mode:cur.p.mode});if(id!==session)return;cur.meta=r.meta;cur.awaitingAI=false;
   if(defaultMask){cur.p.cut=!!cur.p.ai||r.meta.exists||cur.ops.some(o=>o.t==='path')}busy('');setbusy(false);change()
  }catch(e){failure(e)}
 }
@@ -2420,7 +2440,7 @@ function update(){
  $('#alignSplit').setAttribute('aria-checked',alignSplit);
  $('#frameName').textContent=m.kind==='corner'?'收紧边角构图':'自动居中';
  $('[data-toggle="autoTone"]').disabled=!p.tone;
- $('#afterLabel').textContent=checking?'查边预览':pure?'保真抠图':'精修';
+ $('#afterLabel').textContent=checking?'查边预览':p.ai&&p.cut?'AI 抠图':pure?'保真抠图':'精修';
  if(!manual&&m.confidence>=.55&&m.kind!=='fabric'){
    if(pure)$('#hint').textContent='只替换背景，保留床垫原色、纹路和位置。需要拉直边带或修圆角时，点「一键精修」。';
    else if(warp)$('#hint').textContent=(alignSplit?'对比左侧已按校形位置对齐。关闭对齐可检查形状变化。':'左侧显示原始位置，校形处会有偏移。')+(p.frame?' 已开启构图调整。':'');
@@ -2428,6 +2448,7 @@ function update(){
  }
  $('#undo').disabled=!cur.undo.length;$('#redo').disabled=!cur.redo.length;$('#sync').disabled=items.length<2;
  $$('[data-toggle]').forEach(b=>b.setAttribute('aria-checked',!!p[b.dataset.toggle]));
+ if(cur.awaitingAI&&!manual){$('#hint').textContent='未应用选区，保留原片。可重新框选主体或切换模型重试。'}
  if(p.ai&&!manual){
   $('#hint').classList.add('muted');$('#hint').textContent=p.cut?(JSON.parse(p.ai)[0]?'精细':'轻量')+' AI 已选取主体。'+(p.smart?'已启用原图修边。':'')+'用「查边」复核细节，目标有误时可重新框选。':'已保留原背景。'
  }
@@ -2580,7 +2601,7 @@ async function startExport(scope,proof,format){
  }
 }
 on('send',pickExport);
-on('guide',()=>modal('使用精修台','<p><b>对话修图</b>　添加一张原片，输入「抠图换白底，保留原纹理」等指令，查看操作预览再执行。文字控制处理步骤，多件商品请拖框选择。通用 AI 在本机运行，首次下载模型和运行库。<a href="./ISNET.txt" target="_blank" rel="noopener">精细模型说明</a> · <a href="./THIRD-PARTY.txt" target="_blank" rel="noopener">轻量模型及运行库</a></p><p><b>批量导入与对比</b>　默认「保真抠图」只换背景，面料特写保留整图。需要校形可点「一键精修」，自动调色、去尘和构图调整可单独开启。校形后左侧标注「已对齐」时，原片按相同位置取样。点左上角标签可查看实际位置，顶部「原图」始终显示未调整的照片。拖动中线比较前后，点「查边」用深色背景复核白色包边。</p><p><b>局部精修</b>　沿边缘涂抹「智能修边」重算局部轮廓，用恢复和擦除修边，推形微调圆角。拉直时先点两端，再点偏离的缝线。轮廓误差较大时，选描边，沿边缘打点后点起点闭合。按 Esc 取消标记。</p><p><b>保存与交付</b>　「调整记录」保存参数和笔触。下次先导入相同原片再载入记录。关联同名人工样片后导出对照图，可同时查看原片、人工样片和精修图。</p><p>滚轮缩放，按住空格拖动。0 适合窗口，1 原尺寸，左右键切图。⌘ / Ctrl + Z 撤销。按住反斜杠查看原图。</p><div class="notice">原片保持不变。请在关闭或刷新之前导出图片或保存调整记录。</div>'));
+on('guide',()=>modal('使用精修台','<p><b>对话修图</b>　添加一张原片，点「执行」直接由 AI 抠图，默认白底。可选填「透明底」或「床垫修圆角、边带拉直」。文字控制处理步骤，多件商品请拖框选择。通用 AI 在本机运行，首次下载模型和运行库。<a href="./ISNET.txt" target="_blank" rel="noopener">精细模型说明</a> · <a href="./THIRD-PARTY.txt" target="_blank" rel="noopener">轻量模型及运行库</a></p><p><b>批量导入与对比</b>　默认「保真抠图」只换背景，面料特写保留整图。需要校形可点「一键精修」，自动调色、去尘和构图调整可单独开启。校形后左侧标注「已对齐」时，原片按相同位置取样。点左上角标签可查看实际位置，顶部「原图」始终显示未调整的照片。拖动中线比较前后，点「查边」用深色背景复核白色包边。</p><p><b>局部精修</b>　沿边缘涂抹「智能修边」重算局部轮廓，用恢复和擦除修边，推形微调圆角。拉直时先点两端，再点偏离的缝线。轮廓误差较大时，选描边，沿边缘打点后点起点闭合。按 Esc 取消标记。</p><p><b>保存与交付</b>　「调整记录」保存参数和笔触。下次先导入相同原片再载入记录。关联同名人工样片后导出对照图，可同时查看原片、人工样片和精修图。</p><p>滚轮缩放，按住空格拖动。0 适合窗口，1 原尺寸，左右键切图。⌘ / Ctrl + Z 撤销。按住反斜杠查看原图。</p><div class="notice">原片保持不变。请在关闭或刷新之前导出图片或保存调整记录。</div>'));
 function closeRails(){$('#files').classList.remove('open');$('#panel').classList.remove('open')}
 on('showfiles',()=>{$('#panel').classList.remove('open');$('#files').classList.toggle('open')});
 on('showpanel',()=>{$('#files').classList.remove('open');$('#panel').classList.toggle('open')});
@@ -2758,17 +2779,17 @@ function validKey(key){
   return typeof hq==='boolean'&&(box===null||Array.isArray(box)&&box.length===4&&box.every(q=>Number.isFinite(q)&&q>=0&&q<=1)&&box[2]-box[0]>=.025&&box[3]-box[1]>=.025)
  }catch{return false}
 }
-async function activateMask(it,key){
- if(!key||activeSegment===key)return;
+async function activateMask(it,key,force=false){
+ if(!key||(!force&&activeSegment===key))return;
  if(!validKey(key))throw Error('无法识别 AI 选区参数');
  const [hq,roi]=JSON.parse(key),id=session;
  it.segments??=new Map();
- let r=it.segments.get(key);
+ let r=force?null:it.segments.get(key);
  if(!r){
   r=await inferROI(original,roi,hq);
   if(id!==session)throw Error('cancel');
   const tiny=roi ? .012 : .04;
-  if(!hq&&(r.coverage<tiny||r.hi<.45))r=await inferROI(original,roi,false,32);
+  if(r.coverage<tiny||r.hi<.45)r=await inferROI(original,roi,hq,hq?76:32);
   if(id!==session)throw Error('cancel');
   if(!(r.hi>.36&&r.hi-r.lo>.13&&r.coverage>=tiny&&r.coverage<.966)){
     throw Object.assign(Error('主体不明确，未应用 AI 选区。请框选完整商品，或用「描边」指定轮廓。'),{uncertain:true})
@@ -2794,27 +2815,34 @@ async function runDialogEdit(file,options,roi=null){
  }
  if(!cur?.meta)throw Error('请先选择一张照片');
  const it=cur,id=session,prev=snapshot(),p={...it.p},notes=[];
- let ops=it.ops.slice(),manual=ops.some(o=>o.t==='path'),alert='';
+ let ops=it.ops.slice(),alert='';
  freezeEdit(true);clearTimeout(renderTimer);invalidateTile();revision++;
  try{
-  let select=options.ai||!manual&&!p.ai&&!it.meta.exists&&(options.refine||options.transparent!=null);
-  if(select){
-   let high=aiQuality.value==='hq',key=JSON.stringify([high,roi]);
-   try{await activateMask(it,key)}
+  // Every Execute runs the selected network, including retries on the same file.
+  // Cached masks are only for undo, switching between open images and export.
+  if(options.continueEdit&&p.ai)roi=JSON.parse(p.ai)[1];
+  let high=aiQuality.value==='hq',key=JSON.stringify([high,roi]);
+  try{await activateMask(it,key,true)}
    catch(e){
     if(e.message==='cancel')throw e;
     if(high&&!e.uncertain){
      high=false;key=JSON.stringify([false,roi]);alert='精细模型不可用，已切换轻量模型。';
-     await activateMask(it,key)
-    }else if(e.uncertain&&!roi&&!manual&&!p.ai&&it.meta.exists&&it.meta.confidence>=.55&&['corner','logo'].includes(it.meta.kind)){
-     key='';alert='AI 未确认完整主体，已用床垫特写轮廓，请查边。'
+     await activateMask(it,key,true)
     }else throw e
    }
+  if(id!==session)throw Error('cancel');
+  if(it.awaitingAI){
+   // Inspect piping only after a successful neural prediction.
+   const {meta}=await request('mode',{mode:p.mode});
    if(id!==session)throw Error('cancel');
-   p.ai=key;p.cut=true;p.feather=.6;p.edge=0;p.shape=false;p.frame=false;
-   ops=ops.filter(o=>!['path','smart','restore','erase'].includes(o.t));
-   manual=false;notes.push(key?(high?'精细 AI 抠图':'轻量 AI 抠图'):'特写轮廓')
+   it.meta=meta;it.awaitingAI=false
   }
+  if(!options.continueEdit||!p.ai){
+   p.feather=.6;p.edge=0;p.shape=false;p.frame=false;
+   ops=ops.filter(o=>!['smart','restore','erase'].includes(o.t))
+  }
+  ops=ops.filter(o=>o.t!=='path');
+  p.ai=key;p.cut=true;notes.push(high?'精细 AI 抠图':'轻量 AI 抠图');
   if(options.keep)Object.assign(p,{tone:true,brightness:0,contrast:0,texture:0,neutral:0,autoTone:false,dust:false});
   if(options.transparent!=null){
    p.transparent=options.transparent;p.cut=true;notes.push(p.transparent?'透明底 PNG':'白底')
@@ -2828,7 +2856,7 @@ async function runDialogEdit(file,options,roi=null){
    }else alert+='未找到可靠的床垫轮廓，已跳过校形。'
   }
   if(options.keep)notes.push('保留原色');
-  if(!p.ai&&!manual&&!it.meta.exists)p.cut=false;
+
   if(id!==session)throw Error('cancel');
   switchTab('global');checking=false;$('#inspect').setAttribute('aria-pressed','false');
   const result=await request('render',{p,ops,reference:alignSplit&&(p.shape||ops.some(o=>['push','line'].includes(o.t)))?'registered':'raw'});
@@ -2862,7 +2890,7 @@ function finishBox(pts){
 function parseEditPrompt(raw,fresh){
  const fail=error=>({error});
  let s=raw.normalize('NFKC').toLowerCase().replace(/\s+/g,'');
- if(!s&&!fresh)return fail('输入想做的调整，或选择下方示例。');
+ // Empty prompt executes AI extraction on the uploaded or current image.
  const read=re=>{const prev=s;s=s.replace(re,' ');return s!==prev};
  const keep=read(/(?:保留|保持|保真|还原|保护|不改变?|别动|不要(?:改变?|动)|维持)(?:所有|全部|原来|原有|原图|原始|商品|的|和|与|及|、|布料|面料|产品)*(?:(?:原始?|原图)?(?:纹理|原色|本色|细节|颜色|色调|纹路|色彩|画质|分辨率|质感|清晰度|logo|刺绣|7k|精度|尺寸)(?:和|与|及|、|不变)?(?:所有|全部|原有)?)+|(?:原色|原纹理|原图色调|纹理|原始分辨率)不变|(?:不|不要|无需)调色|保真/gi);
  if(/不要|不想|不用|无需|别|取消|禁止|不需要|不做|不抠|不修|不拉|不换|不改|不加|不动/.test(s))
@@ -2887,7 +2915,7 @@ function parseEditPrompt(raw,fresh){
    return fail('暂不支持「'+other.slice(0,16)+'」。请参考下方示例修改指令。');
  if(!cut&&!repair&&!round&&!band&&!shape&&!white&&!transparent&&raw.trim()&&!keep)
    return fail('请写明操作，如「抠图换白底」或「床垫修圆角」。');
- const ai=!!fresh||cut,options={ai,refine:ai||repair,round:shape||round,band:shape||band,transparent:transparent?true:white?false:null,keep};
+ const ai=true,options={ai,refine:true,continueEdit:!fresh&&!cut&&!!raw.trim(),round:shape||round,band:shape||band,transparent:transparent?true:white?false:null,keep};
  const steps=[ai&&'AI 抠图',options.refine&&'智能修边',(transparent||white||fresh)&&(transparent?'透明底':'白底'),options.round&&'修圆角',options.band&&'拉直边带',keep&&'保留原色和纹理'];
  return {options,plan:steps.filter(Boolean).join(' · ')};
 }
@@ -2899,19 +2927,19 @@ function parseEditPrompt(raw,fresh){
  dock.innerHTML='<button id="chatToggle" aria-expanded="false" aria-controls="chatPanel">'+icon('spark')+'<strong>对话修图</strong><span id="chatSummary" role="status"></span>'+icon('down')+'</button>';
  $('.statusbar').before(dock);
  empty.replaceChildren();
- empty.innerHTML='<div class="chatHero"><div class="chatMark">'+icon('spark')+'</div><h1>今天想怎么修图？</h1><p>拖入原片或添加图片，写好要求后再执行</p></div>';
+ empty.innerHTML='<div class="chatHero"><div class="chatMark">'+icon('spark')+'</div><h1>今天想怎么修图？</h1><p>添加图片，点「执行」直接 AI 抠图</p></div>';
  panel.id='chatPanel';
  panel.innerHTML=`
    <div id="chatHistory" role="log" aria-label="本图对话" hidden></div>
    <div class="chatBox">
     <input type="file" id="chatFile" accept="image/jpeg,image/png,image/webp" multiple hidden>
     <div class="chatAttachment" hidden><img alt=""><div><strong></strong><small></small></div><button class="ico sm" id="chatRemove" title="移除附件" aria-label="移除附件">${icon('x')}</button></div>
-    <textarea rows="2" id="chatPrompt" maxlength="300" aria-label="输入修图指令" placeholder="例如，抠出沙发，换白底，保留原纹理"></textarea>
+    <textarea rows="2" id="chatPrompt" maxlength="300" aria-label="输入修图指令" placeholder="可不填，默认 AI 抠图换白底。也可以写「透明背景」"></textarea>
     <div class="chatActions"><button id="chatAttach" class="btn outline">${icon('plus')}<span>添加图片</span></button><span class="grow"></span><button id="chatRun" class="btn blue">执行 <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></i></button></div>
    </div>
    <div id="chatPlan" role="status"></div>
    <div class="chatExamples"></div>
-   <div class="chatInfo">指令在本机解析。AI 自动选择主要前景，指定某件商品请用框选。</div>`;
+   <div class="chatInfo">每次执行都由本机 AI 选取主体。多件商品可用框选。</div>`;
  empty.append(panel);
  const extra=document.createElement('div');extra.className='chatExtra';start.className='textBtn';start.textContent='批量导入';extra.append(start,demo);empty.append(extra);
  const modelChoice=document.createElement('label');
@@ -3001,16 +3029,14 @@ function parseEditPrompt(raw,fresh){
  attach.onclick=()=>input.click();
  remove.onclick=()=>{release();refresh();prompt.focus()};
  $('#add').addEventListener('click',e=>{
-   if(home){
-    e.stopImmediatePropagation();input.click()
-   }
+   e.stopImmediatePropagation();input.click()
  },true);
  document.addEventListener('drop',e=>{
-   if(dialog.open||!home&&!open||!e.dataTransfer.files.length)return;
+   if(dialog.open||!e.dataTransfer.files.length)return;
    e.preventDefault();e.stopImmediatePropagation();$('#drop').hidden=true;choose(e.dataTransfer.files)
  },true);
  document.addEventListener('paste',e=>{
-   if(dialog.open||!home&&!open||!e.clipboardData?.files?.length)return;
+   if(dialog.open||!e.clipboardData?.files?.length)return;
    e.preventDefault();choose(e.clipboardData.files)
  });
  prompt.oninput=refresh;
